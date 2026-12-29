@@ -35,11 +35,11 @@ Drie P2000-melders met **1 programma, 1 print en 1 kastje**. Ze krijgen de meldi
 
 ## Van niets naar een werkend bordje
 
-1. **Bestel** de print en de onderdelen: [bestellijst](print/BESTELLIJST.md). Print eerst de tekening op ware grootte en leg je onderdelen erop.
+1. **Bestel de onderdelen**: [bestellijst](print/BESTELLIJST.md). Leg ze op de [tekening op ware grootte](print/P2000-print-v2.0-ware-grootte.pdf), geprint op 100%. Past alles? **Bestel dan pas de print**, het kleinste aantal.
 2. **Soldeer** alleen wat jouw product nodig heeft: [print](print/README.md#welke-onderdelen).
 3. **Zet het programma erop** via USB, zie hieronder.
 4. **Sluit aan**: [lichtkrant](docs/lichtkrant.md#aansluiten) of [spreker](docs/spreker.md#aansluiten).
-5. **Test** met een opdracht aan dat ene bordje, bijvoorbeeld `uitruk Dit is een test`.
+5. **Test** met een opdracht aan dat ene bordje, bijvoorbeeld `uitruk Dit is een test` (lichtkrant) of `riedeltje` (Spreker).
 6. **Print het kastje** en bouw alles in: [3d/kastje](3d/kastje/README.md).
 
 ## Programma erop zetten
@@ -49,14 +49,14 @@ Alleen de eerste keer, of als je een instelling verandert.
 1. Installeer in de Arduino IDE **esp32** van Espressif, versie 3.3 of hoger. Kies het bord *ESP32C3 Dev Module*.
 2. Zet **USB CDC On Boot** op *Enabled* en **Partition Scheme** op *Huge APP (3MB No OTA/1MB SPIFFS)*. Updates via wifi blijven gewoon werken: de map heeft een eigen indeling (`partitions.csv`).
 3. Installeer deze bibliotheken: **WebSockets** (Markus Sattler), **ArduinoJson** (7), **U8g2**, **PubSubClient** (Nick O'Leary) en **MD_MAX72XX** (majicDesigns).
-4. Download deze repo en open `p2000/p2000.ino`.
+4. Download deze repo (*Code* → *Download ZIP*), pak hem uit en open `p2000/p2000.ino`. De andere bestanden in die map openen vanzelf mee.
 5. Kies bovenaan in **`config.h`** het product:
 
    ```cpp
    #define PRODUCT  KLEIN        // <<< KLEIN, GROOT of SPREKER
    ```
 
-   Vul bij Klein en Groot ook `MATRIX_MODULES` in, en bij de Spreker `VOLUME`. Meer hoeft niet.
+   Vul daarna alleen het deel van jouw product in: `MATRIX_MODULES` (Klein en Groot), `MATRIX_OMGEKEERD` (Groot: `1` in de 3D-geprinte voorkant) of `VOLUME` (Spreker). Meer hoeft niet.
 6. Kopieer `geheim.example.h` naar **`geheim.h`** en vul de regels met `<<<` in: wifi, logins, ntfy-kanaal en een eigen naam bij `APPARAAT`.
 7. **Haal eerst de voeding los en jumper JP1 eraf.** Steek dan pas de USB-kabel in.
 8. Klik op *Upload*. Lukt dat niet: houd **BOOT** vast, druk op **RESET**, laat **BOOT** los en probeer opnieuw.

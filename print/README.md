@@ -113,7 +113,7 @@ Standaard doen ze niets uit zichzelf. Sluit je er iets op aan, zet dan een regel
 
 ## Scherm
 
-Een scherm van 0,96 inch (SSD1306, 4 pinnen, I²C) past direct op `SCHERM` en **valt helemaal binnen de print**. De 4 witte hoekjes geven de plek aan (27,3 × 27,8 mm). Het hangt boven lage onderdelen, los van de C3 en de andere modules.
+Een scherm van 0,96 inch (SSD1306, 4 pinnen, I²C) past direct op `SCHERM` en **valt helemaal binnen de print**. Hij is 27,3 × 27,8 mm. De 2 witte hoekjes onder het kader `LICHTKRANT` geven aan waar de onderkant komt. Het hangt boven lage onderdelen, los van de C3 en de andere modules.
 
 > **Op je scherm moet van links naar rechts `GND VCC SCL SDA` staan.** Staat er iets anders, gebruik dan draden en verbind naam met naam. Anders zijn plus en min omgedraaid en gaat het scherm stuk.
 
@@ -189,7 +189,7 @@ Ga uit van de opdruk op de print en sla over wat jouw product niet nodig heeft. 
 7. C1 (1000 µF) en C4 (100 µF): lange poot bij de `+`.
 8. Spreker: PCM5102 met 6 pinnen, jack naar de rand. Buck-module met 4 pinnen, van boven naar beneden `VO+`, `GND`, `IN+`, `EN`.
 9. Meet met de ESP en U1 er nog uit. Tussen `+5V` en `GND`, en tussen `12V IN +` en `-`, mag de multimeter niet blijven piepen.
-10. Lichtkrant: zet de 5V aan en meet tussen `GND` en de onderste pin van `JP1`: ongeveer 4,7 tot 5V. Zet de 5V weer uit en dan pas de ESP erin.
+10. Lichtkrant: **sluit de leds nog niet aan**. Zet de 5V aan en meet tussen `GND` en de onderste pin van `JP1`: ongeveer 4,7 tot 5V. Zet de 5V weer uit. Doe dan pas U1 en de ESP erin, en sluit daarna de leds aan. Bij Groot kunnen de leds zonder werkende ESP blijven branden en stukgaan.
 11. Spreker: stel nu eerst de buck af, zie [JP1 en JP2](#jp1-en-jp2). Doe dit **voordat** de ESP erin gaat.
 
 ### JP1 en JP2

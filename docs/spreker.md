@@ -37,8 +37,8 @@ P2000/melding ──> pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 �
 **Eerste keer aanzetten, in deze volgorde:**
 
 1. ESP eruit, JP1 en JP2 eraf, versterker los. Zet de 12 V aan.
-2. Meet tussen `VO+` en `GND` en draai aan het knopje van de buck-module tot er **5,0 V** staat.
-3. Zet de 12 V uit. Zet JP2 en JP1 erop en de ESP erin.
+2. Meet tussen `VO+` en `GND` en draai aan het schroefje van de buck-module tot er **5,0 V** staat.
+3. Zet de 12 V uit. Zet JP2 erop, dan de ESP erin en als laatste JP1 erop. Het programma moet al op de ESP staan.
 4. Zet de 12 V aan en stuur de opdracht `versterker 10`. Het relais klikt. Meet plus en min van de versterkerplug.
 5. Klopt dat, steek dan pas de plug in de versterker.
 
@@ -46,6 +46,7 @@ P2000/melding ──> pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 �
 
 - **Laat de eilanden `+5V` en `GND` leeg.** De 5 V komt van de buck-module.
 - **Sluit niets aan op `COM` en `NO`**: daar staat bij de spreker 12 V op.
+- **Altijd een zekering van 5 A traag** in de rode draad van de 12 V. Zie [veiligheid](../print/README.md#veiligheid).
 - Haal JP1 eraf voordat je USB insteekt.
 - Per kanaal precies 2 speakers van 8 Ω (samen 4 Ω). Verbind de min van een speaker nooit met GND, en links nooit met rechts.
 - **Nooit 5V op de pin van IN/UIT**, en geen 230V op de print.

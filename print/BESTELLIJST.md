@@ -95,6 +95,7 @@ Alleen als je brom hoort:
 - **Relais:** werkt de link niet, zoek dan op artikelnummer `000971`. Neem het losse relais, niet een module.
 - **Q2:** neem de SS8050. Een BC547 is te krap voor het relais.
 - **D1:** de 1N5819 is daar niet los te koop, wel in de diodeset. De 1N4007 zit er ook in.
+- **Mean Well LRS-50-5:** deze heeft blote 230V-klemmen. Zet hem in een eigen, dichte behuizing met trekontlasting, niet in het kastje van de print. Weet je niet hoe, neem dan een dichte 5V-adapter met CE-keurmerk.
 - **Voeding Lichtkrant Groot:** 10 A is een veilige start voor 4 ledprints. Meet de stroom met de opdracht `matrix` voordat je er meer aansluit.
 - **Voeding spreker:** neem 12 V, geen 19 of 24 V. De buck-module kan volgens de verkoper maximaal 20 V hebben.
 - **Buck-module:** eerst op 5,0 V afstellen, zie [spreker](../docs/spreker.md#aansluiten).

@@ -26,7 +26,7 @@ De Pi-kant, de logins en de namen per plek staan bij [Rpi-P2000-home](https://gi
 | Bestand | Wat | Waar |
 | --- | --- | --- |
 | `geheim.h` | wifi, logins en kanaalnaam | op je eigen computer en in de privé-repo, **nooit hier** |
-| `config.h` | jouw keuzes | in deze repo |
+| `config.h` | jouw keuzes | voorbeeld in deze repo. Bewaar je eigen versie als je later een nieuwe ZIP downloadt |
 | `standaard.h` | alle andere waarden, hoef je niet aan te passen | in deze repo |
 
 Bij een upload via USB bewaart het bordje alles. Een update van GitHub gebruikt wat er bewaard is. Verander je een instelling, dan moet dat dus 1 keer via USB.

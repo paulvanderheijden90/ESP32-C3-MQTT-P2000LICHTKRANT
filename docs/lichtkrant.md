@@ -43,7 +43,7 @@ De Pi bepaalt dit per soort melding, met het lijstje `DOEN` in `config.py` op de
 | Op de print | Klein: MAX7219-module 1 | Groot: ledprint 1, kant van IC12 |
 | --- | --- | --- |
 | `GND` | `GND` | GND |
-| `DAT` | `DIN` | data in (pin 2 van IC12) |
+| `DATA` | `DIN` | data in (pin 2 van IC12) |
 | `CS` | `CS` | strobe (pin 1 van IC12) |
 | `CLK` | `CLK` | klok (pin 3 van IC12) |
 
@@ -57,6 +57,7 @@ In de [voorkant van Groot](../3d/voorkant-groot/README.md) zitten de 4094-chips 
 **Let op**
 
 - De 5V van de leds komt **direct van de voeding**, niet via de print. Elke module of ledprint krijgt een eigen rood en zwart paar.
+- **Zet een zekering van 2 A in de rode draad naar de print**, vlak bij de verdeelklem. Zie [veiligheid](../print/README.md#veiligheid).
 - Gebruik 1 voeding voor de print en de leds, zodat alles tegelijk aan en uit gaat.
 - **Groot: nooit 5V op de ledprints zonder werkende ESP.** Leds kunnen dan blijven branden en stukgaan.
 - **Haal JP1 eraf voordat je USB insteekt.**
