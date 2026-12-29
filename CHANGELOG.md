@@ -15,6 +15,8 @@
 - Alleen voetjes voor de Super Mini.
 - `EXTRA PINNEN` is weg, want die pinnen waren al in gebruik. In de plaats: 2 I²C-stekkers met 3,3V, 5V en GND.
 - De 12 V van de versterker gaat nu via het relais in plaats van via een MOSFET. Je hoort dus een klik.
+- Beveiliging: D5 beschermt de 5V tegen omdraaien, samen met de zekering van 2 A. De zekeringen staan op de print.
+- Meer vrije ruimte onder de wifi-antenne, bredere sporen en grotere teksten.
 - Schroefgaten 92 × 72 mm uit elkaar (was 92 × 52 mm).
 
 **Kastje:** 1 kastje voor alle drie, met venster voor het scherm en dopjes voor de gaten die je niet gebruikt.

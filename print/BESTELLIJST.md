@@ -30,8 +30,9 @@ Bestel **deel 1** altijd, en daarna alleen het deel van jouw product.
 | ☐ | U1 | 1 | Levelshifter 74AHCT125 (DIP-14) | € 1,00 | [link](<https://www.tinytronics.nl/nl/componenten/ic's-en-microcontrollerchips/ic's/sn74ahct125n-4-kanaals-level-converter-3.3v-naar-5v-14-pin-dip>) |
 | ☐ | U1 voet | 1 | IC-voet 14 pins | € 0,35 | [link](<https://www.tinytronics.nl/en/components/sockets/14-pins-ic-socket>) |
 | ☐ | J4 | 1 | Schroefklem 3-polig 5.08 mm | € 0,80 | [link](<https://www.tinytronics.nl/en/cables-and-connectors/connectors/screw-terminals/3-pin-screw-terminal-block-connector-5.08mm-distance>) |
+| ☐ | D5 | 1 | Diode 1N5408, 3 A (beveiliging tegen omgedraaide voeding) | niet nagekeken |  |
 | ☐ | Voeding | 1 | Mean Well 5V 10A (LRS-50-5). Klein kan ook met 5V 3A of meer | € 19,25 | [link](<https://www.tinytronics.nl/nl/power/voedingen/5v/mean-well-voeding-5v-10a-switching-power-supply-lrs-50-5>) |
-| ☐ | zekering | 1 | Zekering 2 A met houder, in de plus naar de print | niet nagekeken |  |
+| ☐ | zekering | 1 | Zekering 2 A met houder, in de plus naar de print. **Verplicht** | niet nagekeken |  |
 
 De ledmodules: Klein 3 × MAX7219 4-in-1 (FC-16), Groot 1 tot 4 ledprints TS-A20666.
 
@@ -70,6 +71,7 @@ Alleen als je brom hoort:
 | --- | --- | --- | --- | --- | --- |
 | ☐ | kastje | 4 | Schroef M3 × 10, verzonken kop (deksel) | niet nagekeken |  |
 | ☐ | kastje | 4 | Schroef M3 × 8 (print) | niet nagekeken |  |
+| ☐ | D5, R18 | 1 | Isolatiekousje of krimpkous, stukje | niet nagekeken |  |
 | ☐ | kastje | 2 | Tie-wrap 2,5 mm breed | niet nagekeken |  |
 
 ## 5. Naar keuze

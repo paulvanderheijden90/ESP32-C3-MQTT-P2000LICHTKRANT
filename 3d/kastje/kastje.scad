@@ -181,7 +181,8 @@ module onderdelen() {                     // alleen om te bekijken en te control
     color("#6a2fa0") op(8.5, 62.6, 40.5, 79.3, 1.6, 2.5);            // PCM5102
     color("#222") op(31.3, 67, 38.5, 79.8, 5, 4.1);                  // jack
     color("#1f8a3a") op(60.9, 49.7, 80.9, 60.6, 6, 2.5);             // buck
-    color("#333") translate([px(52.6), py(66.3), zp + 0.1]) cylinder(d = 10.5, h = 21);   // C1
+    color("#333") translate([px(53.1), py(66.3), zp + 0.1]) cylinder(d = 10.5, h = 21);   // C1
+    color("#333") translate([px(44.5), py(64.6), zp + 0.1]) cylinder(d = 5.4, h = 15);    // D5
     color("#333") translate([px(64.5), py(71.6), zp + 0.1]) cylinder(d = 6.5, h = 12);    // C4
     color("#113") op(11.05, 33.6, 38.35, 61.4, 1.6, 11);                 // OLED
     color("#08c") op(13.6, 41.6, 35.8, 54.6, 1.4, 12.6);

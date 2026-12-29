@@ -21,9 +21,9 @@ Elke functie heeft een eigen kader op de print, met alle onderdelen die erbij ho
 | `IN/UIT 1`, `IN/UIT 2` | stekkers met hun weerstanden | alle drie |
 | `SCHERM` | stekker voor het OLED | naar keuze |
 | `I2C` | 2 stekkers voor uitbreiding | naar keuze |
-| `RELAIS` | relais, aansturing en schroefklem | alle drie |
+| `RELAIS` | relais, aansturing, schroefklem en C2 | alle drie |
 | `LICHTKRANT` | U1 en de stekker naar de leds. R8 en R9 zijn voor alle drie | Klein en Groot |
-| `+5V IN GND` | 5V-voeding, C1 en C2. C1 en C2 zijn voor alle drie | Klein en Groot |
+| `+5V` en `GND` | 5V-voeding, D5 en C1. C1 is voor alle drie | Klein en Groot |
 | `SPREKER` en `SPREKER 12V` | geluid, buck-module en 12V-klemmen | Spreker |
 
 ## Bestanden
@@ -51,6 +51,7 @@ Upload `P2000-print-v2.0-gerber.zip`: 2 lagen, 100 × 80 mm, 1,6 mm dik, 1 oz ko
 | J4 (klem `NC COM NO`) | ja | **nee** |
 | U1 met voetje, C3, R11, R12, R13, stekker `LICHTKRANT` | ja | niet nodig |
 | Eilanden `+5V` en `GND` | **voeding 5V** | **leeg laten** |
+| D5 (beveiliging van de 5V) | ja | niet nodig |
 | PCM5102, buck-module, JP2, C4, D3, D4 | nee | ja |
 | R18 en `LED AMP` | nee | ja |
 | Klemmen `12V IN` en `AMP UIT` | **leeg laten** | **voeding 12V en versterker** |
@@ -88,7 +89,7 @@ Sommige Super Mini's hebben een kleurenled op pin 8 of pin 10. Op pin 8 laat hij
 | `JP2` | alleen spreker: 5V van de buck naar de rest van de print. Pas erop als de buck op 5,0 V staat |
 
 - Neem samen hoogstens 1 A uit de 5V-pinnen.
-- De eilanden hebben geen beveiliging tegen omdraaien. `12V IN` wel: de zekering brandt dan door.
+- Draai plus en min niet om. Gebeurt het toch, dan sluit D5 (5V) of D3 (12V) de voeding kort en brandt de zekering door. **Dat werkt alleen als de zekering erin zit.** Haal dan meteen de stekker eruit.
 - Lichtkrant: sluit de dikke GND van de voeding aan vóór de stekker `LICHTKRANT`. Anders loopt de stroom van de leds door de dunne draad.
 
 ## IN/UIT 1 en 2
@@ -135,6 +136,24 @@ Een scherm van 0,96 inch (SSD1306, 4 pinnen, I²C) past direct op `SCHERM` en **
 - Houd de draden kort, hoogstens ongeveer 20 cm.
 - De software gebruikt nu alleen het scherm. Voor iets anders op I²C moet er code bij.
 
+## Veiligheid
+
+| Plek | Zekering | Waar |
+| --- | --- | --- |
+| `+5V` | **2 A** | in de rode draad, vlak bij de verdeelklem |
+| `12V IN` | **5 A traag** | in de rode draad, of de zekeringhouder in het kastje |
+
+- **Altijd met zekering.** Zonder zekering kan een kortsluiting brand geven, en dan beschermen D3 en D5 ook niet.
+- **Nooit 230V** op de print of in het kastje. Gebruik een kant-en-klare voeding met CE-keurmerk, buiten het kastje.
+- Een open voeding zoals de Mean Well LRS heeft blote 230V-klemmen. Die moet in een eigen, dichte behuizing.
+- Haal de spanning eraf voordat je iets aansluit of soldeert.
+- Laat de eerste print een uur draaien terwijl je erbij blijft en voel of er iets heet wordt.
+- Een motor of spoel op `COM` en `NO`? Zet daar een diode of snubber bij, anders branden de contacten in.
+
+Nagerekend voor 1 oz koper: de 12V-sporen worden bij 5 A ongeveer 9 tot 12 °C warmer, de 5V-sporen bij 2 A ongeveer 10 °C. Sporen en afstanden zijn 0,2 mm of meer, dat is ruimer dan JLCPCB nodig heeft.
+
+De wifi-antenne heeft onder zich een vrij stuk zonder koper. De ideale 15 mm rondom past niet op deze print. Leg er geen kabels of metaal overheen.
+
 ## Waarom deze onderdelen
 
 - **U1 (74AHCT125)**: de ESP geeft 3,3V, de lichtkrant wil minstens 3,5V zien. U1 maakt er 5V van. De PCM5102 zit vóór U1, die wil juist 3,3V.
@@ -143,7 +162,7 @@ Een scherm van 0,96 inch (SSD1306, 4 pinnen, I²C) past direct op `SCHERM` en **
 - **K1 met Q1, Q2 en R4 t/m R7**: schakelt de lamp of de 12 V van de versterker. Tijdens het opstarten blijft het relais uit.
 - **R14, R15 (1k)**: begrenzen de stroom bij IN/UIT. **R16, R17 (10k)** houden de pin laag.
 - **D1, JP1 en JP2**: houden USB, de ESP en de buck uit elkaar.
-- **D3**: sluit de 12 V kort als je plus en min omdraait, dan brandt de zekering door. **D4**: houdt omgedraaide spanning weg bij de buck.
+- **D3 en D5**: sluiten de 12 V of de 5 V kort als je plus en min omdraait, dan brandt de zekering door. **D4**: houdt omgedraaide spanning weg bij de buck.
 - **C1, C2, C3, C4**: houden de spanning rustig.
 
 `COM` is op de print verbonden met `12V IN +`, en `NO` met `AMP UIT +`. Daarom gebruik je per print `COM` en `NO`, of de twee 12V-klemmen, maar nooit allebei.
@@ -152,16 +171,18 @@ Een scherm van 0,96 inch (SSD1306, 4 pinnen, I²C) past direct op `SCHERM` en **
 
 Ga uit van de opdruk op de print en sla over wat jouw product niet nodig heeft. Werk van laag naar hoog:
 
-1. Weerstanden: R1 R2 = 220, R4 = 4k7, R6 R14 R15 = 1k, R11 R12 R13 = 100, R18 = 2k2 (staat rechtop), R3 R5 R7 R8 R9 R16 R17 = 10k.
-2. Diodes: D1 (1N5819), D2 (1N4007), D3 (1N5408), D4 (1N5819). Streep aan de kant van de `K`.
+1. Weerstanden: R1 R2 = 220, R4 = 4k7, R6 R14 R15 = 1k, R11 R12 R13 = 100, R18 = 2k2 (staat rechtop, het lijf in de cirkel), R3 R5 R7 R8 R9 R16 R17 = 10k.
+2. Diodes: D1 (1N5819), D2 (1N4007), D3 en D5 (1N5408), D4 (1N5819). Streep aan de kant van de `K`. **D5 staat rechtop:** het lijf in de cirkel, met de streep naar boven. De lange poot gaat naar de `K`.
 3. IC-voet U1: **inkeping naar de USB-kant**. De chip pas als laatste erin.
 4. C2 en C3 (100 nF): maakt niet uit hoe om.
 5. Q1 (BC557) en Q2 (SS8050): platte kant zoals getekend.
 6. Pinnen, voetjes voor de ESP, relais K1 en schroefklemmen (openingen naar de rand).
 7. C1 (1000 µF) en C4 (100 µF): lange poot bij de `+`.
 8. Spreker: PCM5102 met 6 pinnen, jack naar de rand. Buck-module met 4 pinnen, van boven naar beneden `VO+`, `GND`, `IN+`, `EN`.
-9. Meet tussen `+5V` en `GND`: geen blijvende piep. ESP en U1 zijn er dan nog uit.
-10. Spreker: stel nu eerst de buck af, zie [JP1 en JP2](#jp1-en-jp2). Doe dit **voordat** de ESP erin gaat.
+9. Schuif een isolatiekousje om de lange blote poot van D5 en R18. Op R18 kan 12V staan.
+10. Meet met de ESP en U1 er nog uit. Tussen `+5V` en `GND`, en tussen `12V IN +` en `-`, mag de multimeter niet blijven piepen.
+11. Lichtkrant: zet de 5V aan en meet 5V op `JP1`, daarna pas de ESP erin.
+12. Spreker: stel nu eerst de buck af, zie [JP1 en JP2](#jp1-en-jp2). Doe dit **voordat** de ESP erin gaat.
 
 ### JP1 en JP2
 
