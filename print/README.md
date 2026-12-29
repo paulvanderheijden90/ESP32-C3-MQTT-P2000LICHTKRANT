@@ -173,16 +173,16 @@ Ga uit van de opdruk op de print en sla over wat jouw product niet nodig heeft. 
 
 1. Weerstanden: R1 R2 = 220, R4 = 4k7, R6 R14 R15 = 1k, R11 R12 R13 = 100, R18 = 2k2 (staat rechtop, het lijf in de cirkel), R3 R5 R7 R8 R9 R16 R17 = 10k.
 2. Diodes: D1 (1N5819), D2 (1N4007), D3 en D5 (1N5408), D4 (1N5819). Streep aan de kant van de `K`. **D5 staat rechtop:** het lijf in de cirkel, met de streep naar boven. De lange poot gaat naar de `K`.
+   **Vóór het solderen:** schuif een isolatiekousje om de lange blote poot van D5 en van R18. Op R18 kan 12V staan.
 3. IC-voet U1: **inkeping naar de USB-kant**. De chip pas als laatste erin.
 4. C2 en C3 (100 nF): maakt niet uit hoe om.
 5. Q1 (BC557) en Q2 (SS8050): platte kant zoals getekend.
 6. Pinnen, voetjes voor de ESP, relais K1 en schroefklemmen (openingen naar de rand).
 7. C1 (1000 µF) en C4 (100 µF): lange poot bij de `+`.
 8. Spreker: PCM5102 met 6 pinnen, jack naar de rand. Buck-module met 4 pinnen, van boven naar beneden `VO+`, `GND`, `IN+`, `EN`.
-9. Schuif een isolatiekousje om de lange blote poot van D5 en R18. Op R18 kan 12V staan.
-10. Meet met de ESP en U1 er nog uit. Tussen `+5V` en `GND`, en tussen `12V IN +` en `-`, mag de multimeter niet blijven piepen.
-11. Lichtkrant: zet de 5V aan en meet 5V op `JP1`, daarna pas de ESP erin.
-12. Spreker: stel nu eerst de buck af, zie [JP1 en JP2](#jp1-en-jp2). Doe dit **voordat** de ESP erin gaat.
+9. Meet met de ESP en U1 er nog uit. Tussen `+5V` en `GND`, en tussen `12V IN +` en `-`, mag de multimeter niet blijven piepen.
+10. Lichtkrant: zet de 5V aan en meet tussen `GND` en de onderste pin van `JP1`: ongeveer 4,7 tot 5V. Zet de 5V weer uit en dan pas de ESP erin.
+11. Spreker: stel nu eerst de buck af, zie [JP1 en JP2](#jp1-en-jp2). Doe dit **voordat** de ESP erin gaat.
 
 ### JP1 en JP2
 
