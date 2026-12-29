@@ -161,4 +161,23 @@ Ga uit van de opdruk op de print en sla over wat jouw product niet nodig heeft. 
 7. C1 (1000 µF) en C4 (100 µF): lange poot bij de `+`.
 8. Spreker: PCM5102 met 6 pinnen, jack naar de rand. Buck-module met 4 pinnen, van boven naar beneden `VO+`, `GND`, `IN+`, `EN`.
 9. Meet tussen `+5V` en `GND`: geen blijvende piep. ESP en U1 zijn er dan nog uit.
-10. Spreker: stel nu eerst de buck af, zie [spreker](../docs/spreker.md#aansluiten).
+10. Spreker: stel nu eerst de buck af, zie [JP1 en JP2](#jp1-en-jp2). Doe dit **voordat** de ESP erin gaat.
+
+### JP1 en JP2
+
+| Jumper | Verbindt | Wanneer eraf |
+| --- | --- | --- |
+| **JP1** | 5V van de print naar de ESP | elke keer als je USB insteekt |
+| **JP2** | 5V van de buck-module naar de rest van de print | alleen bij het afstellen van de buck |
+
+**Lichtkrant Klein en Groot:** laat JP2 leeg. De 5V komt daar van de voeding op `+5V` en `GND`.
+
+**Spreker:** de buck-module maakt van 12V een spanning die je zelf instelt. Staat die te hoog, dan gaan de ESP en de PCM5102 stuk. Stel hem daarom eerst af, met JP2 eraf:
+
+1. Haal JP1 en JP2 eraf en de ESP eruit. Laat de versterker los.
+2. Zet de 12V aan en meet tussen `VO+` en `GND`.
+3. Draai aan het schroefje van de buck-module tot er **5,0V** staat.
+4. Zet de 12V uit. Zet dan JP2 erop, die blijft er voortaan op.
+5. Zet de ESP erin en daarna JP1 erop.
+
+Daarna verder met [de spreker aansluiten](../docs/spreker.md#aansluiten).
