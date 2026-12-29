@@ -4,6 +4,18 @@
 // ============================================================
 #pragma once
 
+// ---------- IN/UIT 1 en 2 ----------
+// 0 = doet niets uit zichzelf, alleen met de opdracht uit1 / uit2 of als de Pi het vraagt
+// 1 = uitgang, aan bij elke melding
+// 2 = uitgang, aan bij een melding met voorrang. Spreker: aan zolang hij spreekt
+// 3 = ingang voor een knop (tussen de pin en 3V3) of sensor. NOOIT 5V op de pin
+#ifndef INUIT_1
+#define INUIT_1          0     // pin 7
+#endif
+#ifndef INUIT_2
+#define INUIT_2          0     // pin 0
+#endif
+
 // ---------- Voor alle drie ----------
 #ifndef UITGANG_SECONDEN
 #define UITGANG_SECONDEN 15    // zo lang gaan IN/UIT 1 en 2 aan

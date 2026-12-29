@@ -4,7 +4,7 @@ Alles wat alleen bij de lichtkranten hoort. Wifi, MQTT, ntfy en leds staan in [v
 
 ## Wat doet hij
 
-| Bericht | Lichtkrant | OLED | Leds | Relais en uitgangen |
+| Bericht | Lichtkrant | OLED | Leds | Relais, en `IN/UIT` als je die aanzet |
 | --- | --- | --- | --- | --- |
 | melding | tekst loopt rond | tekst, 1 minuut | 10 s flitsen | aan |
 | regionaal proefalarm | tekst loopt rond | tekst, 1 minuut | 10 s flitsen | **uit** |

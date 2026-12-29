@@ -94,7 +94,14 @@ Sommige Super Mini's hebben een kleurenled op pin 8 of pin 10. Op pin 8 laat hij
 
 ## IN/UIT 1 en 2
 
-In `config.h` kies je per aansluiting met `INUIT_1` en `INUIT_2` of het een uitgang of een ingang is. De print blijft hetzelfde.
+Standaard doen ze niets uit zichzelf. Sluit je er iets op aan, zet dan een regel in `config.h`, bijvoorbeeld `#define INUIT_1 3` voor een knop op `IN/UIT 1`. Upload daarna 1 keer via USB.
+
+| Keuze | Wat |
+| --- | --- |
+| `0` | standaard: alleen met de opdracht `uit1` of `uit2`, of als de Pi het vraagt |
+| `1` | uitgang, aan bij elke melding |
+| `2` | uitgang, aan bij een melding met voorrang. Spreker: aan zolang hij spreekt |
+| `3` | ingang voor een knop of sensor. De stand gaat naar MQTT |
 
 | Gebruik | Aansluiten |
 | --- | --- |

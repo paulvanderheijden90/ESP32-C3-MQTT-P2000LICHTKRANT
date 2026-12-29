@@ -8,7 +8,7 @@ Alles wat alleen bij de spreker hoort. Wifi, MQTT, ntfy en leds staan in [verbin
 P2000/melding ──> pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 ──> versterker ──> 4 speakers
 ```
 
-| Bericht | Wat je hoort | Uitgang "bij elke melding" |
+| Bericht | Wat je hoort | `IN/UIT` met keuze `1` |
 | --- | --- | --- |
 | uitruk Steenbergen | riedeltje of kazerne-alarm (`TOON_AAN`), dan 2 keer de tekst | aan |
 | regionaal proefalarm | 4 piepjes, dan 2 keer een vaste zin | **uit** |

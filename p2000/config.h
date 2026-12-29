@@ -19,10 +19,4 @@
 
 #endif
 
-// ---------- IN/UIT 1 en 2: alleen als je er iets op aansluit ----------
-// 0 = uitgang, alleen met een opdracht      1 = uitgang, bij elke melding
-// 2 = uitgang, bij voorrang (Spreker: zolang hij spreekt)      3 = knop of sensor
-#define INUIT_1  1
-#define INUIT_2  2
-
 // Meer nodig? Kijk in standaard.h en zet de regel die je wilt veranderen hieronder.

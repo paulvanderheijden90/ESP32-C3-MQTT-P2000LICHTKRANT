@@ -49,7 +49,6 @@ Bij een upload via USB bewaart het bordje alles. Een update van GitHub gebruikt 
 | `MATRIX_MODULES` | `12` of `20` | [lichtkrant](lichtkrant.md#instellingen): aantal modules |
 | `MATRIX_OMGEKEERD` | `0` | Groot: `1` in de 3D-geprinte voorkant |
 | `VOLUME` | `40` | [Spreker](spreker.md#instellingen-op-de-esp): 0 tot en met 100 |
-| `INUIT_1`, `INUIT_2` | `1`, `2` | pin 7 en 0. Uitgang: `0` alleen met opdracht, `1` elke melding, `2` alleen met voorrang (Spreker: zolang hij spreekt). `3` = ingang. Niets aangesloten? Dan maakt het niet uit |
 
 **Alleen als het nodig is**
 
@@ -65,6 +64,7 @@ Dit staat in `standaard.h`. Wil je iets anders, zet dan een regel in `config.h`,
 | `LDR_LICHT`, `LDR_DONKER` | `1000`, `700` | grens licht en donker, meten met opdracht `ldr` |
 | `DONKER_SEC` | `30` | zo lang donker voordat hij uitgaat. In het logboek staat het meteen |
 | `SCHERM` | `1` | `1` = 0,96 inch (SSD1306), `2` = 1,3 inch (SH1106), `0` = geen. Zit er geen op, dan merkt hij dat zelf |
+| `INUIT_1`, `INUIT_2` | `0`, `0` | pin 7 en 0. `0` = doet niets uit zichzelf, `1` = uitgang bij elke melding, `2` = uitgang bij voorrang (Spreker: zolang hij spreekt), `3` = knop of sensor |
 | `UITGANG_SECONDEN` | `15` | zo lang gaan de uitgangen aan |
 | `MAX_OUD_SEC` | `300` (Spreker `120`) | een melding die later binnenkomt wordt overgeslagen |
 | `UPDATE_AAN` | `1` | `0` = nooit zelf bijwerken |
