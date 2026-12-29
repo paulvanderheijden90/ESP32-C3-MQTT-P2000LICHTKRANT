@@ -16,9 +16,9 @@
 //   stil           de leds flitsen niet
 //   led-indicatie  alleen de leds, 3 keer traag (testoproep), de rest telt dan niet
 //
-// klein.h en groot.h zetten eerst KRANT_BLOK (kolommen per blok), KRANT_RIJEN, KRANT_KLOK (blokken voor de
-// klok), KRANT_MAX (hoogste aantal kolommen), halen algemeen.h op, maken de instellingen
-// modules, omgekeerd, klokAan, scrollMs, herhalen, minuten en naad, en dan dit bestand.
+// klein.h en groot.h zetten eerst KRANT_BLOK (kolommen per blok), KRANT_RIJEN, KRANT_KLOK (blokken
+// voor de klok) en KRANT_MAX (hoogste aantal kolommen), halen algemeen.h op, maken modules en naad,
+// en halen dan dit bestand op.
 // ============================================================
 #pragma once
 
@@ -26,12 +26,17 @@
 int  krantLetter(uint8_t c, uint8_t* kolommen);   // letter zonder lege randen (hoogstens 8), geeft de breedte
 void krantUit(const uint8_t* beeld);              // beeld laten zien, 1 byte per kolom, bit 0 = boven
 void krantAan(bool aan);                          // elke stap: leds aan of helemaal uit
-void krantHelder(int stand);                      // 1 tot en met 10, 0 = gewone helderheid van config.h
-bool krantOpdracht(const String& opdracht, const String& rest);   // extra opdrachten, true = bekend
-void krantInfo();                                 // extra regel bij "info"
+void krantHelder(int stand);                      // helderheid 1 tot en met 10
+
+// ---------- Instellingen, voor Klein en Groot gelijk ----------
+GETAL(helder,     MATRIX_HELDER,    1, 10)
+GETAL(omgekeerd,  MATRIX_OMGEKEERD, 0, 1)
+GETAL(klokAan,    MATRIX_KLOK,      0, 1)
+GETAL(scrollMs,   MATRIX_SCROLL_MS, 10, 200)
+GETAL(herhalen,   MELDING_HERHALEN, 0, 1)
+GETAL(minuten,    MELDING_MINUTEN,  0, 60)
 
 // ---------- Vaste instellingen ----------
-const int PIN_RELAIS = 10;                        // actief laag
 const uint32_t MATRIX_TEST_MS = 12000;  // opdracht "matrix": 3 s alles aan, 9 s nummers
 const uint32_t OLED_MS        = 60000;  // OLED: zo lang een bericht, daarna het verbindingsscherm
 const uint32_t OLED_STATUS_MS = 10000;  // OLED: zo lang een statusregel (bijv. wifi verbonden)
@@ -230,8 +235,8 @@ void krantStap() {                               // 1 kolom opschuiven
   if (nWacht && !krantStatus && (krantRondes == 0 || !krantMag(nu))) krantVolgende();
   bool melding = krantRondes != 0 && !krantStatus;
   bool aan = licht || (melding && nu.nacht);
-  static int stand = 0;
-  int wil = melding ? nu.helder : 0;
+  static int stand = 0;                          // alleen hier zetten: loop() en krantTaak samen op de leds gaat mis
+  int wil = melding && nu.helder ? nu.helder : helder;
   if (wil != stand) krantHelder(stand = wil);
   krantAan(aan);
   if (krantTest() || !aan) return;
@@ -542,8 +547,26 @@ void eigenStatus() {
 }
 
 void eigenInfo() {
-  logf("INFO", "lichtkrant %d blokken, %d ms per kolom, SCHERM=%d", modules, scrollMs, scherm);
-  krantInfo();
+  logf("INFO", "lichtkrant %d blokken, %d ms per kolom, helderheid %d, SCHERM=%d", modules, scrollMs, helder, scherm);
+}
+
+// De helderheid is ook met een opdracht in te stellen. Een andere waarde in config.h gaat voor.
+Preferences geheugen;
+
+void helderLaden() {
+  if (!geheugen.begin("lichtkrant", false)) return;
+  if (VIA_USB && geheugen.getUChar("config", 0) != MATRIX_HELDER) {
+    geheugen.putUChar("config", MATRIX_HELDER);
+    geheugen.putUChar("helder", MATRIX_HELDER);
+  }
+  helder = constrain((int)geheugen.getUChar("helder", helder), 1, 10);
+}
+
+void helderOpdracht(int h) {
+  if (h < 1 || h > 10) { logf("OPDRACHT", "helderheid is %d, kies 1 tot en met 10, bijvoorbeeld: helder 5", helder); return; }
+  helder = h;                                    // krantStap() zet hem op de leds
+  bool ok = geheugen.putUChar("helder", helder) == 1;
+  logf("OPDRACHT", "helderheid %d%s", helder, ok ? ", onthouden" : ", FOUT: niet onthouden na een herstart");
 }
 
 bool eigenOpdracht(const String& opdracht, const String& rest) {
@@ -574,9 +597,12 @@ bool eigenOpdracht(const String& opdracht, const String& rest) {
     logf("OPDRACHT", "  uitruk <tekst>  zelfde, maar met voorrang");
     logf("OPDRACHT", "  doe <woorden> <tekst>  zelf kiezen, bijvoorbeeld: doe krant,helder-10,herhaal-3 Proef");
     logf("OPDRACHT", "  matrix          lichtkrant testen: alles aan, dan de bloknummers");
-    krantOpdracht("help", "");
+    logf("OPDRACHT", "  helder <1-10>   helderheid instellen, wordt onthouden");
     return true;
-  } else if (opdracht != "proef") return krantOpdracht(opdracht, rest);
+  } else if (opdracht == "helder") {
+    helderOpdracht(rest.toInt());
+    return true;
+  } else if (opdracht != "proef") return false;
   verwerk(b, 's');
   return true;
 }
@@ -586,6 +612,7 @@ void lichtkrantPinnen() {                        // helemaal vooraan in setup():
   digitalWrite(PIN_RELAIS, HIGH);                // eerst uit, dan pas uitgang: relais klikt niet
   pinMode(PIN_RELAIS, OUTPUT);
   algemeenPinnen();                              // haalt ook de instellingen op
+  helderLaden();
   kolommen = modules * KRANT_BLOK;
   breedte = naad ? modules * (KRANT_BLOK + 1) - 1 : kolommen;
 }

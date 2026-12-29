@@ -109,7 +109,7 @@ De [ontvanger](https://github.com/paulvanderheijden90/Rpi-P2000-home) zet elke m
 
 ## Instellingen op de ESP
 
-In `config.h`, het deel van de spreker. De algemene instellingen, ook IN/UIT, staan bij [verbinding](verbinding.md#instellen).
+In `config.h` vul je alleen `VOLUME` in. De andere hebben een vaste waarde in `standaard.h`. Zet er alleen een regel van in `config.h` als het nodig is. De algemene instellingen, ook IN/UIT, staan bij [verbinding](verbinding.md#instellen).
 
 | Instelling | Standaard | Wat |
 | --- | --- | --- |

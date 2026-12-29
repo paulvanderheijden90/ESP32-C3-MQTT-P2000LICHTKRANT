@@ -194,6 +194,7 @@ Gebruik nooit `-r`: dan blijft de opdracht op de broker staan. Je kunt opdrachte
 | `status` | verbindingen, geheugen, licht en tellers |
 | `info` | versies, chip en instellingen |
 | `ldr` | lichtsensor nu meten |
+| `i2c` | laat zien wat er op `SCHERM`, `I2C 1` en `I2C 2` zit |
 | `update` | nu kijken of er een nieuwe versie is |
 | `uit1 10`, `uit2 10` | uitgang 10 seconden aan, `0` = uit |
 | `herstart` | opnieuw opstarten |
@@ -209,7 +210,7 @@ Gebruik nooit `-r`: dan blijft de opdracht op de broker staan. Je kunt opdrachte
 | `uitruk P 1 BR woning Markt Steenbergen` | melding met voorrang, relais 15 seconden |
 | `doe krant,helder-10,herhaal-3 Proef` | zelf woorden kiezen, met komma's zonder spaties |
 | `matrix` | alles aan, dan op elk blok zijn nummer |
-| `helder 5` | helderheid 1 tot en met 10, wordt onthouden (alleen Groot) |
+| `helder 5` | helderheid 1 tot en met 10, wordt onthouden |
 
 Deze berichten gaan alleen naar dat ene bordje. Homey en Telegram merken er niets van.
 

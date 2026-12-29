@@ -1,6 +1,6 @@
-# Bouwt Lichtkrant Klein, Lichtkrant Groot en de Spreker zodra VERSIE in p2000.ino hoger is
-# geworden, en zet ze klaar op de branch "update", elk in een eigen map. Daar halen de bordjes hun
-# eigen versie op. Er zitten geen wachtwoorden in: geheim.h is hier niet.
+# Bouwt Lichtkrant Klein, Lichtkrant Groot en de Spreker bij elke wijziging in p2000/, en zet ze
+# klaar op de branch "update", elk in een eigen map. Een
+# bordje haalt zijn eigen versie pas op als VERSIE in p2000.ino hoger is dan wat het heeft. Er zitten geen wachtwoorden in: geheim.h is hier niet.
 name: Update klaarzetten
 on:
   push:
@@ -24,10 +24,10 @@ jobs:
           if git fetch --depth 1 origin update 2>/dev/null; then OUD=$(git show FETCH_HEAD:klein/versie.json | jq -r .versie); fi
           echo "op GitHub: $OUD, in de code: $NIEUW"
           echo "nieuw=$NIEUW" >> "$GITHUB_OUTPUT"
-          if [ "$NIEUW" != "$OUD" ] && [ "$(printf '%s\n' "$OUD" "$NIEUW" | sort -V | tail -1)" = "$NIEUW" ]; then
+          if [ "$(printf '%s\n' "$OUD" "$NIEUW" | sort -V | tail -1)" = "$NIEUW" ]; then
             echo "doen=ja" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::VERSIE is niet hoger dan $OUD, er wordt niets klaargezet"
+            echo "::notice::VERSIE is lager dan $OUD, er wordt niets klaargezet"
           fi
       - uses: arduino/setup-arduino-cli@v2
       - name: Compileren, alle drie

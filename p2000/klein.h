@@ -17,19 +17,12 @@
 #define KRANT_MAX   (32 * 8)
 
 GETAL(modules,    MATRIX_MODULES,   4, 32)
-GETAL(omgekeerd,  MATRIX_OMGEKEERD, 0, 1)
-GETAL(klokAan,    MATRIX_KLOK,      0, 1)
-GETAL(scrollMs,   MATRIX_SCROLL_MS, 10, 200)
-GETAL(helder,     MATRIX_HELDER,    0, 15)
-GETAL(herhalen,   MELDING_HERHALEN, 0, 1)
-GETAL(minuten,    MELDING_MINUTEN,  0, 60)
 const int naad = 0;              // geen ruimte tussen de blokjes
 
 #include "lichtkrant.h"
 
-const int PIN_CLK = 4, PIN_DIN = 21, PIN_CS = 2;   // MAX7219, via de 74AHCT125
 MD_MAX72XX* mx = nullptr;        // pas in setup(): dan is het aantal modules bekend
-int helderNu = 2;                // 0 tot en met 15
+int felheid = 2;                 // 0 tot en met 15, zoals de MAX7219 hem wil
 
 int krantLetter(uint8_t c, uint8_t* k) { return mx->getChar(c, 8, k); }
 
@@ -50,24 +43,21 @@ void krantAan(bool aan) {
   mx->control(MD_MAX72XX::TEST, MD_MAX72XX::OFF);
   mx->control(MD_MAX72XX::DECODE, MD_MAX72XX::OFF);
   mx->control(MD_MAX72XX::SCANLIMIT, 7);
-  mx->control(MD_MAX72XX::INTENSITY, helderNu);
+  mx->control(MD_MAX72XX::INTENSITY, felheid);
   mx->control(MD_MAX72XX::SHUTDOWN, aan ? MD_MAX72XX::OFF : MD_MAX72XX::ON);
 }
 
-void krantHelder(int stand) {      // 1..10 van de Pi omrekenen naar 0..15 van de MAX7219
-  helderNu = stand ? map(stand, 1, 10, 0, 15) : helder;
-  mx->control(MD_MAX72XX::INTENSITY, helderNu);
+void krantHelder(int stand) {      // 1 tot en met 10 omrekenen naar 0 tot en met 15
+  felheid = ((stand - 1) * 15 + 4) / 9;
+  mx->control(MD_MAX72XX::INTENSITY, felheid);
 }
-
-bool krantOpdracht(const String&, const String&) { return false; }
-void krantInfo() { logf("INFO", "helderheid %d", helder); }
 
 void productStart() {
   lichtkrantPinnen();
-  helderNu = helder;
   algemeenMonitor();
-  mx = new MD_MAX72XX(MD_MAX72XX::FC16_HW, PIN_DIN, PIN_CLK, PIN_CS, modules);
+  mx = new MD_MAX72XX(MD_MAX72XX::FC16_HW, PIN_DATA, PIN_KLOK, PIN_KIES, modules);
   if (!mx->begin()) logf("START", "FOUT: te weinig geheugen voor %d modules", modules);
+  krantHelder(helder);
   krantAan(true);
   mx->clear();
   lichtkrantStart();

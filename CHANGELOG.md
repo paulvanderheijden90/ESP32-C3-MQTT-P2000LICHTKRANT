@@ -7,6 +7,10 @@
 - Alleen nog voor de ESP32-C3 Super Mini. Het schermpje van 0,42 inch en het andere bordje zijn eruit.
 - `SCHERM` heeft nieuwe keuzes: `0` geen, `1` 0,96 inch, `2` 1,3 inch. `SCHERM_EXTERN` is vervallen.
 - Spreker: `DIN` van de PCM5102 zit op pin **2** (was 10), de versterker op pin **10** (was 2). Zo passen alle drie op dezelfde print.
+- `config.h` is nu heel kort: alleen product, aantal modules of volume, en IN/UIT. De rest heeft een vaste waarde in `standaard.h`.
+- Alle pinnen staan bij elkaar in `pinnen.h`.
+- Helderheid gaat bij Klein nu ook van 1 tot en met 10, met de opdracht `helder 5`.
+- Nieuwe opdracht `i2c`: laat zien wat er op `SCHERM`, `I2C 1` en `I2C 2` zit.
 - Bijwerken: elk product heeft een eigen map op de branch `update`.
 
 **Print v2.0:** 1 print voor alle drie, 100 × 80 mm.

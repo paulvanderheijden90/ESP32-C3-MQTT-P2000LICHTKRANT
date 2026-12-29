@@ -9,11 +9,13 @@
   Krijgt de meldingen van de Raspberry Pi (Rpi-P2000-home) via MQTT en ntfy tegelijk; de eerste
   telt. Haalt bij elke start en als de wifi terugkomt zelf een nieuwe versie op van GitHub.
 
-  config.h      alle instellingen, behalve de geheime
+  config.h      jouw keuzes, zo kort mogelijk
+  standaard.h   de overige instellingen, hoef je niet aan te passen
   geheim.h      wifi en logins, maak je zelf van geheim.example.h
+  pinnen.h      welke pin waarvoor, hoort bij print v2.0
   algemeen.h    wifi, MQTT, ntfy, logboek, lichtsensor, leds, OLED en opdrachten
   bijwerken.h   nieuwe versie ophalen
-  lichtkrant.h  Klein en Groot: meldingen, wachtrij, klok en relais
+  lichtkrant.h  Klein en Groot: meldingen, wachtrij, klok, helderheid en relais
   klein.h       alleen Klein: MAX7219-modules
   groot.h       alleen Groot: ledprints, met ledprint.h
   spreker.h     alleen Spreker: geluid en versterker
@@ -29,6 +31,7 @@
 #define GROOT   2
 #define SPREKER 3
 #include "config.h"
+#include "standaard.h"
 
 #if PRODUCT == KLEIN
 #include "klein.h"

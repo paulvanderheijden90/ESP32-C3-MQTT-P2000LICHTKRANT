@@ -27,6 +27,7 @@
 #include <esp_sntp.h>
 #include <esp_task_wdt.h>
 #include <sys/time.h>
+#include "pinnen.h"
 #include "mqtt_ca.h"
 
 #if ESP_ARDUINO_VERSION_MAJOR < 3
@@ -153,11 +154,6 @@ const uint16_t MQTT_POORT = 8883;                                // TLS
 #define NTFY_HOST "ntfy.sh"
 char mqttStatus[48], mqttCmd[48], mqttIn[2][48];   // kanalen van dit bordje, zie kanalenMaken()
 
-const int PIN_LED1 = 1, PIN_LED2 = 20;            // LED 1 = MQTT, LED 2 = ntfy
-const int PIN_LED_INTERN = 8;                     // actief laag
-const int PIN_LDR = 3;
-const int PIN_SCL = 5, PIN_SDA = 6;               // OLED, zo zit het op de print
-const int PIN_UIT[2] = { 7, 0 };                  // IN/UIT 1 en 2, aan = 3,3V
 int uitBij[2] = { 0, 0 };                         // wat doen ze, zie INUIT_1 en INUIT_2
 const int INGANG = 3;
 
@@ -506,7 +502,7 @@ void watchdogStart() {
 
 #include "bijwerken.h"
 
-// ---------- OLED ----------
+// ---------- I2C en OLED ----------
 // 128 x 64 op de aansluiting SCHERM: 0,96 inch (SSD1306) of 1,3 inch (SH1106). Zit er geen, dan
 // blijft oled leeg (nullptr) en werkt de rest gewoon door.
 U8G2* oled = nullptr;
@@ -523,11 +519,22 @@ void schermLos() {
   }
 }
 
+void i2cZoek() {                                 // opdracht "i2c": wat zit er op SCHERM, I2C 1 en I2C 2?
+  int n = 0;
+  for (int a = 0x08; a < 0x78; a++) {
+    Wire.beginTransmission(a);
+    if (Wire.endTransmission()) continue;
+    n++;
+    logf("I2C", "adres 0x%02X gevonden%s", a, a == 0x3C || a == 0x3D ? " (OLED)" : "");
+  }
+  if (!n) logf("I2C", "niets gevonden");
+}
+
 void schermStart() {
-  if (!scherm) { logf("START", "zonder OLED"); return; }
   schermLos();
   Wire.begin(PIN_SDA, PIN_SCL);
   Wire.setTimeOut(50);
+  if (!scherm) { logf("START", "zonder OLED"); return; }
   int adres = 0;
   for (int a : { 0x3C, 0x3D }) {
     if (adres) break;
@@ -586,9 +593,9 @@ void inUitStart() {
   uitBij[0] = inUit1;
   uitBij[1] = inUit2;
   for (int i = 0; i < 2; i++) {
-    if (uitBij[i] == INGANG) { pinMode(PIN_UIT[i], INPUT_PULLDOWN); continue; }
-    digitalWrite(PIN_UIT[i], LOW);
-    pinMode(PIN_UIT[i], OUTPUT);
+    if (uitBij[i] == INGANG) { pinMode(PIN_IN_UIT[i], INPUT_PULLDOWN); continue; }
+    digitalWrite(PIN_IN_UIT[i], LOW);
+    pinMode(PIN_IN_UIT[i], OUTPUT);
   }
 }
 
@@ -598,12 +605,12 @@ void inUitStap() {
   for (int i = 0; i < 2; i++) {
     if (uitBij[i] != INGANG) {
       bool aan = nogBezig(uitTot[i]) || uitVast[i];
-      digitalWrite(PIN_UIT[i], aan ? HIGH : LOW);
+      digitalWrite(PIN_IN_UIT[i], aan ? HIGH : LOW);
       if (aan != laatst[i]) logf("UITGANG", "%d %s", i + 1, aan ? "aan" : "uit");
       laatst[i] = aan;
       continue;
     }
-    bool nu = digitalRead(PIN_UIT[i]) == HIGH;
+    bool nu = digitalRead(PIN_IN_UIT[i]) == HIGH;
     if (nu != laatst[i]) { laatst[i] = nu; sinds[i] = millis(); }
     if (nu == inAan[i] || millis() - sinds[i] < INGANG_MS) continue;
     inAan[i] = nu;
@@ -695,6 +702,7 @@ void opdrachtVerwerk(String regel) {
          w > ldrLicht ? "licht" : w < ldrDonker ? "donker" : "ertussenin", ldrLicht, ldrDonker,
          lichtsensor ? "aan" : "uit in config.h");
   }
+  else if (opdracht == "i2c") i2cZoek();
   else if (opdracht == "update") {
     Preferences p;
     p.begin("update", false);
@@ -708,6 +716,7 @@ void opdrachtVerwerk(String regel) {
     logf("OPDRACHT", "  status          status nu tonen");
     logf("OPDRACHT", "  info            versies, chip en instellingen");
     logf("OPDRACHT", "  ldr             lichtsensor nu meten");
+    logf("OPDRACHT", "  i2c             zoeken wat er op SCHERM en I2C zit");
     logf("OPDRACHT", "  update          nu kijken of er een nieuwe versie is");
     logf("OPDRACHT", "  uit1 <sec>      uitgang 1 aan (0 = uit), ook uit2");
     eigenOpdracht("help", "");

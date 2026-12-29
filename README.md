@@ -56,7 +56,7 @@ Alleen de eerste keer, of als je een instelling verandert.
    #define PRODUCT  KLEIN        // <<< KLEIN, GROOT of SPREKER
    ```
 
-   Kijk ook of de instellingen van dat product kloppen, zoals `MATRIX_MODULES`.
+   Vul bij Klein en Groot ook `MATRIX_MODULES` in, en bij de Spreker `VOLUME`. Meer hoeft niet.
 6. Kopieer `geheim.example.h` naar **`geheim.h`** en vul de regels met `<<<` in: wifi, logins, ntfy-kanaal en een eigen naam bij `APPARAAT`.
 7. **Haal eerst de voeding los en jumper JP1 eraf.** Steek dan pas de USB-kabel in.
 8. Klik op *Upload*. Lukt dat niet: houd **BOOT** vast, druk op **RESET**, laat **BOOT** los en probeer opnieuw.

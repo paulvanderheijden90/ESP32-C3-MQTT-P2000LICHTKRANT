@@ -134,6 +134,7 @@ Een scherm van 0,96 inch (SSD1306, 4 pinnen, I²C) past direct op `SCHERM` en **
 - **`SCL` en `SDA` mogen hoogstens 3,3V zijn.** Voed een I²C-module daarom op `3V3`. De `5V` is alleen voor een module die zelf 3,3V op `SCL` en `SDA` zet.
 - Elke module op I²C heeft een eigen adres nodig. Het scherm gebruikt `0x3C` of `0x3D`.
 - Houd de draden kort, hoogstens ongeveer 20 cm.
+- Met de opdracht `i2c` zie je of het bordje de module ziet.
 - De software gebruikt nu alleen het scherm. Voor iets anders op I²C moet er code bij.
 
 ## Veiligheid

@@ -29,8 +29,6 @@ GETAL(ampSchakel, VERSTERKER,          0, 1)
 GETAL(ampStartMs, VERSTERKER_START_MS, 0, 10000)
 GETAL(ampNaSec,   VERSTERKER_NA_SEC,   0, 60)
 
-const int PIN_BCK = 4, PIN_LCK = 21, PIN_DIN = 2;    // PCM5102, dezelfde 3 pinnen als de lichtkrant
-const int PIN_AMP = 10;                         // relais, schakelt de 12V van de versterker. Actief laag
 const char* TOPIC_AUDIO = "esp/cmd/spreker/audio";   // vast: de Pi stuurt het geluid 1 keer, voor alle sprekers
 enum { ALLEEN_OPDRACHT, BIJ_MELDING, TIJDENS_SPREKEN };   // keuzes van INUIT_1 en INUIT_2, 3 = ingang
 
@@ -71,7 +69,7 @@ void ampVraag(uint32_t ms) {                    // aan, en minstens nog zo lang 
   uint32_t nu = millis();
   if (!ampAan || (int32_t)(nu + ms - ampTot) > 0) ampTot = nu + ms;
   bool nieuw = !ampAan;
-  if (nieuw) { ampAan = true; ampSinds = nu; digitalWrite(PIN_AMP, LOW); }
+  if (nieuw) { ampAan = true; ampSinds = nu; digitalWrite(PIN_RELAIS, LOW); }
   portEXIT_CRITICAL(&ampSlot);
   if (nieuw) logf("AMP", "versterker aan");
 }
@@ -80,7 +78,7 @@ void ampStap() {                                // in loop()
   if (!ampSchakel) return;                      // 0 = altijd aan
   portENTER_CRITICAL(&ampSlot);
   bool klaar = ampAan && !spreekt && (int32_t)(millis() - ampTot) >= 0;
-  if (klaar) { ampAan = false; digitalWrite(PIN_AMP, HIGH); }
+  if (klaar) { ampAan = false; digitalWrite(PIN_RELAIS, HIGH); }
   portEXIT_CRITICAL(&ampSlot);
   if (klaar) logf("AMP", "versterker uit");
 }
@@ -287,9 +285,9 @@ bool i2sStart() {
   std.clk_cfg = I2S_STD_CLK_DEFAULT_CONFIG(22050);
   std.slot_cfg = I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO);
   std.gpio_cfg.mclk = I2S_GPIO_UNUSED;
-  std.gpio_cfg.bclk = (gpio_num_t)PIN_BCK;
-  std.gpio_cfg.ws = (gpio_num_t)PIN_LCK;
-  std.gpio_cfg.dout = (gpio_num_t)PIN_DIN;
+  std.gpio_cfg.bclk = (gpio_num_t)PIN_KLOK;
+  std.gpio_cfg.ws = (gpio_num_t)PIN_DATA;
+  std.gpio_cfg.dout = (gpio_num_t)PIN_KIES;
   std.gpio_cfg.din = I2S_GPIO_UNUSED;
   return i2s_channel_init_std_mode(i2s, &std) == ESP_OK && i2s_channel_enable(i2s) == ESP_OK;
 }
@@ -554,8 +552,8 @@ void oledTonen() {
 // ---------- Start ----------
 void productStart() {
   algemeenPinnen();                             // haalt ook de instellingen op
-  digitalWrite(PIN_AMP, ampSchakel ? HIGH : LOW);   // eerst de stand, dan pas uitgang: geen plof
-  pinMode(PIN_AMP, OUTPUT);
+  digitalWrite(PIN_RELAIS, ampSchakel ? HIGH : LOW);   // eerst de stand, dan pas uitgang: geen plof
+  pinMode(PIN_RELAIS, OUTPUT);
   ampAan = !ampSchakel;
   audioSlot = xSemaphoreCreateMutex();
   bijlageRij = xQueueCreate(4, sizeof(Bijlage));

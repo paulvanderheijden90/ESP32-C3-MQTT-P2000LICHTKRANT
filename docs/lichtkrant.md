@@ -82,21 +82,29 @@ Handig voor een breadboard: bouw hem precies zo op als op de print.
 
 ## Instellingen
 
-In `config.h`. De algemene instellingen staan bij [verbinding](verbinding.md#instellen).
+In `config.h` vul je alleen dit in:
+
+| Instelling | Klein | Groot |
+| --- | --- | --- |
+| `MATRIX_MODULES` | 1 strip van 4-in-1 = `4`, 3 strips = `12` | 1 ledprint = `5`, 4 ledprints = `20` |
+| `MATRIX_OMGEKEERD` | - | `1` in de 3D-geprinte voorkant |
+
+De helderheid stel je in met de opdracht `helder 5`, die onthoudt hij.
+
+Alleen als het nodig is, zet je een van deze regels erbij. De standaard staat in `standaard.h`:
 
 | Instelling | Klein | Groot | Wat |
 | --- | --- | --- | --- |
-| `MATRIX_MODULES` | `12` | `20` | Klein: blokjes van 8x8, een strip van 4-in-1 = 4. Groot: blokken, 5 per ledprint |
-| `MATRIX_HELDER` | `2` | `7` | helderheid. Klein 0 tot en met 15, Groot 1 tot en met 10. Feller = meer stroom |
+| `MATRIX_HELDER` | `2` | `7` | helderheid 1 tot en met 10, feller = meer stroom |
 | `MATRIX_OMGEKEERD` | `0` | `0` | `1` = beeld 180° draaien |
 | `MATRIX_SCROLL_MS` | `40` | `50` | snelheid, lager is sneller |
-| `MATRIX_INDELING` | - | `0` | bedrading van de ledprints: `0`, `2`, `8` of `10` |
-| `MATRIX_NAAD` | - | `0` | `1` = ruimte tussen de blokken telt mee |
-| `MATRIX_KLOK` | `1` | `1` | klok aan of uit |
+| `MATRIX_KLOK` | `1` | `1` | `0` = geen klok |
 | `MELDING_HERHALEN` | `1` | `1` | `0` = 1 keer voorbij |
 | `MELDING_MINUTEN` | `1` | `1` | zo lang loopt een melding rond, `0` = blijven lopen |
+| `MATRIX_INDELING` | - | `0` | tekst onleesbaar? Probeer `2`, `8` en `10` |
+| `MATRIX_NAAD` | - | `0` | `1` = ruimte tussen de blokken telt mee |
 
-> Groot met 5 schermen: zet `MATRIX_MODULES` op `5`.
+De overige instellingen staan bij [verbinding](verbinding.md#instellen).
 
 ## Opdrachten
 
@@ -111,7 +119,7 @@ Naast die voor [alle bordjes](berichten.md#alle-bordjes):
 | `proef <tekst>` | regionaal proefalarm nadoen, zonder relais |
 | `doe krant,helder-10,herhaal-3 Proef` | zelf woorden kiezen en proberen |
 | `matrix` | 3 seconden alles aan, dan op elk blok zijn nummer |
-| `helder 5` | helderheid 1 tot en met 10, wordt onthouden (alleen Groot) |
+| `helder 5` | helderheid 1 tot en met 10, wordt onthouden |
 
 ## Problemen
 

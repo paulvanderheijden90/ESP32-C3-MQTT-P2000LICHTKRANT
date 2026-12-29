@@ -26,28 +26,50 @@ De Pi-kant, de logins en de namen per plek staan bij [Rpi-P2000-home](https://gi
 | Bestand | Wat | Waar |
 | --- | --- | --- |
 | `geheim.h` | wifi, logins en kanaalnaam | op je eigen computer en in de privé-repo, **nooit hier** |
-| `config.h` | alle andere instellingen | in deze repo |
+| `config.h` | jouw keuzes | in deze repo |
+| `standaard.h` | alle andere waarden, hoef je niet aan te passen | in deze repo |
 
-Bij een upload via USB bewaart het bordje alles uit die twee bestanden. Een update van GitHub gebruikt wat er bewaard is. Verander je een instelling, dan moet dat dus 1 keer via USB.
+Bij een upload via USB bewaart het bordje alles. Een update van GitHub gebruikt wat er bewaard is. Verander je een instelling, dan moet dat dus 1 keer via USB.
+
+**Zelf invullen in `geheim.h`**
+
+| Instelling | Wat |
+| --- | --- |
+| `WIFI_SSID`, `WIFI_PASSWORD` | wifi, alleen 2,4 GHz |
+| `APPARAAT` | eigen naam van dit bordje, elke naam maar 1 keer gebruiken |
+| `MQTT_HOST` | adres van de broker, leeg = MQTT uit |
+| `MQTT_USER`, `MQTT_PASS` | EMQX-login, let op hoofdletters |
+| `NTFY_TOPIC` | lichtkrant: gelijk aan `NTFY_URL` van de ontvanger. Spreker: gelijk aan `NTFY_URL` van het spraakprogramma, een ander kanaal. Houd ze geheim |
+
+**Kiezen in `config.h`**
 
 | Instelling | Standaard | Wat |
 | --- | --- | --- |
 | `PRODUCT` | `KLEIN` | `KLEIN`, `GROOT` of `SPREKER` |
-| `WIFI_SSID`, `WIFI_PASSWORD` | **zelf invullen** | wifi, alleen 2,4 GHz |
-| `APPARAAT` | naam van het product | eigen naam van dit bordje, elke naam maar 1 keer gebruiken |
-| `MQTT_HOST` | **zelf invullen** | adres van de broker, leeg = MQTT uit |
-| `MQTT_USER`, `MQTT_PASS` | **zelf invullen** | EMQX-login, let op hoofdletters |
-| `MQTT_LOG` | `1` | logboek ook via MQTT |
-| `NTFY_AAN` | `1` | `0` = alleen MQTT |
-| `NTFY_TOPIC` | **zelf invullen** | lichtkrant: gelijk aan `NTFY_URL` van de ontvanger. Spreker: gelijk aan `NTFY_URL` van het spraakprogramma, een ander kanaal. Houd ze geheim |
-| `UPDATE_AAN` | `1` | `0` = nooit zelf bijwerken |
-| `MAX_OUD_SEC` | `300` (Spreker `120`) | een melding die later binnenkomt wordt overgeslagen |
+| `MATRIX_MODULES` | `12` of `20` | [lichtkrant](lichtkrant.md#instellingen): aantal modules |
+| `MATRIX_OMGEKEERD` | `0` | Groot: `1` in de 3D-geprinte voorkant |
+| `VOLUME` | `40` | [Spreker](spreker.md#instellingen-op-de-esp): 0 tot en met 100 |
+| `INUIT_1`, `INUIT_2` | `1`, `2` | pin 7 en 0. Uitgang: `0` alleen met opdracht, `1` elke melding, `2` alleen met voorrang (Spreker: zolang hij spreekt). `3` = ingang. Niets aangesloten? Dan maakt het niet uit |
+
+**Alleen als het nodig is**
+
+Dit staat in `standaard.h`. Wil je iets anders, zet dan een regel in `config.h`, bijvoorbeeld:
+
+```cpp
+#define LICHTSENSOR 0
+```
+
+| Instelling | Standaard | Wat |
+| --- | --- | --- |
 | `LICHTSENSOR` | `1` | `0` = altijd aan, ook in het donker |
 | `LDR_LICHT`, `LDR_DONKER` | `1000`, `700` | grens licht en donker, meten met opdracht `ldr` |
 | `DONKER_SEC` | `30` | zo lang donker voordat hij uitgaat. In het logboek staat het meteen |
-| `SCHERM` | `1` | OLED op de aansluiting `SCHERM`: `0` geen, `1` 0,96 inch (SSD1306), `2` 1,3 inch (SH1106). Zit er geen, dan maakt dat niet uit |
-| `INUIT_1`, `INUIT_2` | `1`, `2` | pin 7 en 0. Uitgang: `0` alleen met opdracht, `1` elke melding, `2` alleen met voorrang (Spreker: zolang hij spreekt). `3` = ingang |
+| `SCHERM` | `1` | `1` = 0,96 inch (SSD1306), `2` = 1,3 inch (SH1106), `0` = geen. Zit er geen op, dan merkt hij dat zelf |
 | `UITGANG_SECONDEN` | `15` | zo lang gaan de uitgangen aan |
+| `MAX_OUD_SEC` | `300` (Spreker `120`) | een melding die later binnenkomt wordt overgeslagen |
+| `UPDATE_AAN` | `1` | `0` = nooit zelf bijwerken |
+| `NTFY_AAN` | `1` | `0` = alleen MQTT |
+| `MQTT_LOG` | `1` | `0` = logboek alleen via USB |
 
 ## Leds
 
@@ -122,6 +144,8 @@ De reden van de laatste start staat bij `info`.
 | Bestand | Gebruikt door |
 | --- | --- |
 | `algemeen.h`, `bijwerken.h`, `mqtt_ca.h` | alle drie |
+| `pinnen.h` | alle drie, hoort bij print v2.0 |
+| `config.h`, `standaard.h` | alle drie |
 | `lichtkrant.h` | Klein en Groot |
 | `klein.h` | Klein |
 | `groot.h`, `ledprint.h` | Groot |
