@@ -49,21 +49,37 @@ De Pi bepaalt dit per soort melding, met het lijstje `DOEN` in `config.py` op de
 
 | Wat | Klein | Groot |
 | --- | --- | --- |
-| Voeding | 5V, minstens 3 A | 5V, 10 A of meer voor 4 ledprints |
+| Voeding van 5V | minstens 3 A | 10 A of meer voor 4 ledprints |
+| Voeding van 12 of 24V | via een converter naar 5V, 5 A | alleen voor 1 ledprint, eerst meten |
 | Volgende module | uitgang van module 1 naar ingang van module 2 | `D_OUT`, `STR_OUT` en `CP_OUT` naar data, strobe en klok |
 
 In de [voorkant van Groot](../3d/voorkant-groot/README.md) zitten de 4094-chips onder. Van voren gezien hangt de eerste ledprint dan rechts, van achter gezien links. Zet daarbij `MATRIX_OMGEKEERD` op `1`.
 
 **Let op**
 
-- De 5V van de leds komt **direct van de voeding**, niet via de print. Elke module of ledprint krijgt een eigen rood en zwart paar.
-- **Zet een zekering van 2 A in de rode draad naar de print**, vlak bij de verdeelklem. Zie [veiligheid](../print/README.md#veiligheid).
+- **De print krijgt 5V op de klem `5/12V IN`, met JP2 op stand `5V`.** Zie [JP1 en JP2](../print/README.md#jp1-en-jp2).
+- De 5V van de leds komt **direct van de verdeelklemmen**, niet via de print. Elke module of ledprint krijgt een eigen rood en zwart paar, van 0,75 mm² of dikker.
+- **Voeding van 12 of 24V:** zet er een converter naar 5V tussen. Rood is de ingang, geel is +5V. Meet eerst 5V aan de uitgang. Zet nooit twee converters parallel.
+- **Groot:** plaats C5 (1000 µF) op de print. Die vangt de stroompieken van de leds op. Houd de draad van de verdeelklemmen naar de print kort, hoogstens 20 cm. Lukt dat niet, of flikkeren 4 ledprints toch, zet dan ook een elco van 1000 µF op de verdeelklemmen, met de lange poot aan +5V.
 - Gebruik 1 voeding voor de print en de leds, zodat alles tegelijk aan en uit gaat.
 - **Groot: nooit 5V op de ledprints zonder werkende ESP.** Leds kunnen dan blijven branden en stukgaan.
 - **Haal JP1 eraf voordat je USB insteekt.**
 - **Nooit 5V op een pin van de ESP**, ook niet bij IN/UIT. Hij kan maar 3,3V hebben.
-- **Geen 230V op de print.** Relais: hoogstens 30V en 5 A.
+- **Geen 230V op de print, en geen 24V op `5/12V IN`.**
+- **Lamp of zoemer:** op `COM` en `NO` van de klem `LAMP/AMP`, met een eigen voeding en zekering. Hoogstens 30V en 5 A. De led `UITGANG AAN` brandt als het relais aan is.
 - Groot: begin met 1 ledprint en meet de stroom met de opdracht `matrix` voordat je de voeding kiest.
+
+### Zekeringen
+
+| Waar | Zekering |
+| --- | --- |
+| Rode draad naar `5/12V IN` van de print | 2 A |
+| Rode draad naar elke module (Klein) | 2 A per stuk |
+| Rode draad naar elke ledprint (Groot) | 3 A per stuk, voorlopig: meet eerst de stroom |
+| Rode draad vóór de converter, bij 12 of 24V | 3 A traag |
+| Plus van de lamp of zoemer | passend bij de lamp, hoogstens 5 A |
+
+Zet ze vlak bij de verdeelklemmen, en die van de converter vlak bij de voeding. Een zekeringblok met vlakzekeringen is het handigst.
 
 ### Pinnen
 
@@ -75,6 +91,8 @@ Handig voor een breadboard: bouw hem precies zo op als op de print.
 | CS of strobe | GPIO 2 | via de 74AHCT125 en 100 Ω, met 10 kΩ van GPIO 2 naar 3V3 |
 | klok | GPIO 4 | via de 74AHCT125 en 100 Ω, met 10 kΩ van GPIO 4 naar GND |
 | relais | GPIO 10 | laag = aan, via Q1 en Q2 |
+| LED `UITGANG AAN` | - | via 1 kΩ naast de spoel van het relais |
+| LED `5V OK` | - | via 1 kΩ tussen 5V en GND |
 | LED 1 (MQTT) | GPIO 1 | via 220 Ω, korte poot aan GND |
 | LED 2 (ntfy) | GPIO 20 | via 220 Ω, korte poot aan GND |
 | LDR | GPIO 3 | tussen 3V3 en GPIO 3, met 10 kΩ van GPIO 3 naar GND |
@@ -126,6 +144,7 @@ Naast die voor [alle bordjes](berichten.md#alle-bordjes):
 
 | Wat je ziet | Wat je doet |
 | --- | --- |
+| Led `5V OK` blijft uit | kijk naar de voeding, de zekering en JP2 |
 | Lichtkrant donker | is het licht genoeg? Kijk met `ldr` en `status` |
 | Groot: tekst onleesbaar op alle prints | probeer `MATRIX_INDELING` 0, 2, 8 en 10 |
 | Groot: vanaf 1 print gaat het mis | controleer `STR_OUT`, `CP_OUT` en `D_OUT` van de print ervoor |

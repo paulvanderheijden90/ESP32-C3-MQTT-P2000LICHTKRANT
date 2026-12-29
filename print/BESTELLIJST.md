@@ -16,12 +16,16 @@ Bestel **deel 1** altijd, en daarna alleen het deel van jouw product.
 | ☐ | J12 + J13 | 2 | Female header 8 pins | € 0,22 per stuk | [link](<https://www.tinytronics.nl/nl/kabels-en-connectoren/connectoren/pin-headers/female/8-pins-header-female>) |
 | ☐ | LDR | 1 | Lichtsensor GL5528 | niet nagekeken | [link](<https://www.tinytronics.nl/nl/sensoren/optisch/licht-en-kleur/gl5528-ldr-lichtgevoelige-weerstand>) |
 | ☐ | LED 1 LED 2 | 2 | Led geel of rood. Voorkant van Groot: 5 mm. Lijst van Klein en het kastje: 3 mm | niet nagekeken | |
-| ☐ | R1 t/m R18 | 1 | Weerstandset 10 ohm - 1M: 2 × 220, 1 × 4k7, 3 × 1k, 7 × 10k. Lichtkrant ook 3 × 100. Spreker ook 1 × 2k2 (kijk of die in de set zit) | € 5,50 | [link](<https://www.tinytronics.nl/en/components/resistors/resistors/10%CF%89-1m%CF%89-resistor-set>) |
+| ☐ | LED 5V OK | 1 | Led 3 mm, rood of geel | niet nagekeken | |
+| ☐ | R1 t/m R19 | 1 | Weerstandset 10 ohm - 1M: 2 × 220, 1 × 4k7, 5 × 1k, 7 × 10k. Lichtkrant ook 3 × 100 | € 5,50 | [link](<https://www.tinytronics.nl/en/components/resistors/resistors/10%CF%89-1m%CF%89-resistor-set>) |
 | ☐ | D1 (1N5819), D2 (1N4007). Spreker ook D4 (1N5819) | 1 | Diodeset 100 stuks | € 5,00 | [link](<https://www.tinytronics.nl/nl/componenten/diodes/diode-set-100-stuks>) |
-| ☐ | C1 | 1 | Elco 1000uF 25V - 5 stuks (10 mm dik) | € 1,10 | [link](<https://www.tinytronics.nl/nl/componenten/condensatoren/aishi-elektrolytische-condensator-1000uf-25v-5-stuks>) |
+| ☐ | C1, C5 | 1 | Elco 1000uF 25V - 5 stuks (10 mm dik). C5 alleen bij Groot | € 1,10 | [link](<https://www.tinytronics.nl/nl/componenten/condensatoren/aishi-elektrolytische-condensator-1000uf-25v-5-stuks>) |
 | ☐ | C2 C3 | 1 | Keramische condensator 100nF - 10 stuks | € 0,70 | [link](<https://www.tinytronics.nl/nl/componenten/condensatoren/knscha-keramische-condensator-100nf-50v-10-stuks>) |
 | ☐ | Alle pinnen | 2 | Male header 40 pins | niet nagekeken | [link](<https://www.tinytronics.nl/en/cables-and-connectors/connectors/pin-headers/male/40-pins-header-male>) |
 | ☐ | JP1, JP2 | 1 | Jumpers 2.54 mm - 10 stuks | € 0,50 | [link](<https://www.tinytronics.nl/nl/kabels-en-connectoren/connectoren/pin-headers/female/2p-jumper-met-inkeping-10-stuks>) |
+| ☐ | D3 | 1 | Diode 1N5408, 3 A (beveiliging tegen omgedraaide voeding) | niet nagekeken |  |
+| ☐ | J4 | 1 | Schroefklem 3-polig 5.08 mm | € 0,80 | [link](<https://www.tinytronics.nl/en/cables-and-connectors/connectors/screw-terminals/3-pin-screw-terminal-block-connector-5.08mm-distance>) |
+| ☐ | J20 | 1 | Schroefklem 2-polig 5.08 mm | € 0,75 per stuk | [TinyTronics](<https://www.tinytronics.nl/en/cables-and-connectors/connectors/screw-terminals/2-pin-screw-terminal-block-connector-5.08mm-distance>) |
 
 ## 2. Lichtkrant Klein en Groot
 
@@ -29,10 +33,13 @@ Bestel **deel 1** altijd, en daarna alleen het deel van jouw product.
 | --- | --- | --- | --- | --- | --- |
 | ☐ | U1 | 1 | Levelshifter 74AHCT125 (DIP-14) | € 1,00 | [link](<https://www.tinytronics.nl/nl/componenten/ic's-en-microcontrollerchips/ic's/sn74ahct125n-4-kanaals-level-converter-3.3v-naar-5v-14-pin-dip>) |
 | ☐ | U1 voet | 1 | IC-voet 14 pins | € 0,35 | [link](<https://www.tinytronics.nl/en/components/sockets/14-pins-ic-socket>) |
-| ☐ | J4 | 1 | Schroefklem 3-polig 5.08 mm | € 0,80 | [link](<https://www.tinytronics.nl/en/cables-and-connectors/connectors/screw-terminals/3-pin-screw-terminal-block-connector-5.08mm-distance>) |
-| ☐ | D5 | 1 | Diode 1N5408, 3 A (beveiliging tegen omgedraaide voeding) | niet nagekeken |  |
 | ☐ | Voeding | 1 | Mean Well 5V 10A (LRS-50-5). Klein kan ook met 5V 3A of meer | € 19,25 | [link](<https://www.tinytronics.nl/nl/power/voedingen/5v/mean-well-voeding-5v-10a-switching-power-supply-lrs-50-5>) |
-| ☐ | zekering | 1 | Zekering 2 A met houder, in de plus naar de print. **Verplicht** | niet nagekeken |  |
+| ☐ | converter | 1 | Alleen bij een voeding van 12 of 24 V: converter naar 5 V, 5 A (K240505, 8 tot 36 V in). Niet voor Groot met 4 ledprints | € 10,17, heb je al | Amazon.nl, merk Eujgoov |
+| ☐ | zekering | 1 | 2 A, in de plus naar de print. **Verplicht** | niet nagekeken |  |
+| ☐ | zekering | 1 per module | Klein 2 A, Groot 3 A (voorlopig, eerst meten), in de plus naar elke module of ledprint. **Verplicht** | niet nagekeken |  |
+| ☐ | zekering | 1 | Voor de lamp of zoemer, passend bij de lamp en hoogstens 5 A, met houder. Alleen als je er een aansluit | niet nagekeken |  |
+| ☐ | zekering | 1 | 3 A traag met houder, vóór de converter. Alleen met converter | niet nagekeken |  |
+| ☐ | zekeringblok | 1 | Zekeringblok voor vlakzekeringen, minstens 1 plek per module en 1 voor de print | niet nagekeken |  |
 
 De ledmodules: Klein 3 × MAX7219 4-in-1 (FC-16), Groot 1 tot 4 ledprints TS-A20666.
 
@@ -47,11 +54,9 @@ De ledmodules: Klein 3 × MAX7219 4-in-1 (FC-16), Groot 1 tot 4 ledprints TS-A20
 | ☐ | kastje | 1 | DC-chassisdeel metaal 5,5 × 2,1 mm (DC-099) | € 0,75 | [TinyTronics](<https://www.tinytronics.nl/en/cables-and-connectors/connectors/dc-jack>) |
 | ☐ | kastje | 1 | Zekeringhouder inbouw 5 × 20 mm, 10 A | € 0,85 | [Bits & Parts](<https://www.bitsandparts.nl/Zekeringhouder-Inbouw-5x20mm-p118816>) |
 | ☐ | zekering | 2 | Glaszekering 5 × 20 mm, 5 A traag (1 reserve) | niet nagekeken |  |
-| ☐ | D3 | 1 | Diode 1N5408, 3 A (beveiliging tegen omgedraaide voeding) | niet nagekeken |  |
-| ☐ | J20, J21 | 2 | Schroefklem 2-polig 5.08 mm | € 0,75 per stuk | [TinyTronics](<https://www.tinytronics.nl/en/cables-and-connectors/connectors/screw-terminals/2-pin-screw-terminal-block-connector-5.08mm-distance>) |
 | ☐ | C4 | 1 | Elco 100 µF, 35 V, steek 2,5 mm, hoogstens 6,3 mm dik | niet nagekeken |  |
-| ☐ | LED AMP | 1 | Led 3 mm, liefst een andere kleur | € 0,10 | [link](<https://www.tinytronics.nl/en/components/leds/leds/yellow-led-3mm-diffused>) |
 | ☐ | naar de versterker | 1 | Kabel 2 × 1,5 mm², 2,5 m, rood en zwart | niet nagekeken |  |
+| ☐ | voeding | 2 | Lasklem 3-voudig (zoals Wago 221-413), voor +12V en GND | niet nagekeken |  |
 | ☐ | naar de versterker | 1 | DC-plug 5,5 × 2,1 mm, male, met schroefklem | € 1,00 | [TinyTronics](<https://www.tinytronics.nl/en/cables-and-connectors/connectors/dc-jack>) |
 | ☐ | audio | 1 | Kabel 3,5 mm jack naar 2 × tulp, afgeschermd, 3 m | niet nagekeken |  |
 | ☐ | speakers | 4 | Speaker 8 Ω, 20 W, vier gelijke | niet nagekeken |  |
@@ -71,13 +76,13 @@ Alleen als je brom hoort:
 | --- | --- | --- | --- | --- | --- |
 | ☐ | kastje | 4 | Schroef M3 × 10, verzonken kop (deksel) | niet nagekeken |  |
 | ☐ | kastje | 4 | Schroef M3 × 8 (print) | niet nagekeken |  |
-| ☐ | D5, R18 | 1 | Isolatiekousje of krimpkous, stukje | niet nagekeken |  |
 | ☐ | kastje | 2 | Tie-wrap 2,5 mm breed | niet nagekeken |  |
 
 ## 5. Naar keuze
 
 | ✓ | Plek | Aantal | Onderdeel | Prijs | Link |
 | --- | --- | --- | --- | --- | --- |
+| ☐ | LED UITGANG AAN | 1 | Led 3 mm, liefst een andere kleur | € 0,10 | [link](<https://www.tinytronics.nl/en/components/leds/leds/yellow-led-3mm-diffused>) |
 | ☐ | SCHERM | 1 | Female header 4 pins (of een langere op maat knippen) | niet nagekeken |  |
 | ☐ | SCHERM | 1 | OLED 0,96 inch (SSD1306, I²C, 4 pinnen) | niet nagekeken | [link](<https://www.tinytronics.nl/nl/displays/oled/0.96-inch-oled-display-128*64-pixels-wit-i2c>) |
 | ☐ | SCHERM | 1 | of: OLED 1,3 inch (SH1106), met draden. Zet dan `SCHERM` op 2 | niet nagekeken |  |
@@ -99,6 +104,6 @@ Alleen als je brom hoort:
 - **Voeding Lichtkrant Groot:** 10 A is een veilige start voor 4 ledprints. Meet de stroom met de opdracht `matrix` voordat je er meer aansluit.
 - **Voeding spreker:** neem 12 V, geen 19 of 24 V. De buck-module kan volgens de verkoper maximaal 20 V hebben.
 - **Buck-module:** eerst op 5,0 V afstellen, zie [spreker](../docs/spreker.md#aansluiten).
-- **Versterker:** bij het opzoeken waren er nog maar 2 op voorraad. Een voeding zit er meestal niet bij, die heb je ook niet nodig: de 12 V komt van de print.
+- **Versterker:** bij het opzoeken waren er nog maar 2 op voorraad. Een voeding zit er meestal niet bij, die heb je ook niet nodig: hij krijgt de 12 V via het relais.
 - **DC-chassisdeel en DC-plug:** de stroom die ze aankunnen staat niet op de pagina. Vraag na of ze 5 A mogen hebben. Twijfel je, voer de kabel van de voeding dan door het gat en sluit hem rechtstreeks aan op de zekering.
 - **Andere PCM5102:** het grote blauwe bordje van 48 × 48 mm past niet op deze print.

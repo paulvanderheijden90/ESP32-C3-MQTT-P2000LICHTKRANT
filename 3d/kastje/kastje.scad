@@ -50,12 +50,12 @@ hoeken = [[4, 4], [4, by - 4], [bx - 4, by - 4], [bx - 4, 4 - uit_d]]; // schroe
 sleuf_x = [38, 55.7, 73.6, 87.2];         // I2C, leds en LDR, IN/UIT 1, IN/UIT 2
 sleuf_z = zp + 23;
 krant_y = py(47.2);                       // linkerwand: kabel naar de lichtkrant
-led_x = [px(76), px(84), px(92)];         // LED 1, LED 2, LED AMP
+led_x = [px(76), px(84), px(92)];         // LED 1, LED 2, UITGANG AAN
 led_y = py(17);
 ldr_p = [px(67), py(17)];
 raam_p = [px(24.7), py(48.1)];            // midden van het beeld
 voed_p = [px(55), zp + 21.5];               // in de wand van de uitbouw: [x, z]
-zek_p  = [px(71), zp + 21.5];
+zek_p  = [px(78), zp + 21.5];               // tussen C1 en C5 door. Met C5 (Groot) geen zekeringhouder hier
 amp_p  = [px(86.8), zp + 6];
 relais_p = [py(36), zp + 7];              // rechterwand: [y, z]
 echo(str("Buitenmaat bak ", bx + 2*wand + 28, " x ", by + uit_d + 2*wand, " x ", H, " mm, dicht ", H + bodem, " mm hoog"));
@@ -177,13 +177,14 @@ module onderdelen() {                     // alleen om te bekijken en te control
     color("#222") { op(47, 3.2, 66.2, 6, 14); op(69.2, 3.2, 91.6, 6, 14); op(3, 42, 5.8, 52.4, 14); } // stekkertjes
     color("#222") { op(44.5, 50.2, 57.4, 53, 14); op(44.5, 55.8, 57.4, 58.6, 14); }   // I2C
     color("#1f5fc4") op(66.2, 28.2, 86.2, 43.8, 16.5);               // relais
-    color("#2a9d4a") { op(89, 28, 99.4, 44, 14); op(70, 69.2, 92.6, 79.8, 14); }   // schroefklemmen
+    color("#2a9d4a") { op(89, 28, 99.4, 44, 14); op(70.4, 69.2, 80.8, 79.8, 14); op(51.5, 42.9, 56.7, 45.5, 14); }   // schroefklemmen
     color("#6a2fa0") op(8.5, 62.6, 40.5, 79.3, 1.6, 2.5);            // PCM5102
     color("#222") op(31.3, 67, 38.5, 79.8, 5, 4.1);                  // jack
-    color("#1f8a3a") op(60.9, 49.7, 80.9, 60.6, 6, 2.5);             // buck
-    color("#333") translate([px(53.1), py(66.3), zp + 0.1]) cylinder(d = 10.5, h = 21);   // C1
-    color("#333") translate([px(44.5), py(64.6), zp + 0.1]) cylinder(d = 5.4, h = 15);    // D5
-    color("#333") translate([px(64.5), py(71.6), zp + 0.1]) cylinder(d = 6.5, h = 12);    // C4
+    color("#1f8a3a") op(60.2, 49.3, 80.2, 60.3, 6, 2.5);             // buck
+    color("#333") translate([px(64.4), py(73.5), zp + 0.1]) cylinder(d = 10.5, h = 21);   // C1
+    color("#333") translate([px(87.3), py(74), zp + 0.1]) cylinder(d = 10.5, h = 21);     // C5
+    color("#222") op(89.6, 63.7, 94.9, 66.3, 14);                 // 5V OK
+    color("#333") translate([px(91.3), py(52.75), zp + 0.1]) cylinder(d = 6.5, h = 12);    // C4
     color("#113") op(11.05, 33.6, 38.35, 61.4, 1.6, 11);                 // OLED
     color("#08c") op(13.6, 41.6, 35.8, 54.6, 1.4, 12.6);
     color("#333") translate([px(35), -20, zp + audio_z]) rotate([-90, 0, 0]) cylinder(d = 10.5, h = 21);   // stekker van de audiokabel

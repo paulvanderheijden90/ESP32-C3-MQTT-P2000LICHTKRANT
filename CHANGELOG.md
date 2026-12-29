@@ -20,7 +20,12 @@
 - Alleen voetjes voor de Super Mini.
 - `EXTRA PINNEN` is weg, want die pinnen waren al in gebruik. In de plaats: 2 I²C-stekkers met 3,3V, 5V en GND.
 - De 12 V van de versterker gaat nu via het relais in plaats van via een MOSFET. Je hoort dus een klik.
-- Beveiliging: D5 beschermt de 5V tegen omdraaien, samen met de zekering van 2 A. De zekeringen staan op de print.
+- 1 ingang voor alles: de klem `5/12V IN`. JP2 heeft 3 pinnen en kiest 5V of 12V. De soldeereilanden en D5 zijn weg.
+- Elke functie heeft een dik kader met een witte titel. JP2 heeft een eigen kader met een tekening van de standen.
+- 1 uitgang voor lamp of versterker: de klem `LAMP/AMP` (`NC COM NO`). De contacten zitten los van de voeding. `AMP UIT` is weg.
+- Nieuw: led `5V OK` en een elco van 1000 µF (C5) voor de leds van Groot.
+- De led `UITGANG AAN` (was `LED AMP`) brandt als het relais aan is.
+- Beveiliging: D3 beschermt de ingang tegen omdraaien, samen met de zekering. De zekeringen staan op de print, en alle zekeringen in het aansluitschema.
 - Meer vrije ruimte onder de wifi-antenne, bredere sporen en grotere teksten.
 - Schroefgaten 92 × 72 mm uit elkaar (was 92 × 52 mm).
 

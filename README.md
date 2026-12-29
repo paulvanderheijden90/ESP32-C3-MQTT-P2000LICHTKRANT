@@ -60,7 +60,7 @@ Alleen de eerste keer, of als je een instelling verandert.
 6. Kopieer `geheim.example.h` naar **`geheim.h`** en vul de regels met `<<<` in: wifi, logins, ntfy-kanaal en een eigen naam bij `APPARAAT`.
 7. **Haal eerst de voeding los en jumper JP1 eraf.** Steek dan pas de USB-kabel in.
 8. Klik op *Upload*. Lukt dat niet: houd **BOOT** vast, druk op **RESET**, laat **BOOT** los en probeer opnieuw.
-9. Haal USB los, zet JP1 terug en zet de voeding aan. LED 1 en LED 2 horen allebei te branden.
+9. Haal USB los, zet JP1 terug en zet de voeding aan. LED 1, LED 2 en `5V OK` horen alle drie te branden.
 
 > **Controleer `PRODUCT` voordat je uploadt.** Met het verkeerde programma werkt hij niet. Bij Lichtkrant Groot kunnen leds dan blijven branden en stukgaan: haal er in dat geval meteen de 5V af.
 
