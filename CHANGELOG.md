@@ -11,7 +11,9 @@
 
 **Print v2.0:** 1 print voor alle drie, 100 × 80 mm.
 
+- Helemaal opnieuw ingedeeld: elke functie heeft een eigen kader met alles wat erbij hoort.
 - Alleen voetjes voor de Super Mini.
+- `EXTRA PINNEN` is weg, want die pinnen waren al in gebruik. In de plaats: 2 I²C-stekkers met 3,3V, 5V en GND.
 - De 12 V van de versterker gaat nu via het relais in plaats van via een MOSFET. Je hoort dus een klik.
 - Schroefgaten 92 × 72 mm uit elkaar (was 92 × 52 mm).
 

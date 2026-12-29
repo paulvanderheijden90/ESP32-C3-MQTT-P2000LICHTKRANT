@@ -47,12 +47,13 @@ function py(y) = rand_jack + print_y - y;
 
 pgat   = [[4, 4], [96, 4], [4, 76], [96, 76]];                         // schroefgaten van de print
 hoeken = [[4, 4], [4, by - 4], [bx - 4, by - 4], [bx - 4, 4 - uit_d]]; // schroeven van het deksel
-sleuf_x = [40.4, 52.7, 64.9, 81];         // LICHTKRANT, IN/UIT 1, IN/UIT 2, leds en LDR
+sleuf_x = [38, 55.7, 73.6, 87.2];         // I2C, leds en LDR, IN/UIT 1, IN/UIT 2
 sleuf_z = zp + 23;
+krant_y = py(47.2);                       // linkerwand: kabel naar de lichtkrant
 led_x = [px(76), px(84), px(92)];         // LED 1, LED 2, LED AMP
 led_y = py(17);
 ldr_p = [px(67), py(17)];
-raam_p = [px(50.6), py(36.5)];            // midden van het beeld
+raam_p = [px(24.7), py(48.1)];            // midden van het beeld
 voed_p = [px(55), zp + 21.5];               // in de wand van de uitbouw: [x, z]
 zek_p  = [px(71), zp + 21.5];
 amp_p  = [px(86.8), zp + 6];
@@ -103,7 +104,8 @@ module bak() {
         gat_y(amp_p[0], -uit_d, amp_p[1], kabel_gat);
         // rechts: lamp of zoemer op het relais. Links: lucht
         gat_x(bx, relais_p[0], relais_p[1], relais_gat);
-        for (i = [0:5]) translate([-wand - 1, 24 + i*6, bodem + 11]) cube([wand + 2, 2.4, 16]);
+        for (i = [0:5]) translate([-wand - 1, 24 + i*6, bodem + 11]) cube([wand + 2, 2.4, 14]);
+        translate([-wand - 1, krant_y, sleuf_z]) rotate([90, 0, 90]) linear_extrude(wand + 2) sleufvorm(14, 6);
     }
     for (g = pgat) translate([px(g[0]), py(g[1]), bodem - e]) difference() {
         cylinder(d1 = 9, d2 = 6.6, h = print_poot + e);
@@ -154,6 +156,10 @@ module dopjes() {
         linear_extrude(1.2) sleufvorm(14.5, 9);
         linear_extrude(1.2 + wand) sleufvorm(11.5 - 2*klem, 6 - 2*klem);
     }
+    translate([121, 0]) {                 // sleuf van de lichtkrantkabel
+        linear_extrude(1.2) sleufvorm(17, 9);
+        linear_extrude(1.2 + wand) sleufvorm(14 - 2*klem, 6 - 2*klem);
+    }
     translate([91, 21]) {
         linear_extrude(1.2) offset(1) square([raam[0] + 1, raam[1] + 1], center = true);
         linear_extrude(1.2 + bodem) offset(1) square([raam[0] - 2 - 2*klem, raam[1] - 2 - 2*klem], center = true);
@@ -168,17 +174,17 @@ module onderdelen() {                     // alleen om te bekijken en te control
     module op(x1, y1, x2, y2, h, z = 0.1) { translate([px(x1), py(y2), zp + z]) cube([x2 - x1, y2 - y1, h]); }
     color("#222") op(9.5, 1.5, 28, 24, 5, 8.6);                      // ESP op voetjes
     color("#999") op(14.2, 0, 23.2, 7, 3.4, 11.6);                   // USB-poort
-    color("#222") { op(35, 3, 60, 6.2, 14); op(60, 3, 90, 6.2, 14); } // stekkertjes
-    color("#222") op(6, 42.5, 22, 53.5, 14);                         // extra pinnen
-    color("#1f5fc4") op(64.5, 28.2, 84.5, 43.8, 16.5);               // relais
-    color("#2a9d4a") { op(89, 28, 99.4, 44, 14); op(70, 69.2, 92.4, 79.8, 14); }   // schroefklemmen
+    color("#222") { op(47, 3.2, 66.2, 6, 14); op(69.2, 3.2, 91.6, 6, 14); op(3, 42, 5.8, 52.4, 14); } // stekkertjes
+    color("#222") { op(44.5, 50.2, 57.4, 53, 14); op(44.5, 55.8, 57.4, 58.6, 14); }   // I2C
+    color("#1f5fc4") op(66.2, 28.2, 86.2, 43.8, 16.5);               // relais
+    color("#2a9d4a") { op(89, 28, 99.4, 44, 14); op(70, 69.2, 92.6, 79.8, 14); }   // schroefklemmen
     color("#6a2fa0") op(8.5, 62.6, 40.5, 79.3, 1.6, 2.5);            // PCM5102
     color("#222") op(31.3, 67, 38.5, 79.8, 5, 4.1);                  // jack
-    color("#1f8a3a") op(39.6, 50.1, 59.7, 60.9, 6, 2.5);             // buck
-    color("#333") translate([px(68.9), py(53.2), zp + 0.1]) cylinder(d = 10.5, h = 21);   // C1
-    color("#333") translate([px(50.5), py(64.4), zp + 0.1]) cylinder(d = 6.5, h = 12);    // C4
-    color("#113") op(36.9, 22, 64.2, 49.8, 1.6, 11);                 // OLED
-    color("#08c") op(39.5, 29, 61.6, 42, 1.4, 12.6);
+    color("#1f8a3a") op(60.9, 49.7, 80.9, 60.6, 6, 2.5);             // buck
+    color("#333") translate([px(52.6), py(66.3), zp + 0.1]) cylinder(d = 10.5, h = 21);   // C1
+    color("#333") translate([px(64.5), py(71.6), zp + 0.1]) cylinder(d = 6.5, h = 12);    // C4
+    color("#113") op(11.05, 33.6, 38.35, 61.4, 1.6, 11);                 // OLED
+    color("#08c") op(13.6, 41.6, 35.8, 54.6, 1.4, 12.6);
     color("#333") translate([px(35), -20, zp + audio_z]) rotate([-90, 0, 0]) cylinder(d = 10.5, h = 21);   // stekker van de audiokabel
     color("#111") translate([voed_p[0], -uit_d, voed_p[1]]) rotate([-90, 0, 0]) cylinder(d = 11.5, h = 22);   // DC-chassisdeel
     color("#111") translate([zek_p[0], -uit_d, zek_p[1]]) rotate([-90, 0, 0]) cylinder(d = 12, h = 40);       // zekeringhouder

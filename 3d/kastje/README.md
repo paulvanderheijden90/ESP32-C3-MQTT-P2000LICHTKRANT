@@ -13,7 +13,7 @@
 | **`stl/kastje-alles-in-1.stl`** | alles op 1 bed | 188 × 237 mm |
 | `stl/los/bak.stl` | bak | 154,8 × 115,8 × 40,6 mm |
 | `stl/los/deksel.stl` | deksel | 126,8 × 115,8 × 6 mm |
-| `stl/los/dopjes.stl` | 14 dopjes | - |
+| `stl/los/dopjes.stl` | 15 dopjes | - |
 
 PETG, 0,2 mm, 4 wanden, 20 % vulling, zonder support. Alles ligt al goed op het bed. Dicht is het kastje 43,6 mm hoog.
 
@@ -24,7 +24,8 @@ PETG, 0,2 mm, 4 wanden, 20 % vulling, zonder support. Alles ligt al goed op het 
 | Plek | Lichtkrant Klein en Groot | Spreker |
 | --- | --- | --- |
 | USB-kant: vierkant gat | USB | USB |
-| USB-kant: 4 sleuven, vanaf de USB geteld | data naar de leds, `IN/UIT 1`, `IN/UIT 2`, leds en LDR | dopje, `IN/UIT 1`, `IN/UIT 2`, dopje |
+| USB-kant: 4 sleuven, vanaf de USB geteld | `I2C`, leds en LDR, `IN/UIT 1`, `IN/UIT 2` | `I2C`, dopje, `IN/UIT 1`, `IN/UIT 2` |
+| Links: sleuf | kabel naar de lichtkrant | dopje |
 | Andere kant: gat van 11,5 mm | dopje | audiokabel |
 | Andere kant: gat van 12,2 mm | 5V-kabel van de voeding | DC-chassisdeel |
 | Andere kant: gat van 12,6 mm | zekeringhouder (2 A) of dopje | zekeringhouder (5 A traag) |
@@ -60,7 +61,7 @@ De openingen in de zijkant en het deksel laten warmte weg. Voel de eerste keer n
 | Hoogste onderdeel boven de print | 31 mm vrij | `boven` |
 | Gat voor het DC-chassisdeel | 12,2 mm | `voed_gat` |
 | Schroefdraad van de zekeringhouder | 12,6 mm | `zek_gat` |
-| Plek van het beeld van je scherm | midden 50,6 mm van links en 36,5 mm van de USB-kant van de print | `raam_p` |
+| Plek van het beeld van je scherm | midden 24,7 mm van links en 48,1 mm van de USB-kant van de print | `raam_p` |
 | Dopje te strak of te los | 0,15 mm per kant | `klem` |
 
 Kies met `deel` wat je wilt zien of opslaan. Met `deel = "controle"` zie je of er iets botst: het beeld moet leeg zijn.

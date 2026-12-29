@@ -10,6 +10,22 @@
 
 > **Nog niet gemaakt en getest.** Met de computer gecontroleerd: geen open verbindingen, geen kortsluitingen. Print eerst `P2000-print-v2.0-ware-grootte.pdf` op 100% en leg je onderdelen erop, vooral de ESP, buck-module en PCM5102. Bestel daarna het kleinste aantal en bouw er 1.
 
+## Indeling
+
+Elke functie heeft een eigen kader op de print, met alle onderdelen die erbij horen.
+
+| Kader | Wat zit erin | Nodig voor |
+| --- | --- | --- |
+| `ESP32-C3 SUPER MINI` | de ESP, JP1 en D1 | alle drie |
+| `LED 1`, `LED 2`, `LDR` | stekkers met hun weerstanden | alle drie |
+| `IN/UIT 1`, `IN/UIT 2` | stekkers met hun weerstanden | alle drie |
+| `SCHERM` | stekker voor het OLED | naar keuze |
+| `I2C` | 2 stekkers voor uitbreiding | naar keuze |
+| `RELAIS` | relais, aansturing en schroefklem | alle drie |
+| `LICHTKRANT` | U1 en de stekker naar de leds. R8 en R9 zijn voor alle drie | Klein en Groot |
+| `+5V IN GND` | 5V-voeding, C1 en C2. C1 en C2 zijn voor alle drie | Klein en Groot |
+| `SPREKER` en `SPREKER 12V` | geluid, buck-module en 12V-klemmen | Spreker |
+
 ## Bestanden
 
 | Bestand | Waarvoor |
@@ -31,7 +47,7 @@ Upload `P2000-print-v2.0-gerber.zip`: 2 lagen, 100 × 80 mm, 1,6 mm dik, 1 oz ko
 | --- | --- | --- |
 | ESP32-C3 Super Mini op voetjes J12 en J13, JP1, D1 | ja | ja |
 | R1 t/m R9, R14 t/m R17, Q1, Q2, D2, K1, C1, C2 | ja | ja |
-| LED 1, LED 2, LDR, IN/UIT 1 en 2, SCHERM, EXTRA PINNEN | ja | ja |
+| LED 1, LED 2, LDR, IN/UIT 1 en 2, SCHERM, I2C 1 en 2 | ja | ja |
 | J4 (klem `NC COM NO`) | ja | **nee** |
 | U1 met voetje, C3, R11, R12, R13, stekker `LICHTKRANT` | ja | niet nodig |
 | Eilanden `+5V` en `GND` | **voeding 5V** | **leeg laten** |
@@ -64,14 +80,13 @@ Sommige Super Mini's hebben een kleurenled op pin 8 of pin 10. Op pin 8 laat hij
 | `LED 1`, `LED 2`, `LED AMP` | MQTT, ntfy en versterker. Leds zonder extra weerstand, lange poot aan de + |
 | `LDR` | lichtsensor, maakt niet uit hoe om |
 | `SCHERM` | OLED, zie [Scherm](#scherm) |
-| `EXTRA PINNEN` | 0, 5, 6, 7, 8 en 9, elk met 3,3V, GND en 5V. **Nooit 5V op de IO-rij** |
+| `I2C 1`, `I2C 2` | uitbreiding, zie [Iets extra's aansluiten](#iets-extras-aansluiten) |
 
 | Jumper | Wat |
 | --- | --- |
 | `JP1` | geeft de ESP 5V van de print. **Eraf voordat je USB insteekt** |
 | `JP2` | alleen spreker: 5V van de buck naar de rest van de print. Pas erop als de buck op 5,0 V staat |
 
-- Pin 0 en 7 zijn ook van IN/UIT 2 en 1, pin 5 en 6 van het scherm. Pin 8 is de led op het bordje en pin 9 de BOOT-knop. Sluit dus niet twee dingen op dezelfde pin aan.
 - Neem samen hoogstens 1 A uit de 5V-pinnen.
 - De eilanden hebben geen beveiliging tegen omdraaien. `12V IN` wel: de zekering brandt dan door.
 - Lichtkrant: sluit de dikke GND van de voeding aan vóór de stekker `LICHTKRANT`. Anders loopt de stroom van de leds door de dunne draad.
@@ -95,13 +110,30 @@ Een scherm van 0,96 inch (SSD1306, 4 pinnen, I²C) past direct op `SCHERM` en **
 > **Op je scherm moet van links naar rechts `GND VCC SCL SDA` staan.** Staat er iets anders, gebruik dan draden en verbind naam met naam. Anders zijn plus en min omgedraaid en gaat het scherm stuk.
 
 1. Soldeer een female header van 4 pinnen op `SCHERM`.
-2. Laat Q1 en Q2 hoogstens 8 mm boven de print uitsteken: ze zitten onder het scherm.
-3. Steek het scherm erop, met de pinnen boven. Ondersteun de onderkant met een stukje schuim of dubbelzijdig tape, zodat het geen soldeerpunten raakt.
+2. U1 zit onder het scherm: gebruik een gewoon laag voetje.
+3. Steek het scherm erop, met de pinnen boven. Het hangt dan boven het kader `LICHTKRANT`. Ondersteun de onderkant met een stukje schuim of dubbelzijdig tape, zodat het geen soldeerpunten raakt.
 
-- Het gebruikt pin 5 en 6, die staan ook op `EXTRA PINNEN`.
+- Het gebruikt pin 5 en 6, dezelfde als `I2C 1` en `I2C 2`.
 - **Een ander scherm, bijvoorbeeld 1,3 inch (SH1106):** past niet direct op de print. Verbind het met draden van hoogstens ongeveer 20 cm en zet `SCHERM` op `2` in `config.h`.
-- **Met draden op `EXTRA PINNEN`:** `SCL` op pin **5** en `SDA` op pin **6**.
+- **Met draden** kan een scherm ook op `I2C 1` of `I2C 2`. Gebruik hoogstens 1 scherm.
 - Het [kastje](../3d/kastje/README.md) heeft een venster voor het scherm van 0,96 inch.
+
+## Iets extra's aansluiten
+
+**Alle pinnen van de Super Mini zijn in gebruik.** Losse vrije pinnen zijn er dus niet. Dit kan wel:
+
+- **`IN/UIT 1` en `IN/UIT 2`** voor een knop, sensor of module.
+- **`I2C 1` en `I2C 2`** voor een I²C-sensor of een uitbreidingsbordje met extra in- en uitgangen, ook naast het scherm. De twee stekkers zijn gelijk.
+
+| Pin van de I2C-stekker | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| Wat | GND | 3V3 | SCL (pin 5) | SDA (pin 6) | 5V |
+
+- De eerste 4 staan in dezelfde volgorde als op de meeste modules: `GND VCC SCL SDA`. Vergelijk het altijd met jouw module.
+- **`SCL` en `SDA` mogen hoogstens 3,3V zijn.** Voed een I²C-module daarom op `3V3`. De `5V` is alleen voor een module die zelf 3,3V op `SCL` en `SDA` zet.
+- Elke module op I²C heeft een eigen adres nodig. Het scherm gebruikt `0x3C` of `0x3D`.
+- Houd de draden kort, hoogstens ongeveer 20 cm.
+- De software gebruikt nu alleen het scherm. Voor iets anders op I²C moet er code bij.
 
 ## Waarom deze onderdelen
 
@@ -120,11 +152,11 @@ Een scherm van 0,96 inch (SSD1306, 4 pinnen, I²C) past direct op `SCHERM` en **
 
 Ga uit van de opdruk op de print en sla over wat jouw product niet nodig heeft. Werk van laag naar hoog:
 
-1. Weerstanden: R1 R2 = 220, R4 = 4k7, R6 R14 R15 = 1k, R11 R12 R13 = 100, R18 = 2k2, R3 R5 R7 R8 R9 R16 R17 = 10k.
+1. Weerstanden: R1 R2 = 220, R4 = 4k7, R6 R14 R15 = 1k, R11 R12 R13 = 100, R18 = 2k2 (staat rechtop), R3 R5 R7 R8 R9 R16 R17 = 10k.
 2. Diodes: D1 (1N5819), D2 (1N4007), D3 (1N5408), D4 (1N5819). Streep aan de kant van de `K`.
 3. IC-voet U1: **inkeping naar de USB-kant**. De chip pas als laatste erin.
 4. C2 en C3 (100 nF): maakt niet uit hoe om.
-5. Q1 (BC557) en Q2 (SS8050): platte kant zoals getekend, hoogstens 8 mm hoog.
+5. Q1 (BC557) en Q2 (SS8050): platte kant zoals getekend.
 6. Pinnen, voetjes voor de ESP, relais K1 en schroefklemmen (openingen naar de rand).
 7. C1 (1000 µF) en C4 (100 µF): lange poot bij de `+`.
 8. Spreker: PCM5102 met 6 pinnen, jack naar de rand. Buck-module met 4 pinnen, van boven naar beneden `VO+`, `GND`, `IN+`, `EN`.
