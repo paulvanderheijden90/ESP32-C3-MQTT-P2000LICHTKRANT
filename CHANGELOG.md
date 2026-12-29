@@ -1,0 +1,18 @@
+# Changelog
+
+## 1.1.0 - 29 december 2026
+
+**1 repo voor alles.** Lichtkrant Klein, Lichtkrant Groot en de Spreker zitten nu in hetzelfde programma. `PRODUCT` in `config.h` kiest welke het is.
+
+- Alleen nog voor de ESP32-C3 Super Mini. Het schermpje van 0,42 inch en het andere bordje zijn eruit.
+- `SCHERM` heeft nieuwe keuzes: `0` geen, `1` 0,96 inch, `2` 1,3 inch. `SCHERM_EXTERN` is vervallen.
+- Spreker: `DIN` van de PCM5102 zit op pin **2** (was 10), de versterker op pin **10** (was 2). Zo passen alle drie op dezelfde print.
+- Bijwerken: elk product heeft een eigen map op de branch `update`.
+
+**Print v2.0:** 1 print voor alle drie, 100 × 80 mm.
+
+- Alleen voetjes voor de Super Mini.
+- De 12 V van de versterker gaat nu via het relais in plaats van via een MOSFET. Je hoort dus een klik.
+- Schroefgaten 92 × 72 mm uit elkaar (was 92 × 52 mm).
+
+**Kastje:** 1 kastje voor alle drie, met venster voor het scherm en dopjes voor de gaten die je niet gebruikt.

@@ -1,0 +1,132 @@
+# Print v2.0
+
+1 print voor Lichtkrant Klein, Lichtkrant Groot en de Spreker. Je soldeert alleen wat jouw product nodig heeft. Alleen voor de **ESP32-C3 Super Mini**.
+
+100 × 80 mm, 2 lagen. Schroefgaten (M3) 92 × 72 mm hart op hart, 4 mm van de rand.
+
+![Voor- en achterkant](P2000-print-v2.0.png)
+
+> **Geen 230V aansluiten.** Alles op deze print is voor hoogstens 30V en 5 A.
+
+> **Nog niet gemaakt en getest.** Met de computer gecontroleerd: geen open verbindingen, geen kortsluitingen. Print eerst `P2000-print-v2.0-ware-grootte.pdf` op 100% en leg je onderdelen erop, vooral de ESP, buck-module en PCM5102. Bestel daarna het kleinste aantal en bouw er 1.
+
+## Bestanden
+
+| Bestand | Waarvoor |
+| --- | --- |
+| `P2000-print-v2.0-gerber.zip` | bestellen bij bijvoorbeeld JLCPCB |
+| `P2000-print-v2.0.kicad_pcb` | ontwerp (KiCad), ook om te bestellen bij Aisler |
+| `P2000-print-v2.0-ware-grootte.pdf` | op papier printen om te passen, vóór je bestelt |
+| `P2000-print-v2.0-aansluiten-lichtkrant.pdf` | aansluitschema lichtkranten |
+| `P2000-print-v2.0-aansluiten-spreker.pdf` | aansluitschema spreker |
+| [`BESTELLIJST.md`](BESTELLIJST.md) | **onderdelen met links** |
+
+## Bestellen
+
+Upload `P2000-print-v2.0-gerber.zip`: 2 lagen, 100 × 80 mm, 1,6 mm dik, 1 oz koper, HASL loodvrij.
+
+## Welke onderdelen
+
+| Onderdelen | Klein en Groot | Spreker |
+| --- | --- | --- |
+| ESP32-C3 Super Mini op voetjes J12 en J13, JP1, D1 | ja | ja |
+| R1 t/m R9, R14 t/m R17, Q1, Q2, D2, K1, C1, C2 | ja | ja |
+| LED 1, LED 2, LDR, IN/UIT 1 en 2, SCHERM, EXTRA PINNEN | ja | ja |
+| J4 (klem `NC COM NO`) | ja | **nee** |
+| U1 met voetje, C3, R11, R12, R13, stekker `LICHTKRANT` | ja | niet nodig |
+| Eilanden `+5V` en `GND` | **voeding 5V** | **leeg laten** |
+| PCM5102, buck-module, JP2, C4, D3, D4 | nee | ja |
+| R18 en `LED AMP` | nee | ja |
+| Klemmen `12V IN` en `AMP UIT` | **leeg laten** | **voeding 12V en versterker** |
+
+## Super Mini
+
+Zet hem met de USB naar de rand. Zo kijk je: chip naar je toe, USB naar boven.
+
+| Links, van boven naar beneden | Rechts, van boven naar beneden |
+| --- | --- |
+| `5` `6` `7` `8` `9` `10` `20` `21` | `5V` `GND` `3V3` `4` `3` `2` `1` `0` |
+
+**Vergelijk vóór het solderen alle cijfers op je bordje met die op de print.** Klopt de volgorde niet, gebruik dat bordje dan niet.
+
+Sommige Super Mini's hebben een kleurenled op pin 8 of pin 10. Op pin 8 laat hij de status niet zien, op pin 10 (het relais) kan hij willekeurig oplichten. Dat is niet erg.
+
+## Aansluitingen
+
+| Plek op de print | Wat |
+| --- | --- |
+| Eilanden `+5V` en `GND` | lichtkrant: voeding van de print, draad van 0,75 mm² of dikker, zekering 2 A in de plus |
+| `LICHTKRANT` | lichtkrant: GND, data, CS (bij Groot: strobe) en klok |
+| `12V IN` | spreker: voeding 12 V 5 A, na een zekering van 5 A traag |
+| `AMP UIT` | spreker: 12 V naar de versterker, alleen aan bij een melding |
+| `COM` en `NO` | lichtkrant: lamp of zoemer die aangaat bij een melding, met eigen voeding |
+| `IN/UIT 1`, `IN/UIT 2` | 5V, GND, pin 7 of pin 0, en 3,3V |
+| `LED 1`, `LED 2`, `LED AMP` | MQTT, ntfy en versterker. Leds zonder extra weerstand, lange poot aan de + |
+| `LDR` | lichtsensor, maakt niet uit hoe om |
+| `SCHERM` | OLED, zie [Scherm](#scherm) |
+| `EXTRA PINNEN` | 0, 5, 6, 7, 8 en 9, elk met 3,3V, GND en 5V. **Nooit 5V op de IO-rij** |
+
+| Jumper | Wat |
+| --- | --- |
+| `JP1` | geeft de ESP 5V van de print. **Eraf voordat je USB insteekt** |
+| `JP2` | alleen spreker: 5V van de buck naar de rest van de print. Pas erop als de buck op 5,0 V staat |
+
+- Pin 0 en 7 zijn ook van IN/UIT 2 en 1, pin 5 en 6 van het scherm. Pin 8 is de led op het bordje en pin 9 de BOOT-knop. Sluit dus niet twee dingen op dezelfde pin aan.
+- Neem samen hoogstens 1 A uit de 5V-pinnen.
+- De eilanden hebben geen beveiliging tegen omdraaien. `12V IN` wel: de zekering brandt dan door.
+- Lichtkrant: sluit de dikke GND van de voeding aan vóór de stekker `LICHTKRANT`. Anders loopt de stroom van de leds door de dunne draad.
+
+## IN/UIT 1 en 2
+
+In `config.h` kies je per aansluiting met `INUIT_1` en `INUIT_2` of het een uitgang of een ingang is. De print blijft hetzelfde.
+
+| Gebruik | Aansluiten |
+| --- | --- |
+| **Uitgang** (`0`, `1` of `2`) | module met VCC op `5V`, GND op `GND` en het signaal op de pin (`7` of `0`). Kies een module die **hoog-actief** is en op 3,3V schakelt |
+| **Ingang met knop** (`3`) | knop tussen de pin en `3V3` |
+| **Ingang met sensor** (`3`) | sensor op `3V3` of `5V` en `GND`, het signaal op de pin. Het signaal mag maximaal **3,3V** zijn |
+
+**Zet nooit 5V op de pin**, dan kan de ESP stukgaan. De pin kan geen lamp of relaisspoel rechtstreeks aansturen. Neem samen maximaal ongeveer 1 A uit de 5V-pinnen en 0,1 A uit de 3,3V-pinnen: die 3,3V komt van het ESP-bordje.
+
+## Scherm
+
+Een scherm van 0,96 inch (SSD1306, 4 pinnen, I²C) past direct op `SCHERM` en **valt helemaal binnen de print**. De 4 witte hoekjes geven de plek aan (27,3 × 27,8 mm). Het hangt boven lage onderdelen, los van de C3 en de andere modules.
+
+> **Op je scherm moet van links naar rechts `GND VCC SCL SDA` staan.** Staat er iets anders, gebruik dan draden en verbind naam met naam. Anders zijn plus en min omgedraaid en gaat het scherm stuk.
+
+1. Soldeer een female header van 4 pinnen op `SCHERM`.
+2. Laat Q1 en Q2 hoogstens 8 mm boven de print uitsteken: ze zitten onder het scherm.
+3. Steek het scherm erop, met de pinnen boven. Ondersteun de onderkant met een stukje schuim of dubbelzijdig tape, zodat het geen soldeerpunten raakt.
+
+- Het gebruikt pin 5 en 6, die staan ook op `EXTRA PINNEN`.
+- **Een ander scherm, bijvoorbeeld 1,3 inch (SH1106):** past niet direct op de print. Verbind het met draden van hoogstens ongeveer 20 cm en zet `SCHERM` op `2` in `config.h`.
+- **Met draden op `EXTRA PINNEN`:** `SCL` op pin **5** en `SDA` op pin **6**.
+- Het [kastje](../3d/kastje/README.md) heeft een venster voor het scherm van 0,96 inch.
+
+## Waarom deze onderdelen
+
+- **U1 (74AHCT125)**: de ESP geeft 3,3V, de lichtkrant wil minstens 3,5V zien. U1 maakt er 5V van. De PCM5102 zit vóór U1, die wil juist 3,3V.
+- **R11, R12, R13 (100 Ω)**: dempen storing op de draden naar de lichtkrant.
+- **R8 (10k)**: laat de ESP goed opstarten (pin 2) en dooft bij Groot meestal de leds tijdens een reset. **R9 (10k)**: houdt de klok stil.
+- **K1 met Q1, Q2 en R4 t/m R7**: schakelt de lamp of de 12 V van de versterker. Tijdens het opstarten blijft het relais uit.
+- **R14, R15 (1k)**: begrenzen de stroom bij IN/UIT. **R16, R17 (10k)** houden de pin laag.
+- **D1, JP1 en JP2**: houden USB, de ESP en de buck uit elkaar.
+- **D3**: sluit de 12 V kort als je plus en min omdraait, dan brandt de zekering door. **D4**: houdt omgedraaide spanning weg bij de buck.
+- **C1, C2, C3, C4**: houden de spanning rustig.
+
+`COM` is op de print verbonden met `12V IN +`, en `NO` met `AMP UIT +`. Daarom gebruik je per print `COM` en `NO`, of de twee 12V-klemmen, maar nooit allebei.
+
+## Solderen
+
+Ga uit van de opdruk op de print en sla over wat jouw product niet nodig heeft. Werk van laag naar hoog:
+
+1. Weerstanden: R1 R2 = 220, R4 = 4k7, R6 R14 R15 = 1k, R11 R12 R13 = 100, R18 = 2k2, R3 R5 R7 R8 R9 R16 R17 = 10k.
+2. Diodes: D1 (1N5819), D2 (1N4007), D3 (1N5408), D4 (1N5819). Streep aan de kant van de `K`.
+3. IC-voet U1: **inkeping naar de USB-kant**. De chip pas als laatste erin.
+4. C2 en C3 (100 nF): maakt niet uit hoe om.
+5. Q1 (BC557) en Q2 (SS8050): platte kant zoals getekend, hoogstens 8 mm hoog.
+6. Pinnen, voetjes voor de ESP, relais K1 en schroefklemmen (openingen naar de rand).
+7. C1 (1000 µF) en C4 (100 µF): lange poot bij de `+`.
+8. Spreker: PCM5102 met 6 pinnen, jack naar de rand. Buck-module met 4 pinnen, van boven naar beneden `VO+`, `GND`, `IN+`, `EN`.
+9. Meet tussen `+5V` en `GND`: geen blijvende piep. ESP en U1 zijn er dan nog uit.
+10. Spreker: stel nu eerst de buck af, zie [spreker](../docs/spreker.md#aansluiten).

@@ -1,0 +1,65 @@
+# Bouwt Lichtkrant Klein, Lichtkrant Groot en de Spreker zodra VERSIE in p2000.ino hoger is
+# geworden, en zet ze klaar op de branch "update", elk in een eigen map. Daar halen de bordjes hun
+# eigen versie op. Er zitten geen wachtwoorden in: geheim.h is hier niet.
+name: Update klaarzetten
+on:
+  push:
+    branches: [main]
+    paths: ['p2000/**', '.github/workflows/update.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  bouwen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is er een nieuwe versie?
+        id: versie
+        run: |
+          NIEUW=$(sed -nE 's/^#define VERSIE +"([0-9.]+)".*/\1/p' p2000/p2000.ino)
+          [ -n "$NIEUW" ] || { echo "::error::VERSIE niet gevonden, gebruik alleen cijfers en punten"; exit 1; }
+          OUD=0
+          if git fetch --depth 1 origin update 2>/dev/null; then OUD=$(git show FETCH_HEAD:klein/versie.json | jq -r .versie); fi
+          echo "op GitHub: $OUD, in de code: $NIEUW"
+          echo "nieuw=$NIEUW" >> "$GITHUB_OUTPUT"
+          if [ "$NIEUW" != "$OUD" ] && [ "$(printf '%s\n' "$OUD" "$NIEUW" | sort -V | tail -1)" = "$NIEUW" ]; then
+            echo "doen=ja" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::VERSIE is niet hoger dan $OUD, er wordt niets klaargezet"
+          fi
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Compileren, alle drie
+        run: |
+          URL=https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index --additional-urls "$URL"
+          arduino-cli core install esp32:esp32@3.3.0 --additional-urls "$URL"
+          arduino-cli lib install MD_MAX72XX WebSockets ArduinoJson@7.4.2 U8g2 PubSubClient@2.8.0
+          test ! -e p2000/geheim.h
+          for P in KLEIN GROOT SPREKER; do
+            echo "::group::$P"
+            arduino-cli compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc,PartitionScheme=huge_app \
+              --build-property "compiler.cpp.extra_flags=-DPRODUCT=$P" --build-path "bouw/$P" --output-dir "uit/${P,,}" p2000
+            grep -aq "/update/${P,,}/versie.json" "uit/${P,,}/p2000.ino.bin" || { echo "::error::$P zoekt zijn update op de verkeerde plek"; exit 1; }
+            [ "$(stat -c %s "uit/${P,,}/p2000.ino.bin")" -le 1572864 ] || { echo "::error::$P past niet meer (hoogstens 1,5 MB)"; exit 1; }
+            echo "::endgroup::"
+          done
+      - name: Klaarzetten
+        if: steps.versie.outputs.doen == 'ja'
+        env:
+          VERSIE: ${{ steps.versie.outputs.nieuw }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for P in klein groot spreker; do
+            mkdir -p "klaar/$P"
+            cp "uit/$P/p2000.ino.bin" "klaar/$P/$VERSIE.bin"
+            jq -n --arg v "$VERSIE" --arg m "$(md5sum "klaar/$P/$VERSIE.bin" | cut -d' ' -f1)" --argjson g "$(stat -c %s "klaar/$P/$VERSIE.bin")" \
+              '{versie: $v, grootte: $g, md5: $m}' | tee "klaar/$P/versie.json"
+          done
+          cd klaar
+          git init -q -b update
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Versie $VERSIE"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" update
