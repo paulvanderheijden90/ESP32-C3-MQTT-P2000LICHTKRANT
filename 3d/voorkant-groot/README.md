@@ -23,13 +23,12 @@ Leg de delen eerst tegen elkaar en meet de opening na. Zaag en bestel daarna pas
 
 ## Printen
 
-De bestanden zijn klaar voor een bed van 256 × 256 mm. Zet skirt en brim uit: een bed is tot 252 mm diep. De dopjes liggen er al bij.
+De bestanden zijn klaar voor een bed van 256 × 256 mm. Zet skirt en brim uit: een bed is tot 252 mm diep. De dopjes en koppelstukjes liggen er al bij.
 
-**Eerst testen:** print `stl/proefstuk/alles-in-1.stl`, 1 keer, met support vanaf het bed. Dat zijn 2 stukken van 102,6 mm hoog, elk met 1 clipje onder en 1 boven. Print de voorkant pas als dit past. Test hiermee:
+**Eerst testen:**
 
-- **Zwaluwstaarten:** leg de stukken plat op tafel, voorkant naar beneden, en druk het stuk met de staarten van bovenaf in het andere stuk tot het klikt.
-- **Clips:** klik de ledprint er een paar keer in en uit. Hij mag niet rammelen.
-- **Aanslag:** duw een clip naar buiten. Na 1,9 mm komt hij tegen de aanslag en kan hij niet verder.
+- **Verbinding:** print `stl/verbinding/alles-in-1.stl`, 1 keer, zonder support. Dat zijn 2 plaatjes en 4 koppelstukjes. Leg de plaatjes tegen elkaar met de voorkant naar beneden en druk 2 koppelstukjes erin tot ze klikken.
+- **Clips:** print `stl/proefstuk/alles-in-1.stl`, 1 keer, met koppelstukjes erbij. Klik de ledprint er een paar keer in en uit: hij mag niet rammelen. Duw een clip naar buiten: na 1,9 mm komt hij tegen de aanslag. De clips zijn geprint en passen goed (31 december 2026).
 
 ![Proefstuk van achter](img/proefstuk.png)
 
@@ -39,20 +38,20 @@ De bestanden zijn klaar voor een bed van 256 × 256 mm. Zet skirt en brim uit: e
 
 | Bestand | Wat |
 | --- | --- |
-| `stl/20-schermen/bed-1.stl` | deel 1 (met de 2 leds), deel 7 (met de LDR) en 10 dopjes |
-| `stl/20-schermen/bed-2.stl` | deel 2, deel 3 en 10 dopjes |
-| `stl/20-schermen/bed-3.stl` | deel 4, deel 5 en 10 dopjes |
+| `stl/20-schermen/bed-1.stl` | deel 1 (met de 2 leds), deel 7 (met de LDR), 10 dopjes en 9 koppelstukjes |
+| `stl/20-schermen/bed-2.stl` | deel 2, deel 3, 10 dopjes en 9 koppelstukjes |
+| `stl/20-schermen/bed-3.stl` | deel 4, deel 5, 10 dopjes en 9 koppelstukjes |
 | `stl/20-schermen/bed-4.stl` | deel 6 |
 
 Op bed 1, 2 en 3 ligt het laagste nummer vooraan. Schrijf de nummers meteen achterop: de delen lijken op elkaar, maar zijn niet gelijk.
 
-Kleiner bed? In de map `los/` staat elk deel apart, dat past op 180 × 180 mm. Losse dopjes staan in `stl/dopjes.stl` (10 stuks).
+Kleiner bed? In de map `los/` staat elk deel apart, dat past op 180 × 180 mm. Losse dopjes staan in `stl/dopjes.stl` (10 stuks), losse koppelstukjes in `stl/koppelstukjes.stl` (27 stuks). Je hebt er 4 nodig bij 5 schermen en 24 bij 20 schermen.
 
 ![Bed 1 voor 20 schermen](img/bed-1.png)
 
 ## Instellingen
 
-Zwart PETG, 0,2 mm, 4 wanden, voorkant op het bed. **Zet support aan, alleen vanaf het bed.** Dat is nodig onder de rand waar het plexiglas op ligt en onder de zwaluwstaarten. Haal ook het support uit de schroefgaten en tussen clip en aanslag, anders kan de clip niet veren. PLA kan, maar de clips breken dan sneller.
+Zwart PETG, 0,2 mm, 4 wanden, voorkant op het bed. **Zet support aan, alleen vanaf het bed.** Dat is nodig onder de rand waar het plexiglas op ligt. De koppelstukjes hebben geen support nodig. Haal ook het support uit de schroefgaten en tussen clip en aanslag, anders kan de clip niet veren. PLA kan, maar de clips breken dan sneller.
 
 ## Witte letters
 
@@ -68,9 +67,9 @@ Andere tekst: verander `tekst` in `voorkant.scad`, alleen hoofdletters en cijfer
 
 ![Achterkant voor 5 schermen](img/5-schermen.png)
 
-1. Leg de delen met de voorkant naar beneden op een vlakke tafel, op nummer. Van achter gezien zit deel 1 links. Druk de zwaluwstaarten van deel 2 van bovenaf in deel 1 tot ze klikken, daarna deel 3 in deel 2, enzovoort. Haal eerst het support onder de staarten weg.
+1. Leg de delen met de voorkant naar beneden op een vlakke tafel, op nummer. Van achter gezien zit deel 1 links. Schuif ze strak tegen elkaar en druk bij elke naad 4 koppelstukjes van bovenaf in de uitsparingen tot ze klikken. Ze zijn allemaal gelijk en mogen met beide kanten boven.
 
-   ![Zwaluwstaarten](img/verbinding.png)
+   ![Koppelstukjes](img/verbinding.png)
 
 2. **Leds (5 mm):** duw ze van achter in de 2 ronde gaten, tot ze niet verder gaan. De led steekt niet uit. Aan de voorkant zie je een gat van 3 mm.
 3. **LDR:** duw hem van achter in het ovale gat aan de andere kant. De platte kanten van de LDR horen boven en onder. De LDR kijkt naar voren, de pootjes naar achter.
@@ -86,15 +85,15 @@ De print zit in een eigen [kastje](../kastje/README.md).
 
 ## Aanpassen
 
-Open `voorkant.scad` in [OpenSCAD](https://openscad.org), kies `blokken` (5 of 20) en `deel` (`1` t/m `7`, `bed1` t/m `bed4`, `proefstuk` of `letters`), en maak een nieuwe STL. Met `deel = "controle"` zie je of er iets botst: het beeld moet leeg zijn.
+Open `voorkant.scad` in [OpenSCAD](https://openscad.org), kies `blokken` (5 of 20) en `deel` (`1` t/m `7`, `bed1` t/m `bed4`, `proefstuk`, `verbinding`, `koppels` of `letters`), en maak een nieuwe STL. Met `deel = "controle"` zie je of er iets botst: het beeld moet leeg zijn.
 
 | Klopt niet | Verander |
 | --- | --- |
 | Led te strak of te los | `led_klem`, nu 0,05 mm per kant |
 | LDR te strak of te los | `ldr_klem`, nu 0,1 mm per kant |
 | Dopje te los of te strak | `dop_klem`, nu 0,1 mm |
-| Zwaluwstaart te strak of te los | `staart_ruim`, nu 0,1 mm per kant |
-| Zwaluwstaart klikt te zwaar of te licht | `staart_klik`, nu 0,25 mm |
+| Koppelstukje te strak of te los | `staart_ruim`, nu 0,1 mm per kant |
+| Koppelstukje klikt te zwaar of te licht | `staart_klik`, nu 0,25 mm |
 | Letters te strak of te los | `letter_klem` in `letters.scad`, nu 0 mm. Strakker: -0,05, losser: 0,05 |
 | Clips te zwaar of te licht | `klik_dik`, nu 1,6 mm (dunner = lichter) |
 | Print zit te los of te strak tussen de clips | `klik_druk`, nu 0,3 mm per kant (hoger = strakker) |

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <title>Lichtkrant voorkant in 3D</title>
-<meta name="claude:search" content="3D-kijker van de geprinte voorkant van een P2000-lichtkrant. Draai het model met je vinger of muis, zoom in, haal het uit elkaar en zet ledprints, plexiglas en dopjes aan of uit. Onder het scherm staat witte tekst. Versie voor 5 en 20 schermen.">
+<meta name="claude:search" content="3D-kijker van de geprinte voorkant van een P2000-lichtkrant. Draai het model met je vinger of muis, zoom in, haal het uit elkaar en zet ledprints, plexiglas en dopjes aan of uit. De delen zitten aan elkaar met losse koppelstukjes. Onder het scherm staat witte tekst. Versie voor 5 en 20 schermen.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#dfe3e6,#1d2226);--ink:light-dark(#14181b,#f1f3f4);--vlak:light-dark(#fff,#2b3238);--rand:light-dark(#8b959c,#66727b);--aan:#b3261e}
@@ -56,7 +56,7 @@ for(const [x,y,z,k] of [[300,500,600,.65],[-400,300,-600,.65],[0,-500,200,.2]]){
 const kl=c=>new THREE.Color(c).convertSRGBToLinear();
 const stof=(c,o={})=>new THREE.MeshStandardMaterial({color:kl(c),roughness:.7,metalness:0,...o});
 const zwart=stof(0x434a50,{flatShading:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}), lijn=new THREE.LineBasicMaterial({color:kl(0xb9c3ca),transparent:true,opacity:.55});
-const wit=new THREE.MeshBasicMaterial({color:0xffffff}), groen=stof(0x1a7a44), blok=stof(0x121416), led0=stof(0x7d8388), led1=new THREE.MeshBasicMaterial({color:kl(0xff3426)}), soldeer=stof(0xe8b13a), rood=stof(0xe01b1b,{transparent:true,opacity:.35,depthWrite:false}), dopm=stof(0x5d666d);
+const wit=new THREE.MeshBasicMaterial({color:0xffffff}), groen=stof(0x1a7a44), blok=stof(0x121416), led0=stof(0x7d8388), led1=new THREE.MeshBasicMaterial({color:kl(0xff3426)}), soldeer=stof(0xe8b13a), oranje=stof(0xe2572b,{flatShading:true}), rood=stof(0xe01b1b,{transparent:true,opacity:.35,depthWrite:false}), dopm=stof(0x5d666d);
 const lees=(s,T)=>new T(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer), vormen={};
 function vorm(n){
   if(vormen[n])return vormen[n];
@@ -66,18 +66,20 @@ function vorm(n){
   g.computeVertexNormals();
   return vormen[n]={g,e:new THREE.EdgesGeometry(g,30)};
 }
+const koppel=(x,y,g)=>{const v=vorm('kop');for(const o of[new THREE.Mesh(v.g,oranje),new THREE.LineSegments(v.e,lijn)]){o.position.set(x,y,3.3);o.userData.vast=1;g.add(o)}};   // los koppelstukje over een naad
 // 5x7-letters voor op de schermen, elke rij van links naar rechts
 const L={P:'11110 10001 10001 11110 10000 10000 10000',2:'01110 10001 00001 00010 00100 01000 11111',0:'01110 10001 10011 10101 11001 10001 01110',T:'11111 00100 00100 00100 00100 00100 00100',E:'11111 10000 10000 11110 10000 10000 11111',S:'01111 10000 10000 01110 00001 00001 11110',' ':'00000 00000 00000 00000 00000 00000 00000'};
 const toon={print:true,ruit:true,dop:false}; let n=5, B, model, laag={};
 function doos(b,h,d,m,x,y,z,g){const q=new THREE.Mesh(new THREE.BoxGeometry(b,h,d),m);q.position.set(x+b/2,y+h/2,z+d/2);g.add(q);return q}
 function bouw(){
   if(model){scene.remove(model);model.traverse(o=>{if(o.geometry&&!o.userData.vast)o.geometry.dispose()})}
-  B=n*STEEK; model=new THREE.Group(); laag={plaat:new THREE.Group(),print:new THREE.Group(),ruit:new THREE.Group(),dop:new THREE.Group()};
+  B=n*STEEK; model=new THREE.Group(); laag={plaat:new THREE.Group(),print:new THREE.Group(),ruit:new THREE.Group(),dop:new THREE.Group(),kop:new THREE.Group()};
   if(!n)return proef();
   const lijst=Array.from({length:n===5?2:7},(_,i)=>n+'-'+(i+1));
   lijst.forEach((d,i)=>{const v=vorm(d), m=new THREE.Mesh(v.g,zwart), e=new THREE.LineSegments(v.e,lijn);
     const w=DELEN[n+'-w'+(i+1)]&&new THREE.Mesh(vorm(n+'-w'+(i+1)).g,wit);
     for(const o of w?[m,e,w]:[m,e]){o.position.x=i?naad(i):X0;o.userData.vast=1;laag.plaat.add(o)}});
+  for(let i=1;i<lijst.length;i++)for(const y of[-12.5,8.5,PH-2.5,PH+12.5])koppel(naad(i),y,laag.kop);
   for(let p=0;p<n/5;p++){
     const x=p*5*STEEK; doos(226,PH,1.6,groen,x+.5,0,ZP,laag.print);
     for(const q of[19.5,23.3,27.4,32.1,35.9]){const s=new THREE.Mesh(new THREE.SphereGeometry(1.4,14,8),soldeer);s.position.set(x+q,3.7,ZP+1.6);s.scale.z=.7;laag.print.add(s)}
@@ -105,6 +107,7 @@ function proef(){   // de 2 proefstukken, van -30..24 opgeschoven naar 0..54
   B=54; laag.deel2=new THREE.Group();
   for(const [d,g,m] of[['p-1',laag.plaat,zwart],['p-2',laag.deel2,zwart]]){
     const v=vorm(d), o=[new THREE.Mesh(v.g,m),new THREE.LineSegments(v.e,lijn)]; for(const q of o){q.userData.vast=1;g.add(q)}}
+  for(const y of[8.5,PH-2.5])koppel(30,y,laag.kop);
   doos(62,PH,1.6,groen,-4,0,ZP,laag.print);
   for(const k in laag)model.add(laag[k]);
   model.rotation.y=Math.PI; model.position.set(B/2,-(Y0+Y1)/2,8); scene.add(model); stand();
@@ -112,8 +115,8 @@ function proef(){   // de 2 proefstukken, van -30..24 opgeschoven naar 0..54
 }
 function stand(){
   const u=$('#uit').value/100;
-  laag.print.position.z=u*70; laag.ruit.position.z=-u*45; laag.dop.position.z=-u*25;
-  if(laag.deel2)laag.deel2.position.z=u*30;
+  laag.print.position.z=u*70; laag.ruit.position.z=-u*45; laag.dop.position.z=-u*25; laag.kop.position.z=u*35;
+  if(laag.deel2)laag.deel2.position.x=u*14;
   for(const k in toon)laag[k].visible=toon[k]; teken();
 }
 const punt=(x,y,z)=>new THREE.Vector3(B/2-x,y-(Y0+Y1)/2,8-z);

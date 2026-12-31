@@ -5,9 +5,9 @@
 //  - de ledprints klikken er van achter in (veerlipjes langs de lange kanten, met een vaste aanslag ernaast)
 //  - achter elk lipje zit een aanslag, zodat het niet te ver doorbuigt en afbreekt
 //  - bij elk lipje steekt die aanslag door als ribbel, even hoog als de haak: daar rust de ledprint op als het scherm rechtop staat
-//  - de delen klikken aan elkaar met zwaluwstaarten: van achter erin, van voren niet te zien
+//  - de delen zitten aan elkaar met losse koppelstukjes in de vorm van een vlinderdas: van achter erin, van voren niet te zien
 //  - links de LDR, rechts 2 leds van 5 mm, ook van achter in te klikken
-//  Printen: voorkant op het bed, zwart PETG, support alleen vanaf het bed (onder de rand voor het plexiglas).
+//  Printen: voorkant op het bed, zwart PETG, support alleen vanaf het bed (onder de rand voor het plexiglas). De koppelstukjes hebben geen support nodig.
 //  Links en rechts = zoals je ervoor staat. Let op: van voren gezien loopt x van rechts naar links.
 // =====================================================================
 
@@ -68,14 +68,14 @@ rand_af    = 5;      // afstand tot de print, ruimte voor de lipjes
 rand_dik   = 2;
 rand_hoog  = 10;
 
-/* [Zwaluwstaarten tussen de delen] */
-staart_l    = 4.5;   // lengte
-staart_hals = 3.5;   // breedte bij de naad
+/* [Koppelstukjes tussen de delen] */
+staart_l    = 5.5;   // lengte per kant van de naad
+staart_hals = 4.5;   // breedte bij de naad
 staart_b    = 9;     // breedte aan het eind
-staart_ruim = 0.1;   // speling op de schuine kanten. Gaat hij er niet in: hoger, te los: lager
+staart_ruim = 0.1;   // speling op de schuine kanten. Gaat het koppelstukje er niet in: hoger, te los: lager
 staart_klik = 0.25;  // zo ver steekt het klikribbeltje uit, 0 = geen klik
-staart_voor = 2;     // zo dik blijft de voorkant voor de staart langs
-staart_voor_t = 3.2; // en bij de staart achter de tekst
+staart_voor = 3.2;   // zo dik blijft de voorkant voor het koppelstukje langs, dieper dan de tekst
+staart_diep = 0.2;   // zo ver ligt het koppelstukje onder de achterkant
 
 /* [Leds en LDR] */
 led_d      = 5;      // 3 of 5 mm
@@ -102,7 +102,7 @@ dop_diep   = 2.2;    // zo diep ligt de schroefkop onder de voorkant, 0 = gelijk
 dop_klem   = 0.1;    // ribbels op het dopje: hoger = strakker
 
 /* [Welk deel] */
-deel = "alles";      // [alles, 1, 2, 3, 4, 5, 6, 7, bed1, bed2, bed3, bed4, dopjes, proefstuk, proefstuk1, proefstuk2, letters, beeld, controle]
+deel = "alles";      // [alles, 1, 2, 3, 4, 5, 6, 7, bed1, bed2, bed3, bed4, dopjes, proefstuk, proefstuk1, proefstuk2, verbinding, verbinding1, verbinding2, koppel, koppels, letters, beeld, controle]
 
 $fn = 48; e = 0.01;
 B  = blokken * steek;                         // breedte van alle blokken met hun tussenruimte
@@ -172,31 +172,27 @@ module klik(m, sb = steun_b) {   // lipje aan de onderkant met hart m, de aansla
     }
 }
 
-staart_y = [-12.5, 8.5, print_h - 2.5, print_h + 12.5];   // hart van de 4 staarten per naad
-module staart_vorm(r, kop) {                  // naad op x = 0, de staart steekt naar links. r = speling, kop = extra ruimte aan het eind
+staart_y = [-12.5, 8.5, print_h - 2.5, print_h + 12.5];   // hart van de 4 koppelstukjes per naad
+kop_h = plaat - staart_voor - staart_diep;    // dikte van een koppelstukje
+module staart_vorm(r, kop) {                  // naad op x = 0, vlinderdas naar links en rechts. r = speling, kop = extra ruimte aan het eind
     h = (staart_b - staart_hals)/2/staart_l;  k = staart_hals/2 + r*sqrt(1 + h*h);  l = staart_l + kop;
-    polygon([[0.01, k], [-l, k + h*l], [-l, -k - h*l], [0.01, -k]]);
+    for (m = [0, 1]) mirror([m, 0]) polygon([[0.01, k], [-l, k + h*l], [-l, -k - h*l], [0.01, -k]]);
 }
-function staart_v(y) = y == staart_y[1] ? staart_voor_t : staart_voor;
-module staart_ribbel(r, v) intersection() {      // klikribbeltje op de schuine kanten
-    hull() {
-        translate([0, 0, (v + plaat)/2 - 0.45]) linear_extrude(e) staart_vorm(r, 0);
-        translate([0, 0, (v + plaat)/2 + 0.05]) linear_extrude(e) staart_vorm(r + staart_klik, 0);
-        translate([0, 0, (v + plaat)/2 + 0.55]) linear_extrude(e) staart_vorm(r, 0);
-    }
-    translate([-staart_l, -20, 0]) cube([staart_l - 1, 40, 9]);
+module staart_ribbel(r) intersection() {      // klikribbeltje op de schuine kanten, precies halverwege: het koppelstukje past met beide kanten boven
+    for (m = [0, 1]) mirror([m, 0, 0]) hull() for (q = [[-0.5, 0], [0, staart_klik], [0.5, 0]])
+        translate([0, 0, kop_h/2 + q[0] - e/2]) linear_extrude(e) intersection() { staart_vorm(r + q[1], 0); translate([-20, -20]) square([20.01, 40]); }
+    for (m = [0, 1]) mirror([m, 0, 0]) translate([-staart_l + 0.5, -20, 0]) cube([staart_l - 1.5, 40, 9]);
 }
-module staart(v) {                             // vast aan het deel rechts van de naad, van onderen iets smaller zodat hij er makkelijk in gaat
-    hull() {
-        translate([0, 0, v + 0.2]) linear_extrude(e) staart_vorm(-0.4, -0.4);
-        translate([0, 0, v + 0.7]) linear_extrude(plaat - v - 0.8) staart_vorm(0, 0);
-    }
-    if (staart_klik) staart_ribbel(0, v);
+module koppel() {                             // los koppelstukje, plat op het bed, zonder support
+    hull() { linear_extrude(e) staart_half(-0.4, -0.4); translate([0, 0, 0.4]) linear_extrude(kop_h - 0.8) staart_half(0, 0); translate([0, 0, kop_h - e]) linear_extrude(e) staart_half(-0.4, -0.4); }
+    mirror([1, 0, 0]) hull() { linear_extrude(e) staart_half(-0.4, -0.4); translate([0, 0, 0.4]) linear_extrude(kop_h - 0.8) staart_half(0, 0); translate([0, 0, kop_h - e]) linear_extrude(e) staart_half(-0.4, -0.4); }
+    if (staart_klik) staart_ribbel(0);
 }
-module staart_gat(v) {                         // uitsparing in het deel links van de naad, open aan de achterkant
-    translate([0, 0, v]) linear_extrude(9) staart_vorm(staart_ruim, 0.3);
-    if (staart_klik) staart_ribbel(staart_ruim, v);
+module staart_half(r, kop) intersection() { staart_vorm(r, kop); translate([-20, -20]) square([20.01, 40]); }
+module koppel_gat() {                         // uitsparing over de naad, open aan de achterkant: geen support nodig
+    translate([0, 0, staart_voor]) { linear_extrude(9) staart_vorm(staart_ruim, 0.3); if (staart_klik) staart_ribbel(staart_ruim); }
 }
+module koppels(n, rij = 3) for (q = [0 : n - 1]) translate([(q % rij)*14, floor(q/rij)*12, 0]) koppel();
 
 led_z = 1;                                    // dikte van het voorkantje bij de led
 led_kop = led_d/2 - sqrt(pow(led_d/2, 2) - pow(led_gat/2, 2));   // zo diep zakt de bolle kop in het kleine gat
@@ -264,48 +260,57 @@ module stuk(a, b, van, tot, ldrs) {          // ldrs = plek van de LDR, leeg = g
         for (x = schroeven(a, b), y = [Y0 + flens/2, Y1 - flens/2])
             translate([x, y, -e]) schroefgat();
         letters(tekst, tekst_m);
-        if (b != X1) for (y = staart_y) translate([b, y, 0]) staart_gat(staart_v(y));
+        for (x = concat(a != X0 ? [a] : [], b != X1 ? [b] : []), y = staart_y) translate([x, y, 0]) koppel_gat();
         for (p = ldrs) translate([p[0], p[1], -e]) cylinder(d = ldr_d + 2, h = 9);
         if (a == X0) for (k = [0, 1]) translate([led_x[k], led_y[k], -e]) cylinder(d = led_d + led_ruim + 1.5, h = 9);
     }
     if (ruit) spijlen(a, b, van, tot);
-    if (a != X0) for (y = staart_y) translate([a, y, 0]) staart(staart_v(y));
     for (i = [van : tot]) { klik(onder(i), i % 5 == 0 ? steun_hoek : steun_b); translate([0, print_h, 0]) mirror([0, 1, 0]) klik(midden(i)); }
     for (p = ldrs) translate([p[0], p[1], 0]) ldr_houder();
     if (a == X0) for (k = [0, 1]) translate([led_x[k], led_y[k], 0]) led_houder();
 }
-module proefstuk(k) {                         // strook zo dik als de voorplaat, met 1 clipje onder en 1 boven. k = 1: met uitsparingen, k = 2: met staarten
+module proefstuk(k) {                         // strook zo dik als de voorplaat, met 1 clipje onder en 1 boven. k = 1 of 2, met 2 uitsparingen voor koppelstukjes
     x = k == 1 ? -30 : 0;  b = k == 1 ? 30 : 24;  // de naad ligt op x = 0
     difference() {
         union() {
             translate([x, -rand_af - rand_dik - 1, 0]) cube([b, print_h + 2*(rand_af + rand_dik + 1), plaat]);
             for (y = [-rand_af - rand_dik, print_h + rand_af]) translate([x, y, plaat - e]) cube([b, rand_dik, rand_hoog]);
         }
-        if (k == 1) for (y = [staart_y[1], staart_y[2]]) translate([0, y, 0]) staart_gat(staart_v(y));
+        for (y = [staart_y[1], staart_y[2]]) translate([0, y, 0]) koppel_gat();
     }
-    if (k == 2) for (y = [staart_y[1], staart_y[2]]) translate([0, y, 0]) staart(staart_v(y));
     translate([x + 12, 0, 0]) { klik(0); translate([0, print_h, 0]) mirror([0, 1, 0]) klik(0); }
 }
+module verbinding(k) difference() {           // klein proefstuk: alleen de verbinding
+    translate([k == 1 ? -20 : 0, 0, 0]) cube([20, 40, plaat]);
+    for (y = [10, 30]) translate([0, y, 0]) koppel_gat();
+}
 module deel_n(i) { stuk(naad(i), naad(i + 1), i*per_deel, min(blokken, (i+1)*per_deel) - 1, i == nd - 1 ? [ldr_p] : []); }
-// delen en dopjes samen op een bed van 256 x 256 mm (nummers vanaf 0). Bij 5 is er 1 bed, bij 20 zijn het er 4
+// delen, dopjes en koppelstukjes samen op een bed van 256 x 256 mm (nummers vanaf 0). Bij 5 is er 1 bed, bij 20 zijn het er 4
 bedden = blokken == 5 ? [[0, 1]] : [[0, nd - 1], [1, 2], [3, 4], [5]];
 module bed(k) {
     d = bedden[k];
     for (q = [0 : len(d) - 1]) translate([-naad(d[q]), -Y0 + q*127, 0]) deel_n(d[q]);
     if (len(d) == 2) for (q = [0 : 9]) translate([naad(d[1] + 1) - naad(d[1]) + 9 + (q % 3)*13, 140 + floor(q/3)*13, 0]) dopje();
+    if (len(d) == 2) translate([naad(d[1] + 1) - naad(d[1]) + 9, 192, 0]) koppels(blokken == 5 ? 6 : 9);   // 4 per naad en een paar reserve
 }
 if (deel == "alles") for (i = [0 : nd-1]) deel_n(i);
 // deel 1 = rechts (met de 2 leds), het hoogste nummer = links (met de LDR). Leg ze op volgorde.
 else if (len(search(deel[0], "1234567")) > 0) let (i = search(deel[0], "1234567")[0]) translate([-naad(i), 0, 0]) deel_n(i);
 else if (search("bed", deel) == [0, 1, 2]) bed(search(deel[3], "1234")[0]);
 else if (deel == "dopjes") for (x = [0 : 4], y = [0 : 1]) translate([x*12, y*12, 0]) dopje();
-else if (deel == "proefstuk") { proefstuk(1); translate([12, 0, 0]) proefstuk(2); }
+else if (deel == "proefstuk") { proefstuk(1); translate([6, 0, 0]) proefstuk(2); translate([40, 0, 0]) koppels(4, 1); }
 else if (deel == "proefstuk1") proefstuk(1);
 else if (deel == "proefstuk2") proefstuk(2);
+else if (deel == "verbinding") { verbinding(1); translate([5, 0, 0]) verbinding(2); translate([35, 6, 0]) koppels(4, 2); }
+else if (deel == "verbinding1") verbinding(1);
+else if (deel == "verbinding2") verbinding(2);
+else if (deel == "koppels") koppels(blokken == 5 ? 6 : 27);
+else if (deel == "koppel") koppel();
 else if (deel == "letters") tekst_bed(tekst, tekst_h, tekst_diep);
 else if (deel == "controle") intersection() {   // moet leeg zijn: plaat, blokken, prints, soldeerpunten, leds en LDR raken de voorkant niet
     for (i = [0 : nd-1]) deel_n(i);
     union() {
+        for (x = naden, y = staart_y) translate([x, y, staart_voor + 0.02]) koppel();
         translate([B/2 - ruit_l/2, yo + blok_h/2 - ruit_h/2, 0]) cube([ruit_l, ruit_h, ruit]);
         for (i = [0 : blokken-1]) translate([i*steek + (steek - blok_b)/2, yo, plaat + 0.01]) cube([blok_b, blok_h, blok_diep]);
         for (p = [0 : blokken/5 - 1]) translate([p*5*steek + print_x, 0, z_print + 0.02]) cube([print_b, print_h, print_dik]);
