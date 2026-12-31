@@ -19,11 +19,12 @@ h1 small{display:block;font-size:14px;font-weight:400;margin-top:3px}
 #fout{position:absolute;inset:40% 24px auto;text-align:center}
 </style>
 <main><canvas id="beeld" tabindex="0" aria-label="3D-model van de voorkant. Draai met de pijltjestoetsen, zoom met plus en min."></canvas>
-<h1>Voorkant lichtkrant<small id="maat">302,6 × 125 mm</small></h1><p id="fout">Model laden…</p></main>
+<h1>Voorkant lichtkrant<small id="maat">302,6 × 124,6 mm</small></h1><p id="fout">Model laden…</p></main>
 <style>
 nav{padding:10px 12px 14px;display:grid;gap:8px;width:100%;max-width:640px;margin:0 auto}
 nav div{display:flex;gap:8px}
 button{flex:1;min-height:44px;padding:4px 6px;border:1px solid var(--rand);border-radius:6px;background:var(--vlak);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
 button[aria-pressed=true]{background:var(--aan);border-color:var(--aan);color:#fff}
 button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
 label{display:flex;align-items:center;gap:12px;font-size:15px;min-height:44px;white-space:nowrap}
@@ -43,7 +44,7 @@ input{flex:1;accent-color:var(--aan);height:44px}
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s), fout=$('#fout');
 try{
 // maten uit voorkant.scad
-const STEEK=45.72, BB=38.1, BH=53.3, PH=87, YO=PH-14.2-BH, PLAAT=5.7, DIEP=13, ZP=PLAAT+DIEP, X0=-37, Y0=-19, Y1=106;
+const STEEK=45.72, BB=38.1, BH=53.3, PH=86.6, YO=PH-14.2-BH, PLAAT=5.7, DIEP=13, ZP=PLAAT+DIEP, X0=-37, Y0=-19, Y1=105.6;
 const naad=i=>i*3*STEEK;
 const canvas=$('#beeld'), r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 r.setPixelRatio(Math.min(devicePixelRatio||1,2));
@@ -98,27 +99,27 @@ function bouw(){
   for(const k in laag)model.add(laag[k]);
   model.rotation.y=Math.PI; model.position.set(B/2,-(Y0+Y1)/2,8);   // voorkant naar je toe
   scene.add(model); stand();
-  $('#maat').textContent=(n===5?'302,6':'988,4')+' × 125 mm';
+  $('#maat').textContent=(n===5?'302,6':'988,4')+' × 124,6 mm';
 }
 function proef(){   // de 2 proefstukken, van -30..24 opgeschoven naar 0..54
-  B=54; laag.deel2=new THREE.Group(); laag.wit=new THREE.Group();
-  for(const [d,g,m] of[['p-1',laag.plaat,zwart],['p-2',laag.deel2,zwart],['p-w1',laag.wit,wit],['p-w2',laag.wit,wit]]){
-    const v=vorm(d), o=[new THREE.Mesh(v.g,m)]; if(m===zwart)o.push(new THREE.LineSegments(v.e,lijn)); for(const q of o){q.userData.vast=1;g.add(q)}}
+  B=54; laag.deel2=new THREE.Group();
+  for(const [d,g,m] of[['p-1',laag.plaat,zwart],['p-2',laag.deel2,zwart]]){
+    const v=vorm(d), o=[new THREE.Mesh(v.g,m),new THREE.LineSegments(v.e,lijn)]; for(const q of o){q.userData.vast=1;g.add(q)}}
   doos(62,PH,1.6,groen,-4,0,ZP,laag.print);
   for(const k in laag)model.add(laag[k]);
   model.rotation.y=Math.PI; model.position.set(B/2,-(Y0+Y1)/2,8); scene.add(model); stand();
-  $('#maat').textContent='Proefstuk, 54 × 103 mm';
+  $('#maat').textContent='Proefstuk, 54 × 102,6 mm';
 }
 function stand(){
   const u=$('#uit').value/100;
   laag.print.position.z=u*70; laag.ruit.position.z=-u*45; laag.dop.position.z=-u*25;
-  if(laag.deel2){laag.deel2.position.z=u*30; laag.wit.position.z=-u*25}
+  if(laag.deel2)laag.deel2.position.z=u*30;
   for(const k in toon)laag[k].visible=toon[k]; teken();
 }
 const punt=(x,y,z)=>new THREE.Vector3(B/2-x,y-(Y0+Y1)/2,8-z);
 let nu='voor';
 function kijk(w){
-  nu=w; const s=Math.tan(cam.fov*Math.PI/360), b=B+74, past=(br,h)=>Math.max(h/2/s,br/2/s/cam.aspect)*1.12;
+  nu=w; const s=Math.tan(cam.fov*Math.PI/360), b=B+74, past=(br,h)=>Math.max(h/2/s,br/2/s/cam.aspect)*1.25;
   let d,v,t=new THREE.Vector3();
   if(w==='voor'){d=past(b,135);v=[.28,.22,1]}
   if(w==='achter'){d=past(b,135);v=[-.3,.5,-1]}
@@ -132,7 +133,7 @@ function maat(){const m=canvas.parentElement;if(!m.clientWidth||!m.clientHeight)
 bouw(); new ResizeObserver(maat).observe(canvas.parentElement); maat();
 $$('[data-kijk]').forEach(b=>b.onclick=()=>{zelf=false;if(b.dataset.kijk==='clip'){$('#uit').value=0;stand()}kijk(b.dataset.kijk)});
 $$('[data-toon]').forEach(b=>b.onclick=()=>{const k=b.dataset.toon;toon[k]=!toon[k];b.setAttribute('aria-pressed',toon[k]);stand()});
-$$('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;$$('[data-n]').forEach(q=>q.setAttribute('aria-pressed',q===b));bouw();zelf=false;kijk(nu)});
+$$('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;$$('[data-n]').forEach(q=>q.setAttribute('aria-pressed',q===b));$('[data-kijk=tekst]').disabled=!n;if(!n&&nu==='tekst')nu='voor';bouw();zelf=false;kijk(nu)});
 $('#uit').oninput=stand;
 canvas.addEventListener('keydown',e=>{
   const s=new THREE.Spherical().setFromVector3(cam.position.clone().sub(ctl.target)), k=e.key;

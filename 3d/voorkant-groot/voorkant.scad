@@ -1,8 +1,9 @@
 // =====================================================================
-//  Voorkant voor de grote lichtkrant: ledprints TS-A20666 (226 x 87 mm)
+//  Voorkant voor de grote lichtkrant: ledprints TS-A20666 (226 x 86,6 mm)
 //  - alleen een voorplaat, de rest valt in het gat in de plank
 //  - een eigen venster per blok, met van voren één plaat plexiglas van 4 mm erin
 //  - de ledprints klikken er van achter in (veerlipjes langs de lange kanten, met een vaste aanslag ernaast)
+//  - achter elk lipje zit een aanslag, zodat het niet te ver doorbuigt en afbreekt
 //  - bij elk lipje steekt die aanslag door als ribbel, even hoog als de haak: daar rust de ledprint op als het scherm rechtop staat
 //  - de delen klikken aan elkaar met zwaluwstaarten: van achter erin, van voren niet te zien
 //  - links de LDR, rechts 2 leds van 5 mm, ook van achter in te klikken
@@ -24,7 +25,7 @@ steek      = 45.72;  // hart op hart van twee blokken: 18 x 2,54 mm, nagemeten o
 blok_diep  = 13;     // voorkant van het blok tot de groene print
 print_b    = 226;    // breedte van de groene print
 print_x    = 0.5;    // begin van de groene print, geteld vanaf de naad voor blok 1
-print_h    = 87;     // hoogte van de groene print
+print_h    = 86.6;   // hoogte van de groene print, nagemeten
 print_dik  = 1.6;    // dikte van de groene print
 blok_boven = 14.2;   // bovenkant print tot bovenkant blok, de 4094-chips zitten ONDER (y = 0), daar is 19,5 mm
 
@@ -50,15 +51,17 @@ afschuin   = 1;
 klik_b     = 12;     // breedte van een lipje
 klik_dik   = 1.6;    // dikte van halverwege tot aan de haak, daar buigt het lipje
 klik_voet  = 4.0;    // dikte onderaan, van daar loopt het lipje taps tot halverwege
-klik_haak  = 1.2;    // zo ver valt de haak van een lipje over de print
-klik_ruim  = 0.3;    // speling langs en achter de print
+klik_haak  = 1.4;    // zo ver valt de haak van een lipje over de print
+klik_druk  = 0.3;    // zoveel drukt elk lipje tegen de rand van de print. Print te los: hoger, te strak: lager
+klik_achter = 0.1;   // speling tussen de haak en de achterkant van de print
+klik_stop  = 1.9;    // zo ver kan een lipje naar buiten, dan komt het tegen de aanslag. Altijd meer dan klik_haak
 klik_hoek  = 9.5;    // hart van het eerste lipje aan de chipkant van elke ledprint, naast de aansluiting
 
 /* [Aanslag waar de print op ligt] */
 steun_b    = 4;      // breedte, links en rechts van elk lipje
 steun_hoek = 2;      // breedte bij het verplaatste lipje in de hoek
 steun_in   = 1.2;    // zo ver steekt hij onder de print. Aan de chipkant zitten soldeerpunten op 2,6 mm van de rand
-ribbel_ruim = 0.2;   // speling tussen de ribbel en de rand van de print, per kant. Houd dit kleiner dan klik_ruim, dan draagt de ribbel het gewicht
+ribbel_ruim = 0.2;   // speling tussen de ribbel en de rand van de print, per kant. De ribbel veert niet mee en draagt het gewicht
 
 /* [Opstaande rand in het gat] */
 rand_af    = 5;      // afstand tot de print, ruimte voor de lipjes
@@ -99,7 +102,7 @@ dop_diep   = 2.2;    // zo diep ligt de schroefkop onder de voorkant, 0 = gelijk
 dop_klem   = 0.1;    // ribbels op het dopje: hoger = strakker
 
 /* [Welk deel] */
-deel = "alles";      // [alles, 1, 2, 3, 4, 5, 6, 7, bed1, bed2, bed3, bed4, dopjes, proefstuk, proefstuk1, proefstuk2, letters, proefletters, beeld, controle]
+deel = "alles";      // [alles, 1, 2, 3, 4, 5, 6, 7, bed1, bed2, bed3, bed4, dopjes, proefstuk, proefstuk1, proefstuk2, letters, beeld, controle]
 
 $fn = 48; e = 0.01;
 B  = blokken * steek;                         // breedte van alle blokken met hun tussenruimte
@@ -151,13 +154,17 @@ function midden(i) = i*steek + steek/2;       // hart van een blok
 function onder(i) = i % 5 == 0 ? i*steek + klik_hoek : midden(i);   // chipkant: eerste lipje naast de aansluiting
 module klik(m, sb = steun_b) {   // lipje aan de onderkant met hart m, de aanslagen zitten vast aan de rand. De bovenkant is gespiegeld
     x = m - klik_b/2;
-    z = z_print + print_dik + klik_ruim;          // onderkant van de haak
+    f = deel == "controle" ? -0.05 : klik_druk;       // kant van het lipje die tegen de print drukt. Bij de controle zonder die druk
+    z = z_print + print_dik + klik_achter;        // onderkant van de haak
     h = (plaat + z)/2;                            // halverwege: tot hier loopt het lipje taps
-    t = z + 1.4 + (klik_haak + klik_ruim)*1.2;    // bovenkant van de haak
+    t = z + 1.4 + klik_haak*1.2;                  // bovenkant van de haak
+    s = klik_druk - klik_dik - klik_stop;         // voorkant van de aanslag achter het lipje
     translate([x, 0, 0]) rotate([90, 0, 90]) linear_extrude(klik_b) polygon([
-        [-klik_ruim, z], [klik_haak, z + 0.6], [klik_haak, z + 1.4],
-        [-klik_ruim, t], [-klik_ruim - klik_dik, t], [-klik_ruim - klik_dik, h],
-        [-klik_ruim - klik_voet, plaat - e], [-klik_ruim, plaat - e]]);
+        [f, z], [klik_haak, z + 0.6], [klik_haak, z + 1.4],
+        [f, t], [f - klik_dik, t], [f - klik_dik, h],
+        [f - klik_voet, plaat - e], [f, plaat - e]]);
+    translate([x - 0.8 - sb, 0, 0]) rotate([90, 0, 90]) linear_extrude(klik_b + 1.6 + 2*sb) polygon([   // aanslag achter het lipje, vast aan de rand en aan de ribbels
+        [-bin, plaat - e], [-rand_af, plaat - e], [-rand_af, t - 5 - rand_af - s], [s, t - 5], [s, t - 1], [-bin, t - 1]]);
     for (sx = [x - 0.8 - sb, x + klik_b + 0.8]) {   // vaste aanslag aan beide kanten
         translate([sx, -rand_af - 0.1, plaat - e]) cube([sb, rand_af + 0.1 + steun_in, z_print - plaat + e]);
         translate([sx, 0, 0]) rotate([90, 0, 90]) linear_extrude(sb) polygon([   // ribbel, even hoog als de haak, schuin aan de bovenkant
@@ -267,14 +274,13 @@ module stuk(a, b, van, tot, ldrs) {          // ldrs = plek van de LDR, leeg = g
     for (p = ldrs) translate([p[0], p[1], 0]) ldr_houder();
     if (a == X0) for (k = [0, 1]) translate([led_x[k], led_y[k], 0]) led_houder();
 }
-module proefstuk(k) {                         // strook zo dik als de voorplaat, met 1 clipje onder, 1 boven en 1 letter. k = 1: met uitsparingen, k = 2: met staarten
+module proefstuk(k) {                         // strook zo dik als de voorplaat, met 1 clipje onder en 1 boven. k = 1: met uitsparingen, k = 2: met staarten
     x = k == 1 ? -30 : 0;  b = k == 1 ? 30 : 24;  // de naad ligt op x = 0
     difference() {
         union() {
             translate([x, -rand_af - rand_dik - 1, 0]) cube([b, print_h + 2*(rand_af + rand_dik + 1), plaat]);
             for (y = [-rand_af - rand_dik, print_h + rand_af]) translate([x, y, plaat - e]) cube([b, rand_dik, rand_hoog]);
         }
-        letters(k == 1 ? "R" : "B", k == 1 ? -9 : 12);
         if (k == 1) for (y = [staart_y[1], staart_y[2]]) translate([0, y, 0]) staart_gat(staart_v(y));
     }
     if (k == 2) for (y = [staart_y[1], staart_y[2]]) translate([0, y, 0]) staart(staart_v(y));
@@ -297,7 +303,6 @@ else if (deel == "proefstuk") { proefstuk(1); translate([12, 0, 0]) proefstuk(2)
 else if (deel == "proefstuk1") proefstuk(1);
 else if (deel == "proefstuk2") proefstuk(2);
 else if (deel == "letters") tekst_bed(tekst, tekst_h, tekst_diep);
-else if (deel == "proefletters") tekst_bed("BR", tekst_h, tekst_diep);
 else if (deel == "controle") intersection() {   // moet leeg zijn: plaat, blokken, prints, soldeerpunten, leds en LDR raken de voorkant niet
     for (i = [0 : nd-1]) deel_n(i);
     union() {

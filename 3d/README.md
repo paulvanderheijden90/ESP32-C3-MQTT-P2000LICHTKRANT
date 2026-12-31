@@ -10,4 +10,4 @@ In elke map staat een STL met alles op 1 printbed (256 × 256 mm). In `los/` sta
 
 Alles is getekend in [OpenSCAD](https://openscad.org): open het `.scad`-bestand als je een maat wilt veranderen.
 
-> Nog niets hiervan is geprint en gepast. Print eerst het proefstuk of 1 deel.
+> Van Lichtkrant Groot is het proefstuk geprint. De clips en de maat zijn daarna aangepast (31 december 2026), dat is nog niet geprint en gepast. De rest ook niet. Print eerst het proefstuk of 1 deel.
