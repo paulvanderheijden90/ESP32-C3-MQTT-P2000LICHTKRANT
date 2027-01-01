@@ -25,7 +25,7 @@
 */
 
 #define VERSIE      "1.1.0"       // hoger maken = alle bordjes halen hem op
-#define UPDATE_REPO "ESP32-C3-MQTT-P2000LICHTKRANT"
+#define UPDATE_REPO "ESP32-P2000-ETL"
 
 #define KLEIN   1
 #define GROOT   2
