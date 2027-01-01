@@ -81,7 +81,7 @@ Zet in `config.h` `MATRIX_OMGEKEERD` op `1`, want de prints zitten met de chips 
 
 ![Doorsnede met de clips](img/klik.png)
 
-De print zit in een eigen [kastje](../kastje/README.md).
+De print zit in een eigen [kastje](../../kastje/README.md).
 
 ## Aanpassen
 

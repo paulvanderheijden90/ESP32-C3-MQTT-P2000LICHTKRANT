@@ -44,4 +44,4 @@ Een module eruit halen: duw de haakjes van achter met een schroevendraaier naar 
 
 Open `lichtkrant_frame.scad` in [OpenSCAD](https://openscad.org). Meet vooral de dikte van je modules na (`mod_h`, standaard 12 mm), anders klikken ze niet goed. De ruimte voor draden is `wire_gap`.
 
-De print zit in een eigen [kastje](../kastje/README.md).
+De print zit in een eigen [kastje](../../kastje/README.md).

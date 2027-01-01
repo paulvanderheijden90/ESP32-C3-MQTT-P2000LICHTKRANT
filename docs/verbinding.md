@@ -1,6 +1,6 @@
 # Verbinding
 
-Dit is voor alle drie de producten gelijk. De code staat in `algemeen.h` en `bijwerken.h`. Wat het product zelf doet, staat bij [lichtkrant](lichtkrant.md) en [spreker](spreker.md).
+Dit is voor alle drie de producten gelijk. De code staat in `algemeen.h` en `bijwerken.h`. Wat het product zelf doet, staat bij [lichtkrant](../lichtkrant/README.md) en [spreker](../speaker/README.md).
 
 ## Hoe het werkt
 
@@ -46,9 +46,9 @@ Bij een upload via USB bewaart het bordje alles. Een update van GitHub gebruikt 
 | Instelling | Standaard | Wat |
 | --- | --- | --- |
 | `PRODUCT` | `KLEIN` | `KLEIN`, `GROOT` of `SPREKER` |
-| `MATRIX_MODULES` | `12` of `20` | [lichtkrant](lichtkrant.md#instellingen): aantal modules |
+| `MATRIX_MODULES` | `12` of `20` | [lichtkrant](../lichtkrant/README.md#instellingen): aantal modules |
 | `MATRIX_OMGEKEERD` | `0` | Groot: `1` in de 3D-geprinte voorkant |
-| `VOLUME` | `40` | [Spreker](spreker.md#instellingen-op-de-esp): 0 tot en met 100 |
+| `VOLUME` | `40` | [Spreker](../speaker/README.md#instellingen-op-de-esp): 0 tot en met 100 |
 
 **Alleen als het nodig is**
 

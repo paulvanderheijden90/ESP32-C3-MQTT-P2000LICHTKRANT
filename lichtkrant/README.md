@@ -1,6 +1,6 @@
 # Lichtkrant Klein en Groot
 
-Alles wat alleen bij de lichtkranten hoort. Wifi, MQTT, ntfy en leds staan in [verbinding.md](verbinding.md), voorbeelden van alle berichten in [berichten.md](berichten.md).
+Alles wat alleen bij de lichtkranten hoort. Wifi, MQTT, ntfy en leds staan in [verbinding.md](../docs/verbinding.md), voorbeelden van alle berichten in [berichten.md](../docs/berichten.md).
 
 ## Wat doet hij
 
@@ -53,7 +53,7 @@ De Pi bepaalt dit per soort melding, met het lijstje `DOEN` in `config.py` op de
 | Voeding van 12 of 24V | via een converter naar 5V, 5 A | alleen voor 1 ledprint, eerst meten |
 | Volgende module | uitgang van module 1 naar ingang van module 2 | `D_OUT`, `STR_OUT` en `CP_OUT` naar data, strobe en klok |
 
-In de [voorkant van Groot](../3d/voorkant-groot/README.md) zitten de 4094-chips onder. Van voren gezien hangt de eerste ledprint dan rechts, van achter gezien links. Zet daarbij `MATRIX_OMGEKEERD` op `1`.
+In de [voorkant van Groot](voorkant-groot/README.md) zitten de 4094-chips onder. Van voren gezien hangt de eerste ledprint dan rechts, van achter gezien links. Zet daarbij `MATRIX_OMGEKEERD` op `1`.
 
 **Let op**
 
@@ -123,11 +123,11 @@ Alleen als het nodig is, zet je een van deze regels erbij. De standaard staat in
 | `MATRIX_INDELING` | - | `0` | tekst onleesbaar? Probeer `2`, `8` en `10` |
 | `MATRIX_NAAD` | - | `0` | `1` = ruimte tussen de blokken telt mee |
 
-De overige instellingen staan bij [verbinding](verbinding.md#instellen).
+De overige instellingen staan bij [verbinding](../docs/verbinding.md#instellen).
 
 ## Opdrachten
 
-Naast die voor [alle bordjes](berichten.md#alle-bordjes):
+Naast die voor [alle bordjes](../docs/berichten.md#alle-bordjes):
 
 | Opdracht | Wat |
 | --- | --- |

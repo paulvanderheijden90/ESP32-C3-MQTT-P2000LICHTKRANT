@@ -1,11 +1,11 @@
 # Spreker
 
-Alles wat alleen bij de spreker hoort. Wifi, MQTT, ntfy en leds staan in [verbinding.md](verbinding.md), voorbeelden van alle berichten in [berichten.md](berichten.md).
+Alles wat alleen bij de spreker hoort. Wifi, MQTT, ntfy en leds staan in [verbinding.md](../docs/verbinding.md), voorbeelden van alle berichten in [berichten.md](../docs/berichten.md).
 
 ## Wat doet hij
 
 ```
-P2000/melding ──> pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 ──> versterker ──> 4 speakers
+P2000/melding ──> speaker/pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 ──> versterker ──> 4 speakers
 ```
 
 | Bericht | Wat je hoort | `IN/UIT` met keuze `1` |
@@ -77,7 +77,7 @@ Handig voor een breadboard: bouw hem precies zo op als op de print.
 
 ## Spraakprogramma op de Pi
 
-Staat in de map [`pi/`](../pi). Dit hoeft maar op 1 Pi, voor alle sprekers samen. Draait het al van de oude repo, dan hoef je niets te doen: er is niets aan veranderd. Vervang hieronder `raspberrypi.local` door het adres van je Pi.
+Staat in de map [`pi/`](pi). Dit hoeft maar op 1 Pi, voor alle sprekers samen. Draait het al van de oude repo, dan hoef je niets te doen: er is niets aan veranderd. Vervang hieronder `raspberrypi.local` door het adres van je Pi.
 
 1. Op de Pi, controleer of hij 64-bit is (er moet `aarch64` staan) en installeer Piper:
 
@@ -89,7 +89,7 @@ Staat in de map [`pi/`](../pi). Dit hoeft maar op 1 Pi, voor alle sprekers samen
    venv/bin/python -m piper_tts.download_voices nl_NL-pim-medium
    ```
 
-2. Op je Mac, in de map `pi` van dit project:
+2. Op je Mac, in de map `speaker/pi` van dit project:
 
    ```bash
    scp p2000_spraak.py config_voorbeeld.py p2000-spraak.service pi@raspberrypi.local:/home/pi/spreker/
@@ -115,7 +115,7 @@ De [ontvanger](https://github.com/paulvanderheijden90/Rpi-P2000-home) zet elke m
 
 ## Instellingen op de ESP
 
-In `config.h` vul je alleen `VOLUME` in. De andere hebben een vaste waarde in `standaard.h`. Zet er alleen een regel van in `config.h` als het nodig is. De algemene instellingen, ook IN/UIT, staan bij [verbinding](verbinding.md#instellen).
+In `config.h` vul je alleen `VOLUME` in. De andere hebben een vaste waarde in `standaard.h`. Zet er alleen een regel van in `config.h` als het nodig is. De algemene instellingen, ook IN/UIT, staan bij [verbinding](../docs/verbinding.md#instellen).
 
 | Instelling | Standaard | Wat |
 | --- | --- | --- |
@@ -142,7 +142,7 @@ ntfy.sh is gratis tot een aantal berichten per dag. De meldingen van de Pi telle
 
 ## Opdrachten
 
-Naast die voor [alle bordjes](berichten.md#alle-bordjes):
+Naast die voor [alle bordjes](../docs/berichten.md#alle-bordjes):
 
 | Opdracht | Wat |
 | --- | --- |
