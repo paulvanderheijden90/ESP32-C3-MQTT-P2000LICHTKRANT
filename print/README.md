@@ -79,7 +79,7 @@ Sommige Super Mini's hebben een kleurenled op pin 8 of pin 10. Op pin 8 laat hij
 | --- | --- |
 | `LICHTKRANT` | lichtkrant: GND, data, CS (bij Groot: strobe) en klok |
 | `5/12V IN` | voeding van de print, draad van 0,75 mm² of dikker. Lichtkrant: 5 V na een zekering van 2 A. Spreker: 12 V na een zekering van 5 A traag |
-| `LAMP/AMP`: `COM` en `NO` | schakelcontact van het relais, dicht bij een melding. Hoogstens 30V en 5 A. Lichtkrant: lamp of zoemer met eigen voeding en zekering. Spreker: 12 V naar de versterker |
+| `LAMP/AMP`: `COM` en `NO` | schakelcontact van het relais, dicht bij een melding. Bij de Spreker zolang het licht is. Hoogstens 30V en 5 A. Lichtkrant: lamp of zoemer met eigen voeding en zekering. Spreker: 12 V naar de versterker |
 | `LAMP/AMP`: `NC` | leeg laten |
 | `IN/UIT 1`, `IN/UIT 2` | 5V, GND, pin 7 of pin 0, en 3,3V |
 | `LED 1`, `LED 2`, `UITGANG AAN`, `5V OK` | MQTT, ntfy, relais aan en 5V aanwezig. Leds zonder extra weerstand, lange poot aan de + |

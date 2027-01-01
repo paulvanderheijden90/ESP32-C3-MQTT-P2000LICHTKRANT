@@ -16,7 +16,7 @@ P2000/melding ──> spraakprogramma op de Pi ──> MQTT en ntfy ──> ESP3
 - Alle meldingen staan op `P2000/melding`. Een uitruk van Steenbergen (`brwstb`) en het regionale proefalarm (`proef`) leest hij voor, de rest niet. Ook een melding met alleen `homealarm` niet.
 - Zelf iets laten voorlezen: stuur `melding <tekst>` naar `esp/cmd/spreker`.
 - Het geluid komt via MQTT. Is dat niet compleet, dan haalt hij het na ongeveer 2,5 seconden bij ntfy op.
-- De 12 V van de versterker gaat aan zodra er een melding binnenkomt en 5 seconden na het spreken weer uit.
+- De 12 V van de versterker gaat aan zodra het licht wordt en blijft aan. Is het 30 seconden donker, dan gaat hij uit. Loopt er dan nog een melding, dan maakt hij die eerst af. Liever alleen aan bij een melding? Zet `VERSTERKER` op `1`.
 - **Donker** (30 seconden): hij blijft stil, **ook bij een uitruk**. De melding komt later niet alsnog.
 - Meldingen ouder dan 2 minuten leest hij niet meer voor. Een melding duurt hoogstens 17 seconden.
 
@@ -41,7 +41,7 @@ P2000/melding ──> spraakprogramma op de Pi ──> MQTT en ntfy ──> ESP3
 1. ESP eruit, JP1 en JP2 eraf, versterker los. Zet de 12 V aan.
 2. Meet tussen `VO+` en `GND` en draai aan het schroefje van de buck-module tot er **5,0 V** staat.
 3. Zet de 12 V uit. Zet JP2 op stand `12V` (rechter 2 pinnen), dan de ESP erin en als laatste JP1 erop. Het programma moet al op de ESP staan.
-4. Zet de 12 V aan en stuur de opdracht `versterker 10`. Het relais klikt. Meet plus en min van de versterkerplug.
+4. Zet de 12 V aan en stuur de opdracht `versterker 10`. Het relais klikt, of is al aan als het licht is. Meet plus en min van de versterkerplug.
 5. Klopt dat, steek dan pas de plug in de versterker.
 
 **Let op**
@@ -49,7 +49,7 @@ P2000/melding ──> spraakprogramma op de Pi ──> MQTT en ntfy ──> ESP3
 - **Meet plus en min voordat je de 12 V aansluit.** Bij omdraaien brandt de zekering niet altijd door.
 - **JP2 nooit op stand `5V`**: dan gaat de 12 V naar de ESP en die gaat stuk.
 - **Nooit 24 V.** De buck-module kan hoogstens 20 V hebben en de versterker is voor 12 V.
-- **Op `COM` staat bij de spreker altijd 12 V**, op `NO` alleen bij een melding. Laat `NC` leeg.
+- **Op `COM` staat bij de spreker altijd 12 V**, op `NO` zolang het licht is of bij een melding. Laat `NC` leeg.
 - **Altijd een zekering van 5 A traag** in de rode draad van de 12 V. Zie [veiligheid](../print/README.md#veiligheid).
 - Haal JP1 eraf voordat je USB insteekt.
 - Per kanaal precies 2 speakers van 8 Ω (samen 4 Ω). Verbind de min van een speaker nooit met GND, en links nooit met rechts.
@@ -85,16 +85,16 @@ De spreker maakt zelf geen stem. Het spraakprogramma op de Raspberry Pi maakt he
 
 ## Instellingen op de ESP
 
-In `config.h` vul je alleen `VOLUME` in. De andere hebben een vaste waarde in `standaard.h`. Zet er alleen een regel van in `config.h` als het nodig is. De algemene instellingen, ook IN/UIT, staan bij [verbinding](../docs/verbinding.md#instellen).
+In `config.h` vul je alleen `VOLUME` en `VERSTERKER` in. De andere hebben een vaste waarde in `standaard.h`. Zet er alleen een regel van in `config.h` als het nodig is. De algemene instellingen, ook IN/UIT, staan bij [verbinding](../docs/verbinding.md#instellen).
 
 | Instelling | Standaard | Wat |
 | --- | --- | --- |
 | `VOLUME` | `40` | 0 tot en met 100, begin laag |
 | `TOON_AAN` | `2` | vooraf: `0` geen toon, `1` kazerne-alarm, `2` riedeltje. Het proefalarm houdt bij `1` en `2` zijn piepjes |
 | `HERHALEN` | `2` | zo vaak wordt de tekst voorgelezen |
-| `VERSTERKER` | `1` | `1` = alleen aan bij een melding, `0` = altijd aan |
+| `VERSTERKER` | `2` in `config.h` | `2` = aan zolang het licht is, `1` = alleen aan bij een melding, `0` = altijd aan. Met `LICHTSENSOR` op `0` is `2` ook altijd aan |
 | `VERSTERKER_START_MS` | `1500` | opstarttijd. Mis je het begin: hoger |
-| `VERSTERKER_NA_SEC` | `5` | zo lang blijft hij aan na het spreken |
+| `VERSTERKER_NA_SEC` | `5` | zo lang blijft hij aan na het spreken, bij `VERSTERKER` op `1` of in het donker |
 
 ## Opdrachten
 
@@ -117,7 +117,7 @@ Alle sprekers krijgen hetzelfde geluid van `esp/cmd/spreker/audio`, welke naam j
 | --- | --- |
 | Stil, logboek zegt `melding voorlezen` | soldeerbruggen onder de PCM5102: 1 = L, 2 = L, 3 = H, 4 = L |
 | Led `5V OK` blijft uit | kijk naar de voeding, de zekering en JP2 |
-| Relais klikt niet | staat JP2 op stand `12V`? Probeer `versterker 10` |
+| Relais klikt niet | staat JP2 op stand `12V`? Is het licht, dan is het relais al aan en klikt het niet. Probeer in het donker `versterker 10` |
 | Relais klikt, versterker krijgt geen 12 V | meet `5/12V IN`, de zekering, `COM` en `NO` |
 | Stil, logboek zegt `donker` | meet met `ldr` |
 | Begin van het alarm mist | `VERSTERKER_START_MS` hoger |

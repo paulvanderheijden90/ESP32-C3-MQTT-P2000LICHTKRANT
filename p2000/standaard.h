@@ -84,7 +84,7 @@
 #define HERHALEN            2     // zo vaak wordt een melding voorgelezen
 #endif
 #ifndef VERSTERKER
-#define VERSTERKER          1     // 0 = 12V altijd aan
+#define VERSTERKER          1     // 1 = 12V alleen aan bij een melding, 2 = aan zolang het licht is, 0 = altijd aan
 #endif
 #ifndef VERSTERKER_START_MS
 #define VERSTERKER_START_MS 1500  // opstarttijd van de versterker. Mis je het begin: hoger

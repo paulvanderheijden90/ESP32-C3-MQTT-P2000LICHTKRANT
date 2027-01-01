@@ -16,6 +16,7 @@
 
 #elif PRODUCT == SPREKER
 #define VOLUME           40   // <<< 0 tot en met 100, begin laag
+#define VERSTERKER       2    // <<< 2 = versterker aan zolang het licht is, 1 = alleen bij een melding, 0 = altijd aan
 
 #endif
 

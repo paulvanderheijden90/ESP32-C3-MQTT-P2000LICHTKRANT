@@ -4,7 +4,7 @@
 // Krijgt van de Pi het geluid van een melding via twee wegen tegelijk: MQTT
 // (esp/cmd/spreker/audio) en ntfy (als bijlage). Wat het eerst compleet is wordt gespeeld,
 // dezelfde melding via de andere weg niet meer. Alleen als het licht aan is (LDR).
-// Bij een melding schakelt het relais de 12V van de versterker in, na het spreken weer uit.
+// Het relais schakelt de 12V van de versterker: zolang het licht is of alleen bij een melding (VERSTERKER).
 //
 // PCM5102: BCK = 4, LCK = 21 (TX), DIN = 2, SCK aan GND, VIN aan 5V. Relais: 10, laag = aan.
 // ============================================================
@@ -25,11 +25,12 @@
 GETAL(volume,     VOLUME,              0, 100)
 GETAL(toonAan,    TOON_AAN,            0, 2)
 GETAL(herhalen,   HERHALEN,            1, 5)
-GETAL(ampSchakel, VERSTERKER,          0, 1)
+GETAL(ampSchakel, VERSTERKER,          0, 2)
 GETAL(ampStartMs, VERSTERKER_START_MS, 0, 10000)
 GETAL(ampNaSec,   VERSTERKER_NA_SEC,   0, 60)
 
 const char* TOPIC_AUDIO = "esp/cmd/spreker/audio";   // vast: de Pi stuurt het geluid 1 keer, voor alle sprekers
+const int AMP_BIJ_LICHT = 2;                    // keuze van VERSTERKER
 enum { ALLEEN_OPDRACHT, BIJ_MELDING, TIJDENS_SPREKEN };   // keuzes van INUIT_1 en INUIT_2, 3 = ingang
 
 // Kop van elk stukje geluid, gelijk aan KOP in p2000_spraak.py
@@ -76,6 +77,9 @@ void ampVraag(uint32_t ms) {                    // aan, en minstens nog zo lang 
 
 void ampStap() {                                // in loop()
   if (!ampSchakel) return;                      // 0 = altijd aan
+  // Bij licht steeds verlengen, dan gaat hij in het donker vanzelf uit, na het spreken. Pas na de
+  // eerste meting: na een start in het donker klikt het relais dan niet.
+  if (ampSchakel == AMP_BIJ_LICHT && licht && (!lichtsensor || ldrWaarde >= 0)) { ampVraag(1000); return; }
   portENTER_CRITICAL(&ampSlot);
   bool klaar = ampAan && !spreekt && (int32_t)(millis() - ampTot) >= 0;
   if (klaar) { ampAan = false; digitalWrite(PIN_RELAIS, HIGH); }
