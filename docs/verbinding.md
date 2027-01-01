@@ -49,6 +49,7 @@ Bij een upload via USB bewaart het bordje alles. Een update van GitHub gebruikt 
 | `MATRIX_MODULES` | `12` of `20` | [lichtkrant](../lichtkrant/README.md#instellingen): aantal modules |
 | `MATRIX_OMGEKEERD` | `0` | Groot: `1` in de 3D-geprinte voorkant |
 | `VOLUME` | `40` | [Spreker](../speaker/README.md#instellingen-op-de-esp): 0 tot en met 100 |
+| `VERSTERKER` | `2` | Spreker: `2` = versterker aan zolang het licht is, `1` = alleen bij een melding, `0` = altijd aan |
 
 **Alleen als het nodig is**
 

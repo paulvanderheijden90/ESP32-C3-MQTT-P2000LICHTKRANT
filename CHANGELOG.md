@@ -1,5 +1,9 @@
 # Changelog
 
+## Nog zonder nieuw nummer
+
+- Spreker: met `VERSTERKER` op `2` staat de versterker aan zolang het licht is. 1 keer uploaden via USB.
+
 ## 1.1.0 - 1 januari 2027
 
 Eerste versie van P2000-ETL.
