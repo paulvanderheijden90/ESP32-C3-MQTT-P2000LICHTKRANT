@@ -98,7 +98,7 @@ Andere tekst: verander `tekst` in `voorkant.scad`, alleen hoofdletters en cijfer
 
 2. **Leds (5 mm):** duw ze van achter in de 2 ronde gaten, tot ze niet verder gaan. De led steekt niet uit. Aan de voorkant zie je een gat van 3 mm. De houder is 6 mm hoger dan de led: doe eerst een randje dikke lijm of hotmelt om het kraagje, laat dat hard worden en vul dan de rest. Test de led eerst.
 3. **LDR:** duw hem van achter in het ovale gat aan de andere kant. De platte kanten van de LDR horen boven en onder. De LDR kijkt naar voren, de pootjes naar achter.
-4. **Ledprints:** de schermen moeten recht voor de vensters zitten, de print kan 0,8 mm naar links en rechts. De 4094-chips zitten aan de onderkant. De eerste print, met de draden naar de ESP, zit van achter gezien links, bij de 2 leds. Zet de bovenrand onder de clips en druk dan de onderkant vast, clip voor clip. De print rust op de ribbels naast de onderste clips, die dragen het gewicht. De clips drukken licht tegen de rand van de print, zodat hij vast zit. Eruit: duw de clips onder naar buiten, tot tegen de aanslag, en kantel de print omhoog.
+4. **Ledprints:** de schermen moeten recht voor de vensters zitten, de print kan 0,8 mm naar links en rechts. De 4094-chips zitten aan de onderkant. De eerste print, met de draden naar de ESP, zit van achter gezien links, bij de 2 leds. Per ledprint zitten er 3 clips boven en 3 onder, naast de aansluitingen. Zet de bovenrand onder de clips en druk dan de onderkant vast, clip voor clip. De print rust op de ribbels naast de onderste clips, die dragen het gewicht. De clips drukken licht tegen de rand van de print, zodat hij vast zit. Eruit: duw de clips onder naar buiten, tot tegen de aanslag, en kantel de print omhoog.
 5. Schuif het geheel in het gat en schroef het vast met schroeven van 3 mm met platte kop (kop hoogstens 6,6 mm). Druk de dopjes erin, gladde kant naar voren.
 6. Leg het plexiglas er als laatste in, met een paar stukjes dun dubbelzijdig tape van 3 mm breed op de rand. Geen secondelijm: die maakt plexiglas wit.
 
@@ -110,7 +110,7 @@ De print zit in een eigen [kastje](../../kastje/README.md).
 
 ## Aanpassen
 
-Open `voorkant.scad` in [OpenSCAD](https://openscad.org), kies `blokken` (5, 10 of 20) en `deel` (`1` t/m `7`, `bed1` t/m `bed4`, `proefstuk`, `verbinding`, `koppels` of `letters`), en maak een nieuwe STL. Met `deel = "controle"` zie je of er iets botst: het beeld moet leeg zijn.
+Open `voorkant.scad` in [OpenSCAD](https://openscad.org), kies `blokken` (5, 10 of 20) en `deel` (`1` t/m `7`, `bed1` t/m `bed4`, `proefstuk`, `verbinding`, `koppels` of `letters`), en maak een nieuwe STL. Met `deel = "controle"` zie je of er iets botst, ook met de draden en stekkers achter de ledprint: het beeld moet leeg zijn.
 
 | Klopt niet | Verander |
 | --- | --- |
@@ -121,6 +121,7 @@ Open `voorkant.scad` in [OpenSCAD](https://openscad.org), kies `blokken` (5, 10 
 | Koppelstukje te strak of te los | `staart_ruim`, nu 0,1 mm per kant |
 | Koppelstukje klikt te zwaar of te licht | `staart_klik`, nu 0,25 mm |
 | Letters te strak of te los | `letter_klem` in `letters.scad`, nu 0 mm. Strakker: -0,05, losser: 0,05 |
+| Clip zit voor een draad of stekker | `klik_onder` en `klik_boven`, in mm vanaf het begin van de ledprint |
 | Clips te zwaar of te licht | `klik_dik`, nu 1,6 mm (dunner = lichter) |
 | Print zit te los of te strak tussen de clips | `klik_druk`, nu 0,3 mm per kant (hoger = strakker) |
 | Print schiet los of gaat er niet in | `klik_haak`, nu 1,4 mm, altijd kleiner dan `klik_stop` |

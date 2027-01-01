@@ -55,11 +55,11 @@ klik_haak  = 1.4;    // zo ver valt de haak van een lipje over de print
 klik_druk  = 0.3;    // zoveel drukt elk lipje tegen de rand van de print. Print te los: hoger, te strak: lager
 klik_achter = 0.1;   // speling tussen de haak en de achterkant van de print
 klik_stop  = 1.9;    // zo ver kan een lipje naar buiten, dan komt het tegen de aanslag. Altijd meer dan klik_haak
-klik_hoek  = 9.5;    // hart van het eerste lipje aan de chipkant van elke ledprint, naast de aansluiting
+klik_onder = [60, 106, 198];          // hart van de lipjes aan de chipkant, per ledprint. Vrij van de aansluitingen: controleer met deel = "controle"
+klik_boven = [22.86, 114.3, 205.74];  // hart van de lipjes aan de andere kant, vrij van de voeding
 
 /* [Aanslag waar de print op ligt] */
 steun_b    = 4;      // breedte, links en rechts van elk lipje
-steun_hoek = 2;      // breedte bij het verplaatste lipje in de hoek
 steun_in   = 1.2;    // zo ver steekt hij onder de print. Aan de chipkant zitten soldeerpunten op 2,6 mm van de rand
 ribbel_ruim = 0.2;   // speling tussen de ribbel en de rand van de print, per kant. De ribbel veert niet mee en draagt het gewicht
 
@@ -131,8 +131,7 @@ module opening(van, tot) {                    // verdieping voor de plaat, met e
 module spijlen(a, b, van, tot) difference() { // ribben tussen de blokken, van opstaande rand tot opstaande rand, zodat de balken niet afbreken
     for (i = [van : tot + 1]) {
         x0 = max(a, i*steek - spijl);  x1 = min(b, i*steek + spijl);
-        y0 = i % 5 == 0 ? steun_in + 0.8 : -rand_af - 0.1;      // tussen 2 ledprints vrij van het lipje in de hoek
-        if (i > 0 && i < blokken) translate([x0, y0, plaat - e]) cube([x1 - x0, print_h + rand_af + 0.1 - y0, 5]);
+        if (i > 0 && i < blokken) translate([x0, -rand_af - 0.1, plaat - e]) cube([x1 - x0, print_h + 2*rand_af + 0.2, 5]);
     }
     for (x = naden, y = staart_y) translate([x, y, 0]) koppel_gat();      // de koppelstukjes moeten er van achter in kunnen
 }
@@ -153,8 +152,6 @@ module venster(i) {
     translate([x - speling, yo - speling, lip]) cube([blok_b + 2*speling, blok_h + 2*speling, plaat]);
 }
 
-function midden(i) = i*steek + steek/2;       // hart van een blok
-function onder(i) = i % 5 == 0 ? i*steek + klik_hoek : midden(i);   // chipkant: eerste lipje naast de aansluiting
 module klik(m, sb = steun_b) {   // lipje aan de onderkant met hart m, de aanslagen zitten vast aan de rand. De bovenkant is gespiegeld
     x = m - klik_b/2;
     f = deel == "controle" ? -0.05 : klik_druk;       // kant van het lipje die tegen de print drukt. Bij de controle zonder die druk
@@ -273,7 +270,11 @@ module stuk(a, b, van, tot, ldrs) {          // ldrs = plek van de LDR, leeg = g
         if (a == X0) for (k = [0, 1]) translate([led_x[k], led_y[k], -e]) cylinder(d = led_d + led_ruim + 1.5, h = 9);
     }
     if (ruit) spijlen(a, b, van, tot);
-    for (i = [van : tot]) { klik(onder(i), i % 5 == 0 ? steun_hoek : steun_b); translate([0, print_h, 0]) mirror([0, 1, 0]) klik(midden(i)); }
+    for (p = [0 : blokken/5 - 1], k = [0 : 2]) {               // per ledprint 3 lipjes onder en 3 boven
+        o = p*5*steek + klik_onder[k];  m = p*5*steek + klik_boven[k];
+        if (o > a && o < b) klik(o);
+        if (m > a && m < b) translate([0, print_h, 0]) mirror([0, 1, 0]) klik(m);
+    }
     for (p = ldrs) translate([p[0], p[1], 0]) ldr_houder();
     if (a == X0) for (k = [0, 1]) translate([led_x[k], led_y[k], 0]) led_houder();
 }
@@ -335,6 +336,13 @@ else if (deel == "controle") intersection() {   // moet leeg zijn: plaat, blokke
             for (x = [76.3, 122, 171.9, 213.1]) translate([x, 2.6, 0]) cylinder(d = 1.8, h = 5);          // doorverbindingen
             for (y = [9.5, 13, 17]) translate([218.7, y, 0]) cylinder(d = 3.2, h = 5);                    // STR_OUT, CP_OUT, D_OUT
             translate([83, print_h - 7.5, 0]) cube([12, 7.4, 5]);                                         // voeding
+        }
+        // achter de print: rond elke aansluiting 2 mm vrij, voor draden en stekkers
+        for (p = [0 : blokken/5 - 1]) translate([p*5*steek + print_x, 0, z_print + print_dik + 0.1]) {
+            for (x = [19, 22.8, 26.9, 31.6, 35.4]) translate([x, 4, 0]) cylinder(d = 6.8, h = 12);
+            for (x = [76.3, 122, 171.9, 213.1]) translate([x, 2.6, 0]) cylinder(d = 5.8, h = 12);
+            for (y = [9.5, 13, 17]) translate([218.7, y, 0]) cylinder(d = 7.2, h = 12);
+            translate([81, print_h - 9.5, 0]) cube([16, 11.5, 12]);
         }
         for (k = [0, 1]) translate([led_x[k], led_y[k], led_z - led_kop + 0.02]) {                         // led, zonder de 0,1 mm die klemt
             translate([0, 0, led_d/2]) sphere(d = led_d - 0.12); translate([0, 0, led_d/2]) cylinder(d = led_d - 0.12, h = led_h - led_d/2);

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <title>Lichtkrant voorkant in 3D</title>
-<meta name="claude:search" content="3D-kijker van de geprinte voorkant van een P2000-lichtkrant. Draai het model met je vinger of muis, zoom in, haal het uit elkaar en zet ledprints, plexiglas en dopjes aan of uit. De delen zitten aan elkaar met losse koppelstukjes. Onder het scherm staat witte tekst. Versie voor 5, 10 en 20 schermen.">
+<meta name="claude:search" content="3D-kijker van de geprinte voorkant van een P2000-lichtkrant. Draai het model met je vinger of muis, zoom in, haal het uit elkaar en zet ledprints, plexiglas en dopjes aan of uit. Per ledprint zitten er 3 clips boven en 3 onder, vrij van de aansluitingen. De delen zitten aan elkaar met losse koppelstukjes. Onder het scherm staat witte tekst. Versie voor 5, 10 en 20 schermen.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#dfe3e6,#1d2226);--ink:light-dark(#14181b,#f1f3f4);--vlak:light-dark(#fff,#2b3238);--rand:light-dark(#8b959c,#66727b);--aan:#b3261e}
@@ -82,7 +82,8 @@ function bouw(){
   for(let i=1;i<lijst.length;i++)for(const y of[-12.5,6.2,PH,PH+12.5])koppel(naad(i),y,laag.kop);
   for(let p=0;p<n/5;p++){
     const x=p*5*STEEK; doos(226,PH,1.6,groen,x+.5,0,ZP,laag.print);
-    for(const q of[19.5,23.3,27.4,32.1,35.9]){const s=new THREE.Mesh(new THREE.SphereGeometry(1.4,14,8),soldeer);s.position.set(x+q,3.7,ZP+1.6);s.scale.z=.7;laag.print.add(s)}
+    for(const [q,y] of[[19.5,4],[23.3,4],[27.4,4],[32.1,4],[35.9,4],[76.8,2.6],[122.5,2.6],[172.4,2.6],[213.6,2.6],[219.2,9.5],[219.2,13],[219.2,17]]){const s=new THREE.Mesh(new THREE.SphereGeometry(1.4,14,8),soldeer);s.position.set(x+q,y,ZP+1.6);s.scale.z=.7;laag.print.add(s)}   // draden en doorverbindingen
+    doos(12,7.4,1.5,oranje,x+83.5,PH-7.5,ZP+1.6,laag.print);   // voeding
   }
   const tekst=(n===5?'P2000':'P2000 TEST P2000 TEST').slice(0,n), aan=[], uit=[];
   for(let i=0;i<n;i++){
@@ -126,7 +127,7 @@ function kijk(w){
   let d,v,t=new THREE.Vector3();
   if(w==='voor'){d=past(b,135);v=[.28,.22,1]}
   if(w==='achter'){d=past(b,135);v=[-.3,.5,-1]}
-  if(w==='clip'){t=punt(n?22:12,2,17);d=past(56,40);v=[-.75,.75,-.75]}
+  if(w==='clip'){t=n?punt(38,4,14):punt(12,2,17);d=past(n?78:56,n?50:40);v=[-.75,.75,-.75]}
   if(w==='tekst'){t=punt(B/2,5,0);d=past(n?170:64,40);v=[.12,.1,1]}
   ctl.target.copy(t); cam.position.copy(t).add(new THREE.Vector3(...v).normalize().multiplyScalar(d)); ctl.update(); teken();
 }

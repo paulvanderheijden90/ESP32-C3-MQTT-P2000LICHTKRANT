@@ -47,7 +47,7 @@ In `kastje/`, `lichtkrant/voorkant-groot/` en `lichtkrant/lijst-klein/` staat ee
 
 Alles is getekend in [OpenSCAD](https://openscad.org): open het `.scad`-bestand als je een maat wilt veranderen.
 
-> De voorkant van Lichtkrant Groot voor 5 schermen is geprint en past (1 januari 2027). Daarna zijn de ribben tussen de schermen en de ledhouders versterkt: dat is nog niet geprint. De versies voor 10 en 20 schermen en de andere ontwerpen zijn ook nog niet geprint. Print daarvan eerst 1 deel.
+> De voorkant van Lichtkrant Groot voor 5 schermen is geprint en past (1 januari 2027). Daarna zijn de ribben tussen de schermen versterkt, de ledhouders verhoogd en de clips verminderd naar 3 boven en 3 onder per ledprint: dat is nog niet geprint. De versies voor 10 en 20 schermen en de andere ontwerpen zijn ook nog niet geprint. Print daarvan eerst 1 deel.
 
 ## Van niets naar een werkend bordje
 
