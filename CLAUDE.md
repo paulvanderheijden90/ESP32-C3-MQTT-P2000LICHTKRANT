@@ -5,7 +5,7 @@
 - 1 programma voor 3 producten. Controleer na elke wijziging of `KLEIN`, `GROOT` en `SPREKER` alle drie compileren.
 - Een hogere `VERSIE` op `main` gaat naar alle bordjes. Vraag het eerst.
 - `lichtkrant/` en `speaker/`: wat bij 1 product hoort. Wat ze delen staat in `p2000/`, `print/`, `kastje/` en `docs/`.
-- Het project heet P2000-ETL. `UPDATE_REPO` in `p2000.ino` moet gelijk zijn aan de echte naam van de repo op GitHub.
+- Het project heet P2000-ETL, de repo `ESP32-P2000-ETL`. `UPDATE_REPO` in `p2000.ino` moet gelijk zijn aan de echte naam van de repo op GitHub.
 - Alleen ESP32-C3 Super Mini.
 - Zet nooit `geheim.h` of wachtwoorden in deze repo: hij is openbaar.
 - `docs/berichten.md` staat ook in Rpi-P2000-home.
