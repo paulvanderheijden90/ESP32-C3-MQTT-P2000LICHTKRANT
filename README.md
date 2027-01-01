@@ -7,7 +7,7 @@
 | **[Optie lichtkrant](lichtkrant/README.md)** | Lichtkrant Klein en Lichtkrant Groot |
 | **[Optie speaker](speaker/README.md)** | de Spreker |
 
-Drie P2000-melders met **1 programma, 1 print en 1 kastje**. Ze krijgen de meldingen van [Rpi-P2000-home](https://github.com/paulvanderheijden90/Rpi-P2000-home) (privé) via MQTT en ntfy.
+Drie P2000-melders met **1 programma, 1 print en 1 kastje**. Ze krijgen de meldingen van de ontvanger op de Raspberry Pi via MQTT en ntfy.
 
 | Product | Wat | `PRODUCT` in `config.h` |
 | --- | --- | --- |
@@ -19,14 +19,14 @@ Drie P2000-melders met **1 programma, 1 print en 1 kastje**. Ze krijgen de meldi
 
 ![Print v2.0](print/P2000-print-v2.0.png)
 
-> **Stand van zaken:** alle drie de programma's compileren, de print is met de computer gecontroleerd en het kastje past in het model. De nieuwe print, het kastje en versie 1.1.0 zijn **nog niet op echte hardware getest**. Begin met 1 exemplaar.
+> **Stand van zaken:** alle drie de programma's compileren, de print is met de computer gecontroleerd en het kastje past in het model. De print, het kastje en versie 1.1.0 zijn **nog niet op echte hardware getest**. Begin met 1 exemplaar.
 
 ## Waar staat wat
 
 | Map | Inhoud |
 | --- | --- |
 | [`lichtkrant/`](lichtkrant/README.md) | alleen lichtkrant: uitleg, [voorkant van Groot](lichtkrant/voorkant-groot/README.md) en [lijst van Klein](lichtkrant/lijst-klein/README.md) |
-| [`speaker/`](speaker/README.md) | alleen speaker: uitleg en het [spraakprogramma](speaker/pi) voor de Raspberry Pi |
+| [`speaker/`](speaker/README.md) | alleen speaker: uitleg |
 | [`p2000/`](p2000) | het programma voor de ESP32, voor alle drie |
 | [`print/`](print/README.md) | print v2.0: bestellen, solderen en aansluiten, met [bestellijst](print/BESTELLIJST.md) |
 | [`kastje/`](kastje/README.md) | 3D-geprint kastje, voor alle drie |
@@ -35,7 +35,7 @@ Drie P2000-melders met **1 programma, 1 print en 1 kastje**. Ze krijgen de meldi
 | Uitleg | Voor |
 | --- | --- |
 | [Lichtkrant Klein en Groot](lichtkrant/README.md) | aansluiten, instellen en opdrachten |
-| [Spreker](speaker/README.md) | aansluiten, het spraakprogramma, instellen en opdrachten |
+| [Spreker](speaker/README.md) | aansluiten, instellen en opdrachten |
 | [Verbinding](docs/verbinding.md) | wifi, MQTT, ntfy, leds, bijwerken en storingen |
 | [Berichten](docs/berichten.md) | voorbeelden van alles wat je kunt sturen |
 | Uitleg op 1 A4 om op te hangen | [Klein](lichtkrant/handleiding-kazerne-klein.pdf) en [Groot](lichtkrant/handleiding-kazerne-groot.pdf) |
@@ -47,7 +47,7 @@ In `kastje/`, `lichtkrant/voorkant-groot/` en `lichtkrant/lijst-klein/` staat ee
 
 Alles is getekend in [OpenSCAD](https://openscad.org): open het `.scad`-bestand als je een maat wilt veranderen.
 
-> Van Lichtkrant Groot zijn de clips geprint en gepast (31 december 2026). De koppelstukjes tussen de delen zijn nieuw en nog niet getest. De rest is ook nog niet geprint. Print eerst het proefstuk of 1 deel.
+> Van Lichtkrant Groot zijn de clips geprint en gepast (31 december 2026). De koppelstukjes tussen de delen zijn nog niet getest. De rest is nog niet geprint. Print eerst het proefstuk of 1 deel.
 
 ## Van niets naar een werkend bordje
 
@@ -79,16 +79,6 @@ Alleen de eerste keer, of als je een instelling verandert.
 9. Haal USB los, zet JP1 terug en zet de voeding aan. LED 1, LED 2 en `5V OK` horen alle drie te branden.
 
 > **Controleer `PRODUCT` voordat je uploadt.** Met het verkeerde programma werkt hij niet. Bij Lichtkrant Groot kunnen leds dan blijven branden en stukgaan: haal er in dat geval meteen de 5V af.
-
-## Van een oude repo overstappen
-
-Deze repo vervangt `ESP32-C3-MQTT-Lichtkrant-Klein`, `ESP32-C3-MQTT-Lichtkrant-Groot` en `ESP32-C3-MQTT-Spreker`.
-
-- Een bordje met oude software kijkt nog in zijn oude repo. Zet versie 1.1.0 er daarom **1 keer via USB** op. Daarna gaat bijwerken weer vanzelf.
-- Je oude `geheim.h` kun je zo in de map `p2000` zetten, er is niets aan veranderd.
-- **Lichtkrant met print v1.0 en een Super Mini:** werkt ook met dit programma, de pinnen zijn gelijk.
-- **ESP32-C3 met 0,42 inch schermpje:** het schermpje blijft zwart, dat zit niet meer in het programma. Gebruik een Super Mini met een extern scherm.
-- **Spreker op print v1.0 of een breadboard:** werkt **niet** zonder aanpassen. `DIN` van de PCM5102 ging van pin 10 naar **2**, de versterker van pin 2 naar **10**.
 
 ## Nieuwe versie uitbrengen
 

@@ -6,7 +6,7 @@
     #define PRODUCT GROOT      lichtkrant met grote ledprints (TS-A20666)
     #define PRODUCT SPREKER    leest meldingen voor
 
-  Krijgt de meldingen van de Raspberry Pi (Rpi-P2000-home) via MQTT en ntfy tegelijk; de eerste
+  Krijgt de meldingen van de Raspberry Pi via MQTT en ntfy tegelijk; de eerste
   telt. Haalt bij elke start en als de wifi terugkomt zelf een nieuwe versie op van GitHub.
 
   config.h      jouw keuzes, zo kort mogelijk

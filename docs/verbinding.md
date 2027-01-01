@@ -19,7 +19,7 @@ Pi: ontvanger ─> spraakprogramma ──┤                      ├──> spr
 - De testoproep van elke 5 minuten komt via ntfy maar 1 keer per uur.
 - Staat thuis de hele Pi uit, dan ziet het bordje dat niet: hij blijft `online` denken. De tijd achter `MQTT` op het schermpje van een lichtkrant loopt dan achter.
 
-De Pi-kant, de logins en de namen per plek staan bij [Rpi-P2000-home](https://github.com/paulvanderheijden90/Rpi-P2000-home/blob/main/docs/verbinding.md) (privé).
+De ontvanger op de Pi en de logins horen niet bij deze repo. Je eigen logins vul je in `geheim.h` in.
 
 ## Instellen
 
@@ -131,12 +131,12 @@ De reden van de laatste start staat bij `info`.
 | --- | --- |
 | `geen instellingen in dit bordje` | `geheim.h` ontbreekt: maak hem en upload 1 keer via USB |
 | `nog geen update op GitHub (404)` | de repo is niet openbaar, of er is nog geen versie gebouwd |
-| `past niet, upload 1 keer via USB` | dit bordje heeft nog de oude indeling |
+| `past niet, upload 1 keer via USB` | dit bordje heeft een andere indeling van het geheugen |
 | allebei de leds knipperen | controleer naam en wachtwoord van de wifi, en of het 2,4 GHz is |
 | MQTT: code 4 of 5 | `MQTT_USER` of `MQTT_PASS` klopt niet |
 | MQTT: code -2 | broker niet bereikbaar: laat de wifi poort 8883 toe? |
 | `melding is te oud` | de melding kwam te laat binnen, of de klok op de Pi loopt fout |
-| lichtkrant toont geen start of storing van de Pi | oude code op het bordje: 1 keer uploaden via USB |
+| lichtkrant toont geen start of storing van de Pi | de code op het bordje is niet de laatste: 1 keer uploaden via USB |
 | twee bordjes reageren tegelijk | ze hebben dezelfde `APPARAAT` |
 
 ## Code veranderen

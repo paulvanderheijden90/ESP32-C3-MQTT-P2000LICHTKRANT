@@ -5,7 +5,7 @@ Alles wat alleen bij de spreker hoort. Wifi, MQTT, ntfy en leds staan in [verbin
 ## Wat doet hij
 
 ```
-P2000/melding ──> speaker/pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 ──> versterker ──> 4 speakers
+P2000/melding ──> spraakprogramma op de Pi ──> MQTT en ntfy ──> ESP32-C3 ──> versterker ──> 4 speakers
 ```
 
 | Bericht | Wat je hoort | `IN/UIT` met keuze `1` |
@@ -75,43 +75,13 @@ Handig voor een breadboard: bouw hem precies zo op als op de print.
 | IN/UIT 1 en 2 | GPIO 7 en 0 | via 1 kΩ, met 10 kΩ van de pin naar GND |
 | scherm | GPIO 5 (SCL), 6 (SDA) | voeding 3V3 |
 
-## Spraakprogramma op de Pi
+## Nodig op de Pi
 
-Staat in de map [`pi/`](pi). Dit hoeft maar op 1 Pi, voor alle sprekers samen. Draait het al van de oude repo, dan hoef je niets te doen: er is niets aan veranderd. Vervang hieronder `raspberrypi.local` door het adres van je Pi.
+De spreker maakt zelf geen stem. Het spraakprogramma op de Raspberry Pi maakt het geluid en stuurt het op. Dat hoort bij het project van de Pi en staat niet in deze repo.
 
-1. Op de Pi, controleer of hij 64-bit is (er moet `aarch64` staan) en installeer Piper:
-
-   ```bash
-   uname -m
-   mkdir -p /home/pi/spreker && cd /home/pi/spreker
-   python3 -m venv venv
-   venv/bin/pip install piper-tts paho-mqtt numpy
-   venv/bin/python -m piper_tts.download_voices nl_NL-pim-medium
-   ```
-
-2. Op je Mac, in de map `speaker/pi` van dit project:
-
-   ```bash
-   scp p2000_spraak.py config_voorbeeld.py p2000-spraak.service pi@raspberrypi.local:/home/pi/spreker/
-   ```
-
-3. Op de Pi, alleen de eerste keer. Vul `NTFY_URL` in, met dezelfde naam als `NTFY_TOPIC` van de spreker. Laat je hem leeg, dan komt het geluid alleen via MQTT:
-
-   ```bash
-   cd /home/pi/spreker
-   cp -n config_voorbeeld.py config.py && nano config.py
-   venv/bin/python p2000_spraak.py
-   ```
-
-4. Werkt het? Stop met Ctrl+C en laat het voortaan vanzelf starten, ook na een herstart van de Pi:
-
-   ```bash
-   sudo cp /home/pi/spreker/p2000-spraak.service /etc/systemd/system/
-   sudo systemctl daemon-reload
-   sudo systemctl enable --now p2000-spraak
-   ```
-
-De [ontvanger](https://github.com/paulvanderheijden90/Rpi-P2000-home) zet elke melding op `P2000/melding`.
+- Het moet draaien, anders blijft de spreker stil bij een melding. 1 Pi is genoeg voor alle sprekers.
+- `NTFY_TOPIC` in `geheim.h` moet gelijk zijn aan `NTFY_URL` van het spraakprogramma. Neem een ander kanaal dan dat van de lichtkranten.
+- Tempo van de stem, prio en voertuignummers stel je op de Pi in.
 
 ## Instellingen op de ESP
 
@@ -125,20 +95,6 @@ In `config.h` vul je alleen `VOLUME` in. De andere hebben een vaste waarde in `s
 | `VERSTERKER` | `1` | `1` = alleen aan bij een melding, `0` = altijd aan |
 | `VERSTERKER_START_MS` | `1500` | opstarttijd. Mis je het begin: hoger |
 | `VERSTERKER_NA_SEC` | `5` | zo lang blijft hij aan na het spreken |
-
-## Instellingen op de Pi
-
-Het spraakprogramma draait op een ander apparaat en heeft daarom een eigen bestand, `config.py`:
-
-| Instelling | Standaard | Wat |
-| --- | --- | --- |
-| `NTFY_URL` | **zelf invullen** | zelfde kanaal als `NTFY_TOPIC` in `geheim.h`, **niet** dat van de lichtkranten. Leeg = alleen MQTT |
-| `TEMPO` | `0.85` | lager = sneller praten |
-| `PRIO_ZEGGEN` | `True` | "Prio één" vooraan |
-| `VOERTUIGEN_ZEGGEN` | `True` | voertuignummers achteraan |
-| `MAX_OUD_SECONDEN` | `120` | oudere meldingen overslaan |
-
-ntfy.sh is gratis tot een aantal berichten per dag. De meldingen van de Pi tellen daarin mee.
 
 ## Opdrachten
 
@@ -169,4 +125,4 @@ Alle sprekers krijgen hetzelfde geluid van `esp/cmd/spreker/audio`, welke naam j
 | `flashgeheugen werkt niet` | `partitions.csv` moet in de map staan |
 | Scherm blijft zwart | staat er `GND VCC SCL SDA` op het scherm? Het logboek zegt bij het starten `OLED gevonden` |
 | Scherm: sneeuw of een rare rand | zet `SCHERM` op `1` (0,96 inch) of `2` (1,3 inch) |
-| Er komt niets binnen | draait `p2000_spraak.py`? Als service: `systemctl is-active p2000-spraak`. Kijk in `spraak_log.txt` op de Pi |
+| Er komt niets binnen | draait het spraakprogramma op de Pi? Komt `riedeltje` wel, dan ligt het niet aan het bordje |
