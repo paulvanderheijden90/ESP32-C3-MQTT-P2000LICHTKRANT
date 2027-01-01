@@ -1,5 +1,13 @@
 # Changelog
 
+## Zonder nieuwe versie - 1 januari 2027
+
+**Het project heet nu P2000-ETL**, met een map per optie. Het programma is niet veranderd, de bordjes hoeven niets bij te werken.
+
+- `lichtkrant/`: was `docs/lichtkrant.md`, de twee handleidingen, `3d/voorkant-groot` en `3d/lijst-klein`.
+- `speaker/`: was `docs/spreker.md` en `pi`.
+- `kastje/`: was `3d/kastje`.
+
 ## 1.1.0 - 29 december 2026
 
 **1 repo voor alles.** Lichtkrant Klein, Lichtkrant Groot en de Spreker zitten nu in hetzelfde programma. `PRODUCT` in `config.h` kiest welke het is.

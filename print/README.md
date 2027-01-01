@@ -128,7 +128,7 @@ Een scherm van 0,96 inch (SSD1306, 4 pinnen, I²C) past direct op `SCHERM` en **
 - Het gebruikt pin 5 en 6, dezelfde als `I2C 1` en `I2C 2`.
 - **Een ander scherm, bijvoorbeeld 1,3 inch (SH1106):** past niet direct op de print. Verbind het met draden van hoogstens ongeveer 20 cm en zet `SCHERM` op `2` in `config.h`.
 - **Met draden** kan een scherm ook op `I2C 1` of `I2C 2`. Gebruik hoogstens 1 scherm.
-- Het [kastje](../3d/kastje/README.md) heeft een venster voor het scherm van 0,96 inch.
+- Het [kastje](../kastje/README.md) heeft een venster voor het scherm van 0,96 inch.
 
 ## Iets extra's aansluiten
 
@@ -227,4 +227,4 @@ JP2 heeft 3 pinnen en 1 jumper:
 4. Zet de 12V uit. Zet dan JP2 op stand `12V`, die blijft er voortaan op.
 5. Zet de ESP erin en daarna JP1 erop.
 
-Daarna verder met [de spreker aansluiten](../docs/spreker.md#aansluiten).
+Daarna verder met [de spreker aansluiten](../speaker/README.md#aansluiten).

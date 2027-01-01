@@ -1,4 +1,11 @@
-# ESP32-C3 MQTT P2000: lichtkranten en spreker
+# P2000-ETL: lichtkranten en speaker
+
+**ETL** = *Extract, Transform, Load*: P2000-meldingen ophalen, omzetten en afleveren. De Raspberry Pi haalt ze op en zet ze om, deze bordjes laten ze zien of lezen ze voor.
+
+| Kies | Voor |
+| --- | --- |
+| **[Optie lichtkrant](lichtkrant/README.md)** | Lichtkrant Klein en Lichtkrant Groot |
+| **[Optie speaker](speaker/README.md)** | de Spreker |
 
 Drie P2000-melders met **1 programma, 1 print en 1 kastje**. Ze krijgen de meldingen van [Rpi-P2000-home](https://github.com/paulvanderheijden90/Rpi-P2000-home) (privé) via MQTT en ntfy.
 
@@ -18,29 +25,38 @@ Drie P2000-melders met **1 programma, 1 print en 1 kastje**. Ze krijgen de meldi
 
 | Map | Inhoud |
 | --- | --- |
-| [`p2000/`](p2000) | het programma voor de ESP32 |
+| [`lichtkrant/`](lichtkrant/README.md) | alleen lichtkrant: uitleg, [voorkant van Groot](lichtkrant/voorkant-groot/README.md) en [lijst van Klein](lichtkrant/lijst-klein/README.md) |
+| [`speaker/`](speaker/README.md) | alleen speaker: uitleg en het [spraakprogramma](speaker/pi) voor de Raspberry Pi |
+| [`p2000/`](p2000) | het programma voor de ESP32, voor alle drie |
 | [`print/`](print/README.md) | print v2.0: bestellen, solderen en aansluiten, met [bestellijst](print/BESTELLIJST.md) |
-| [`3d/`](3d/README.md) | alles om te 3D-printen: kastje, voorkant van Groot en lijst van Klein |
-| [`pi/`](pi) | spraakprogramma op de Raspberry Pi, alleen voor de Spreker |
-| [`docs/`](docs) | uitleg, zie hieronder |
+| [`kastje/`](kastje/README.md) | 3D-geprint kastje, voor alle drie |
+| [`docs/`](docs) | uitleg die voor alle drie geldt |
 
 | Uitleg | Voor |
 | --- | --- |
-| [Lichtkrant Klein en Groot](docs/lichtkrant.md) | aansluiten, instellen en opdrachten |
-| [Spreker](docs/spreker.md) | aansluiten, het spraakprogramma, instellen en opdrachten |
+| [Lichtkrant Klein en Groot](lichtkrant/README.md) | aansluiten, instellen en opdrachten |
+| [Spreker](speaker/README.md) | aansluiten, het spraakprogramma, instellen en opdrachten |
 | [Verbinding](docs/verbinding.md) | wifi, MQTT, ntfy, leds, bijwerken en storingen |
 | [Berichten](docs/berichten.md) | voorbeelden van alles wat je kunt sturen |
-| Uitleg op 1 A4 om op te hangen | [Klein](docs/handleiding-kazerne-klein.pdf) en [Groot](docs/handleiding-kazerne-groot.pdf) |
+| Uitleg op 1 A4 om op te hangen | [Klein](lichtkrant/handleiding-kazerne-klein.pdf) en [Groot](lichtkrant/handleiding-kazerne-groot.pdf) |
 | [Wijzigingen](CHANGELOG.md) | per versie |
+
+### 3D-printen
+
+In `kastje/`, `lichtkrant/voorkant-groot/` en `lichtkrant/lijst-klein/` staat een STL met alles op 1 printbed (256 × 256 mm). In `los/` staat elk deel apart. Lichtkrant Groot met 20 schermen is te groot voor 1 bed, die is verdeeld over 4.
+
+Alles is getekend in [OpenSCAD](https://openscad.org): open het `.scad`-bestand als je een maat wilt veranderen.
+
+> Van Lichtkrant Groot zijn de clips geprint en gepast (31 december 2026). De koppelstukjes tussen de delen zijn nieuw en nog niet getest. De rest is ook nog niet geprint. Print eerst het proefstuk of 1 deel.
 
 ## Van niets naar een werkend bordje
 
 1. **Bestel de onderdelen**: [bestellijst](print/BESTELLIJST.md). Leg ze op de [tekening op ware grootte](print/P2000-print-v2.0-ware-grootte.pdf), geprint op 100%. Past alles? **Bestel dan pas de print**, het kleinste aantal.
 2. **Soldeer** alleen wat jouw product nodig heeft: [print](print/README.md#welke-onderdelen).
 3. **Zet het programma erop** via USB, zie hieronder.
-4. **Sluit aan**: [lichtkrant](docs/lichtkrant.md#aansluiten) of [spreker](docs/spreker.md#aansluiten).
+4. **Sluit aan**: [lichtkrant](lichtkrant/README.md#aansluiten) of [spreker](speaker/README.md#aansluiten).
 5. **Test** met een opdracht aan dat ene bordje, bijvoorbeeld `uitruk Dit is een test` (lichtkrant) of `riedeltje` (Spreker).
-6. **Print het kastje** en bouw alles in: [3d/kastje](3d/kastje/README.md).
+6. **Print het kastje** en bouw alles in: [kastje](kastje/README.md).
 
 ## Programma erop zetten
 

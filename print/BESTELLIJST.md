@@ -103,7 +103,7 @@ Alleen als je brom hoort:
 - **Mean Well LRS-50-5:** deze heeft blote 230V-klemmen. Zet hem in een eigen, dichte behuizing met trekontlasting, niet in het kastje van de print. Weet je niet hoe, neem dan een dichte 5V-adapter met CE-keurmerk.
 - **Voeding Lichtkrant Groot:** 10 A is een veilige start voor 4 ledprints. Meet de stroom met de opdracht `matrix` voordat je er meer aansluit.
 - **Voeding spreker:** neem 12 V, geen 19 of 24 V. De buck-module kan volgens de verkoper maximaal 20 V hebben.
-- **Buck-module:** eerst op 5,0 V afstellen, zie [spreker](../docs/spreker.md#aansluiten).
+- **Buck-module:** eerst op 5,0 V afstellen, zie [spreker](../speaker/README.md#aansluiten).
 - **Versterker:** bij het opzoeken waren er nog maar 2 op voorraad. Een voeding zit er meestal niet bij, die heb je ook niet nodig: hij krijgt de 12 V via het relais.
 - **DC-chassisdeel en DC-plug:** de stroom die ze aankunnen staat niet op de pagina. Vraag na of ze 5 A mogen hebben. Twijfel je, voer de kabel van de voeding dan door het gat en sluit hem rechtstreeks aan op de zekering.
 - **Andere PCM5102:** het grote blauwe bordje van 48 × 48 mm past niet op deze print.
