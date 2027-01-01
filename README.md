@@ -26,7 +26,7 @@ Drie P2000-melders met **1 programma, 1 print en 1 kastje**. Ze krijgen de meldi
 | Map | Inhoud |
 | --- | --- |
 | [`lichtkrant/`](lichtkrant/README.md) | alleen lichtkrant: uitleg, [voorkant van Groot](lichtkrant/voorkant-groot/README.md) en [lijst van Klein](lichtkrant/lijst-klein/README.md) |
-| [`speaker/`](speaker/README.md) | alleen speaker: uitleg en het [spraakprogramma](speaker/pi) voor de Raspberry Pi |
+| [`speaker/`](speaker/README.md) | alleen speaker: uitleg |
 | [`p2000/`](p2000) | het programma voor de ESP32, voor alle drie |
 | [`print/`](print/README.md) | print v2.0: bestellen, solderen en aansluiten, met [bestellijst](print/BESTELLIJST.md) |
 | [`kastje/`](kastje/README.md) | 3D-geprint kastje, voor alle drie |
@@ -35,7 +35,7 @@ Drie P2000-melders met **1 programma, 1 print en 1 kastje**. Ze krijgen de meldi
 | Uitleg | Voor |
 | --- | --- |
 | [Lichtkrant Klein en Groot](lichtkrant/README.md) | aansluiten, instellen en opdrachten |
-| [Spreker](speaker/README.md) | aansluiten, het spraakprogramma, instellen en opdrachten |
+| [Spreker](speaker/README.md) | aansluiten, instellen en opdrachten |
 | [Verbinding](docs/verbinding.md) | wifi, MQTT, ntfy, leds, bijwerken en storingen |
 | [Berichten](docs/berichten.md) | voorbeelden van alles wat je kunt sturen |
 | Uitleg op 1 A4 om op te hangen | [Klein](lichtkrant/handleiding-kazerne-klein.pdf) en [Groot](lichtkrant/handleiding-kazerne-groot.pdf) |

@@ -9,6 +9,7 @@
 - Alleen ESP32-C3 Super Mini.
 - Zet nooit `geheim.h` of wachtwoorden in deze repo: hij is openbaar.
 - `docs/berichten.md` staat ook bij de ontvanger op de Pi. Houd ze gelijk.
+- Programma's voor de Raspberry Pi horen niet in deze repo, alleen wat bij de bordjes hoort.
 - Deze repo staat op zichzelf: geen verwijzingen naar andere of oude repo's, ook niet in de changelog.
 - Print: altijd 100 mm breed, hoogte in hele centimeters.
 - 3D: vraag eerst maten en foto's, teken daarna pas. Alles voor 1 printbed in 1 STL, met de losse delen erbij. Geen logo's.
