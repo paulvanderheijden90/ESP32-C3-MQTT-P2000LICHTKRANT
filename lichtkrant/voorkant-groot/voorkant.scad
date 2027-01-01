@@ -36,7 +36,7 @@ ruit_h     = 61;     // hoogte van de plaat
 ruit_ruim  = 0.2;    // extra diepte voor tape of lijm
 ruit_rand  = 1.5;    // dikte van de rand waar de plaat op ligt
 zijrand    = 0.4;    // zo ver valt de balk tussen twee blokken links en rechts over een blok
-spijl      = 2.4;    // halve dikte van de ribbe achter elke balk tussen twee blokken
+spijl      = 3;      // halve dikte van de ribbe achter elke balk tussen twee blokken. De ribbe loopt door tot de opstaande rand
 
 /* [Voorplaat] */
 plaat_dun  = 3;      // dikte zonder plexiglas, en bij de leds en de LDR
@@ -82,6 +82,7 @@ led_d      = 5;      // 3 of 5 mm
 led_h      = 9;      // hoogte van de led, met het kraagje van 1 mm
 led_gat    = 3;      // klein gat aan de voorkant, de led zit erachter en steekt niet uit
 led_ruim   = 0.6;    // speling rond de led. De ribbels klemmen, zie led_klem
+led_lijm   = 6;      // zo hoog is het bakje voor de lijm, boven het kraagje van de led
 led_klem   = 0.05;   // zoveel drukken de ribbels per kant. Led te strak: lager, te los: hoger
 ldr_d      = 5.1;    // een LDR is ovaal: dit is de lange kant
 ldr_b      = 4.3;    // de korte kant
@@ -102,7 +103,7 @@ dop_diep   = 2.2;    // zo diep ligt de schroefkop onder de voorkant, 0 = gelijk
 dop_klem   = 0.1;    // ribbels op het dopje: hoger = strakker
 
 /* [Welk deel] */
-deel = "alles";      // [alles, 1, 2, 3, 4, 5, 6, 7, bed1, bed2, bed3, bed4, dopjes, proefstuk, proefstuk1, proefstuk2, verbinding, verbinding1, verbinding2, koppel, koppels, letters, beeld, controle]
+deel = "alles";      // [alles, 1, 2, 3, 4, 5, 6, 7, bed1, bed2, bed3, bed4, wit1, wit2, wit3, wit4, dopjes, proefstuk, proefstuk1, proefstuk2, verbinding, verbinding1, verbinding2, koppel, koppels, letters, beeld, controle]
 
 $fn = 48; e = 0.01;
 B  = blokken * steek;                         // breedte van alle blokken met hun tussenruimte
@@ -127,11 +128,13 @@ module opening(van, tot) {                    // verdieping voor de plaat, met e
         cube([blok_b - 2*zijrand, blok_h - 2*overlap, plaat + 1]);
 }
 
-module spijlen(a, b, van, tot) {              // ribben tussen de blokken naar achteren, voor de stevigheid
+module spijlen(a, b, van, tot) difference() { // ribben tussen de blokken, van opstaande rand tot opstaande rand, zodat de balken niet afbreken
     for (i = [van : tot + 1]) {
         x0 = max(a, i*steek - spijl);  x1 = min(b, i*steek + spijl);
-        if (i > 0 && i < blokken) translate([x0, yo - 3, plaat - e]) cube([x1 - x0, blok_h + 6, 5]);
+        y0 = i % 5 == 0 ? steun_in + 0.8 : -rand_af - 0.1;      // tussen 2 ledprints vrij van het lipje in de hoek
+        if (i > 0 && i < blokken) translate([x0, y0, plaat - e]) cube([x1 - x0, print_h + rand_af + 0.1 - y0, 5]);
     }
+    for (x = naden, y = staart_y) translate([x, y, 0]) koppel_gat();      // de koppelstukjes moeten er van achter in kunnen
 }
 
 module plaatje(a, b) {                        // voorplaat van x = a tot b
@@ -172,7 +175,7 @@ module klik(m, sb = steun_b) {   // lipje aan de onderkant met hart m, de aansla
     }
 }
 
-staart_y = [-12.5, 8.5, print_h - 2.5, print_h + 12.5];   // hart van de 4 koppelstukjes per naad
+staart_y = [-12.5, 6.2, print_h, print_h + 12.5];   // hart van de 4 koppelstukjes per naad
 kop_h = plaat - staart_voor - staart_diep;    // dikte van een koppelstukje
 module staart_vorm(r, kop) {                  // naad op x = 0, vlinderdas naar links en rechts. r = speling, kop = extra ruimte aan het eind
     h = (staart_b - staart_hals)/2/staart_l;  k = staart_hals/2 + r*sqrt(1 + h*h);  l = staart_l + kop;
@@ -199,7 +202,12 @@ led_kop = led_d/2 - sqrt(pow(led_d/2, 2) - pow(led_gat/2, 2));   // zo diep zakt
 led_bus = led_z - led_kop + led_h - 1;        // het kraagje rust op de rand van de bus
 module led_houder(ruim = led_ruim) {          // led van achter erin, de bolle kop rust op de rand van het kleine gat
     difference() {
-        cylinder(d = led_d + ruim + 2.4, h = led_bus);
+        union() {
+            cylinder(d = led_d + ruim + 2.4, h = led_bus);
+            translate([0, 0, led_bus - 1.5]) cylinder(d1 = led_d + ruim + 2.4, d2 = led_d + ruim + 4, h = 1.5);
+            translate([0, 0, led_bus - e]) cylinder(d = led_d + ruim + 4, h = led_lijm);      // bakje voor de lijm
+        }
+        translate([0, 0, led_bus]) cylinder(d = led_d + ruim + 1.6, h = led_lijm + 1);
         translate([0, 0, -e]) cylinder(d = led_gat, h = 9);
         translate([0, 0, -e]) cylinder(d1 = led_gat + 1, d2 = led_gat, h = 0.6);      // wijder naar voren: ook van opzij te zien
         translate([0, 0, led_z]) cylinder(d = led_d + ruim, h = 12);
@@ -230,9 +238,9 @@ module rand(a, b) {
 }
 
 dd = max(0, min(dop_diep, plaat - 3.5));      // er blijft minstens 3,5 mm over voor de schroef
-// schroeven op gelijke afstand: precies gelijk bij 5 blokken, en 69 tot 73 mm uit elkaar bij 20
+// schroeven op gelijke afstand: precies gelijk bij 5 en 10 blokken, en 69 tot 73 mm uit elkaar bij 20
 sp = (5*steek + 2*(eindvak + bin + flens) - flens) / 4;
-function schroeven(a, b) = [for (x = concat(
+function schroeven(a, b) = blokken == 10 ? [for (k = [0 : 8]) let (x = X0 + flens/2 + k*(X1 - X0 - flens)/8) if (x > a && x < b) x] : [for (x = concat(
     a == X0 ? [for (k = [0 : 2]) X0 + flens/2 + k*sp] : [], b == X1 ? [X1 - flens/2 - sp, X1 - flens/2] : [],
     a != X0 && b != X1 ? [a + 47.8, a + 47.8 + 1.5*steek] : [])) if (x > a + 5 && x < b - 5) x];
 module schroefgat() {
@@ -270,7 +278,7 @@ module stuk(a, b, van, tot, ldrs) {          // ldrs = plek van de LDR, leeg = g
     if (a == X0) for (k = [0, 1]) translate([led_x[k], led_y[k], 0]) led_houder();
 }
 module proefstuk(k) {                         // strook zo dik als de voorplaat, met 1 clipje onder en 1 boven. k = 1 of 2, met 2 uitsparingen voor koppelstukjes
-    x = k == 1 ? -30 : 0;  b = k == 1 ? 30 : 24;  // de naad ligt op x = 0
+    x = k == 1 ? -30 : 0;  b = 30;  // de naad ligt op x = 0
     difference() {
         union() {
             translate([x, -rand_af - rand_dik - 1, 0]) cube([b, print_h + 2*(rand_af + rand_dik + 1), plaat]);
@@ -278,32 +286,40 @@ module proefstuk(k) {                         // strook zo dik als de voorplaat,
         }
         for (y = [staart_y[1], staart_y[2]]) translate([0, y, 0]) koppel_gat();
     }
-    translate([x + 12, 0, 0]) { klik(0); translate([0, print_h, 0]) mirror([0, 1, 0]) klik(0); }
+    translate([k == 1 ? -18 : 18, 0, 0]) { klik(0); translate([0, print_h, 0]) mirror([0, 1, 0]) klik(0); }
 }
 module verbinding(k) difference() {           // klein proefstuk: alleen de verbinding
     translate([k == 1 ? -20 : 0, 0, 0]) cube([20, 40, plaat]);
     for (y = [10, 30]) translate([0, y, 0]) koppel_gat();
 }
 module deel_n(i) { stuk(naad(i), naad(i + 1), i*per_deel, min(blokken, (i+1)*per_deel) - 1, i == nd - 1 ? [ldr_p] : []); }
-// delen, dopjes en koppelstukjes samen op een bed van 256 x 256 mm (nummers vanaf 0). Bij 5 is er 1 bed, bij 20 zijn het er 4
-bedden = blokken == 5 ? [[0, 1]] : [[0, nd - 1], [1, 2], [3, 4], [5]];
+// delen, dopjes en koppelstukjes samen op een bed van 256 x 256 mm (nummers vanaf 0). Bij 5 is er 1 bed, bij 10 zijn het er 2 en bij 20 zijn het er 4
+bedden = blokken == 5 ? [[0, 1]] : blokken == 10 ? [[0, 3], [1, 2]] : [[0, nd - 1], [1, 2], [3, 4], [5]];
 module bed(k) {
     d = bedden[k];
     for (q = [0 : len(d) - 1]) translate([-naad(d[q]), -Y0 + q*127, 0]) deel_n(d[q]);
     if (len(d) == 2) for (q = [0 : 9]) translate([naad(d[1] + 1) - naad(d[1]) + 9 + (q % 3)*13, 140 + floor(q/3)*13, 0]) dopje();
     if (len(d) == 2) translate([naad(d[1] + 1) - naad(d[1]) + 9, 192, 0]) koppels(blokken == 5 ? 6 : 9);   // 4 per naad en een paar reserve
 }
+module wit(k) {                               // de tekst op precies dezelfde plek als op bed k, om in 1 keer in 2 kleuren te printen
+    d = bedden[k];
+    for (q = [0 : len(d) - 1]) translate([-naad(d[q]), -Y0 + q*127, 0]) intersection() {
+        letters(tekst, tekst_m);
+        translate([naad(d[q]), Y0, 0]) cube([naad(d[q] + 1) - naad(d[q]), Y1 - Y0, 9]);
+    }
+}
 if (deel == "alles") for (i = [0 : nd-1]) deel_n(i);
 // deel 1 = rechts (met de 2 leds), het hoogste nummer = links (met de LDR). Leg ze op volgorde.
 else if (len(search(deel[0], "1234567")) > 0) let (i = search(deel[0], "1234567")[0]) translate([-naad(i), 0, 0]) deel_n(i);
 else if (search("bed", deel) == [0, 1, 2]) bed(search(deel[3], "1234")[0]);
 else if (deel == "dopjes") for (x = [0 : 4], y = [0 : 1]) translate([x*12, y*12, 0]) dopje();
-else if (deel == "proefstuk") { proefstuk(1); translate([6, 0, 0]) proefstuk(2); translate([40, 0, 0]) koppels(4, 1); }
+else if (deel == "proefstuk") { proefstuk(1); translate([6, 0, 0]) proefstuk(2); translate([46, 0, 0]) koppels(4, 1); }
 else if (deel == "proefstuk1") proefstuk(1);
 else if (deel == "proefstuk2") proefstuk(2);
 else if (deel == "verbinding") { verbinding(1); translate([5, 0, 0]) verbinding(2); translate([35, 6, 0]) koppels(4, 2); }
 else if (deel == "verbinding1") verbinding(1);
 else if (deel == "verbinding2") verbinding(2);
+else if (search("wit", deel) == [0, 1, 2]) wit(search(deel[3], "1234")[0]);
 else if (deel == "koppels") koppels(blokken == 5 ? 6 : 27);
 else if (deel == "koppel") koppel();
 else if (deel == "letters") tekst_bed(tekst, tekst_h, tekst_diep);

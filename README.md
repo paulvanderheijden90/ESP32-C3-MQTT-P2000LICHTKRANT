@@ -43,11 +43,11 @@ Drie P2000-melders met **1 programma, 1 print en 1 kastje**. Ze krijgen de meldi
 
 ### 3D-printen
 
-In `kastje/`, `lichtkrant/voorkant-groot/` en `lichtkrant/lijst-klein/` staat een STL met alles op 1 printbed (256 × 256 mm). In `los/` staat elk deel apart. Lichtkrant Groot met 20 schermen is te groot voor 1 bed, die is verdeeld over 4.
+In `kastje/`, `lichtkrant/voorkant-groot/` en `lichtkrant/lijst-klein/` staat een STL met alles op 1 printbed (256 × 256 mm). In `los/` staat elk deel apart. Lichtkrant Groot is met 10 schermen verdeeld over 2 bedden en met 20 schermen over 4.
 
 Alles is getekend in [OpenSCAD](https://openscad.org): open het `.scad`-bestand als je een maat wilt veranderen.
 
-> Van Lichtkrant Groot zijn de clips geprint en gepast (31 december 2026). De koppelstukjes tussen de delen zijn nog niet getest. De rest is nog niet geprint. Print eerst het proefstuk of 1 deel.
+> De voorkant van Lichtkrant Groot voor 5 schermen is geprint en past (1 januari 2027). Daarna zijn de ribben tussen de schermen en de ledhouders versterkt: dat is nog niet geprint. De versies voor 10 en 20 schermen en de andere ontwerpen zijn ook nog niet geprint. Print daarvan eerst 1 deel.
 
 ## Van niets naar een werkend bordje
 

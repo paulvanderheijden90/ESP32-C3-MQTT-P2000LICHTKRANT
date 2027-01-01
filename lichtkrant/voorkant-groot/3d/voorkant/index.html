@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <title>Lichtkrant voorkant in 3D</title>
-<meta name="claude:search" content="3D-kijker van de geprinte voorkant van een P2000-lichtkrant. Draai het model met je vinger of muis, zoom in, haal het uit elkaar en zet ledprints, plexiglas en dopjes aan of uit. De delen zitten aan elkaar met losse koppelstukjes. Onder het scherm staat witte tekst. Versie voor 5 en 20 schermen.">
+<meta name="claude:search" content="3D-kijker van de geprinte voorkant van een P2000-lichtkrant. Draai het model met je vinger of muis, zoom in, haal het uit elkaar en zet ledprints, plexiglas en dopjes aan of uit. De delen zitten aan elkaar met losse koppelstukjes. Onder het scherm staat witte tekst. Versie voor 5, 10 en 20 schermen.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#dfe3e6,#1d2226);--ink:light-dark(#14181b,#f1f3f4);--vlak:light-dark(#fff,#2b3238);--rand:light-dark(#8b959c,#66727b);--aan:#b3261e}
@@ -33,7 +33,7 @@ input{flex:1;accent-color:var(--aan);height:44px}
 <nav>
 <div role="group" aria-label="Kijkrichting"><button data-kijk="voor">Voor</button><button data-kijk="achter">Achter</button><button data-kijk="clip">Clip</button><button data-kijk="tekst">Tekst</button></div>
 <div role="group" aria-label="Onderdelen"><button data-toon="print" aria-pressed="true">Ledprint</button><button data-toon="ruit" aria-pressed="true">Plexiglas</button><button data-toon="dop" aria-pressed="false">Dopjes</button></div>
-<div role="group" aria-label="Welk ontwerp"><button data-n="5" aria-pressed="true">5 schermen</button><button data-n="20" aria-pressed="false">20 schermen</button><button data-n="0" aria-pressed="false">Proefstuk</button></div>
+<div role="group" aria-label="Welk ontwerp"><button data-n="5" aria-pressed="true">5 schermen</button><button data-n="10" aria-pressed="false">10 schermen</button><button data-n="20" aria-pressed="false">20 schermen</button><button data-n="0" aria-pressed="false">Proefstuk</button></div>
 <label for="uit">Uit elkaar<input type="range" id="uit" min="0" max="100" value="0"></label>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -75,11 +75,11 @@ function bouw(){
   if(model){scene.remove(model);model.traverse(o=>{if(o.geometry&&!o.userData.vast)o.geometry.dispose()})}
   B=n*STEEK; model=new THREE.Group(); laag={plaat:new THREE.Group(),print:new THREE.Group(),ruit:new THREE.Group(),dop:new THREE.Group(),kop:new THREE.Group()};
   if(!n)return proef();
-  const lijst=Array.from({length:n===5?2:7},(_,i)=>n+'-'+(i+1));
+  const lijst=Array.from({length:Math.ceil(n/3)},(_,i)=>n+'-'+(i+1));
   lijst.forEach((d,i)=>{const v=vorm(d), m=new THREE.Mesh(v.g,zwart), e=new THREE.LineSegments(v.e,lijn);
     const w=DELEN[n+'-w'+(i+1)]&&new THREE.Mesh(vorm(n+'-w'+(i+1)).g,wit);
     for(const o of w?[m,e,w]:[m,e]){o.position.x=i?naad(i):X0;o.userData.vast=1;laag.plaat.add(o)}});
-  for(let i=1;i<lijst.length;i++)for(const y of[-12.5,8.5,PH-2.5,PH+12.5])koppel(naad(i),y,laag.kop);
+  for(let i=1;i<lijst.length;i++)for(const y of[-12.5,6.2,PH,PH+12.5])koppel(naad(i),y,laag.kop);
   for(let p=0;p<n/5;p++){
     const x=p*5*STEEK; doos(226,PH,1.6,groen,x+.5,0,ZP,laag.print);
     for(const q of[19.5,23.3,27.4,32.1,35.9]){const s=new THREE.Mesh(new THREE.SphereGeometry(1.4,14,8),soldeer);s.position.set(x+q,3.7,ZP+1.6);s.scale.z=.7;laag.print.add(s)}
@@ -95,23 +95,23 @@ function bouw(){
     l.forEach((p,i)=>im.setMatrixAt(i,t.makeTranslation(...p)));im.frustumCulled=false;laag.print.add(im);
   }
   doos(Math.floor(B+5.6),61,4,rood,B/2-Math.floor(B+5.6)/2,YO+BH/2-30.5,.05,laag.ruit);
-  const sp=(5*STEEK+62)/4, sx=[0,1,2].map(k=>X0+6+k*sp).concat([B+31-sp,B+31]);
+  const sp=(5*STEEK+62)/4, sx=n===10?Array.from({length:9},(_,k)=>X0+6+k*(B+62)/8):[0,1,2].map(k=>X0+6+k*sp).concat([B+31-sp,B+31]);
   if(n===20)for(let i=1;i<6;i++)sx.push(naad(i)+47.8,naad(i)+47.8+1.5*STEEK);
   for(const x of sx)for(const y of[Y0+6,Y1-6]){const c=new THREE.Mesh(new THREE.CylinderGeometry(3.9,3.9,2,32),dopm);c.rotation.x=Math.PI/2;c.position.set(x,y,1.02);laag.dop.add(c)}
   for(const k in laag)model.add(laag[k]);
   model.rotation.y=Math.PI; model.position.set(B/2,-(Y0+Y1)/2,8);   // voorkant naar je toe
   scene.add(model); stand();
-  $('#maat').textContent=(n===5?'302,6':'988,4')+' × 124,6 mm';
+  $('#maat').textContent=({5:'302,6',10:'531,2',20:'988,4'})[n]+' × 124,6 mm';
 }
-function proef(){   // de 2 proefstukken, van -30..24 opgeschoven naar 0..54
-  B=54; laag.deel2=new THREE.Group();
+function proef(){   // de 2 proefstukken, van -30..30 opgeschoven naar 0..60
+  B=60; laag.deel2=new THREE.Group();
   for(const [d,g,m] of[['p-1',laag.plaat,zwart],['p-2',laag.deel2,zwart]]){
     const v=vorm(d), o=[new THREE.Mesh(v.g,m),new THREE.LineSegments(v.e,lijn)]; for(const q of o){q.userData.vast=1;g.add(q)}}
-  for(const y of[8.5,PH-2.5])koppel(30,y,laag.kop);
-  doos(62,PH,1.6,groen,-4,0,ZP,laag.print);
+  for(const y of[6.2,PH])koppel(30,y,laag.kop);
+  doos(68,PH,1.6,groen,-4,0,ZP,laag.print);
   for(const k in laag)model.add(laag[k]);
   model.rotation.y=Math.PI; model.position.set(B/2,-(Y0+Y1)/2,8); scene.add(model); stand();
-  $('#maat').textContent='Proefstuk, 54 × 102,6 mm';
+  $('#maat').textContent='Proefstuk, 60 × 102,6 mm';
 }
 function stand(){
   const u=$('#uit').value/100;

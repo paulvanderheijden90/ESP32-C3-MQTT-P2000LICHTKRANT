@@ -105,7 +105,7 @@ In `config.h` vul je alleen dit in:
 
 | Instelling | Klein | Groot |
 | --- | --- | --- |
-| `MATRIX_MODULES` | 1 strip van 4-in-1 = `4`, 3 strips = `12` | 1 ledprint = `5`, 4 ledprints = `20` |
+| `MATRIX_MODULES` | 1 strip van 4-in-1 = `4`, 3 strips = `12` | 1 ledprint = `5`, 2 = `10`, 4 = `20` |
 | `MATRIX_OMGEKEERD` | - | `1` in de 3D-geprinte voorkant |
 
 De helderheid stel je in met de opdracht `helder 5`, die onthoudt hij.

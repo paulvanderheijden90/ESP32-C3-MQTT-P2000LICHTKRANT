@@ -19,7 +19,7 @@ h1 small{display:block;font-size:14px;font-weight:400;margin-top:3px}
 #fout{position:absolute;inset:40% 24px auto;text-align:center}
 </style>
 <main><canvas id="beeld" tabindex="0" aria-label="3D-model van het proefstuk. Draai met de pijltjestoetsen, zoom met plus en min."></canvas>
-<h1>Proefstuk lichtkrant<small>2 stukken, samen 54 × 102,6 mm</small></h1><p id="fout">Model laden…</p></main>
+<h1>Proefstuk lichtkrant<small>2 stukken, samen 60 × 102,6 mm</small></h1><p id="fout">Model laden…</p></main>
 <style>
 nav{padding:10px 12px 14px;display:grid;gap:8px;width:100%;max-width:640px;margin:0 auto}
 nav div{display:flex;gap:8px}
@@ -65,15 +65,15 @@ function vorm(n){
   g.computeVertexNormals();
   return vormen[n]={g,e:new THREE.EdgesGeometry(g,30)};
 }
-const toon={print:false}; const B=54; let model, laag={};
+const toon={print:false}; const B=60; let model, laag={};
 function doos(b,h,d,m,x,y,z,g){const q=new THREE.Mesh(new THREE.BoxGeometry(b,h,d),m);q.position.set(x+b/2,y+h/2,z+d/2);g.add(q);return q}
 function bouw(){
   model=new THREE.Group(); laag={deel1:new THREE.Group(),deel2:new THREE.Group(),print:new THREE.Group(),kop:new THREE.Group()};
   for(const [d,g,m] of[['1','deel1',zwart],['2','deel2',zwart2],['kop','kop',oranje],['kop','kop',oranje]]){
     const v=vorm(d); laag[g].add(new THREE.Mesh(v.g,m),new THREE.LineSegments(v.e,lijn));
   }
-  laag.kop.children.forEach((q,i)=>q.position.set(30,i<2?8.5:PH-2.5,3.3));
-  doos(62,PH,1.6,groen,-4,0,ZP,laag.print);            // stukje van de ledprint, de echte is 226 mm breed
+  laag.kop.children.forEach((q,i)=>q.position.set(30,i<2?6.2:PH,3.3));
+  doos(68,PH,1.6,groen,-4,0,ZP,laag.print);            // stukje van de ledprint, de echte is 226 mm breed
   for(const k in laag)model.add(laag[k]);
   model.rotation.y=Math.PI; model.position.set(B/2,-(Y0+Y1)/2,8);   // voorkant naar je toe
   scene.add(model); stand();
@@ -88,10 +88,10 @@ let nu='voor';
 function kijk(w){
   nu=w; const s=Math.tan(cam.fov*Math.PI/360), past=(br,h)=>Math.max(h/2/s,br/2/s/cam.aspect)*1.12;
   let d,v,t=new THREE.Vector3();
-  if(w==='voor'){d=past(74,150);t.y=9;v=[.35,.22,1]}
-  if(w==='achter'){d=past(80,155);t.y=9;v=[-.35,.5,-1]}
+  if(w==='voor'){d=past(80,150);t.y=9;v=[.35,.22,1]}
+  if(w==='achter'){d=past(86,155);t.y=9;v=[-.35,.5,-1]}
   if(w==='clip'){t=punt(12,2,16);d=past(48,40);v=[-.6,.8,-.8]}
-  if(w==='staart'){t=punt(34,10,10);d=past(66,48);v=[-.1,.45,-1]}
+  if(w==='staart'){t=punt(34,8,10);d=past(66,48);v=[-.1,.45,-1]}
   ctl.target.copy(t); cam.position.copy(t).add(new THREE.Vector3(...v).normalize().multiplyScalar(d)); ctl.update(); teken();
 }
 let wacht=0; function teken(){if(!wacht)wacht=requestAnimationFrame(()=>{wacht=0;r.render(scene,cam)})}
