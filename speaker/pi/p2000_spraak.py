@@ -1,5 +1,5 @@
 # ============================================================
-# Rpi P2000 home - Spraak, versie 1.0
+# P2000-ETL - Spraak, versie 1.0
 #
 # Los programma. Luistert op P2000/melding en leest elke uitruk van Steenbergen (type
 # "brwstb") en elk proefalarm (type "proef") voor. Maakt van de tekst geluid met Piper en
