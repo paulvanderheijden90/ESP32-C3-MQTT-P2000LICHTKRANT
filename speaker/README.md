@@ -77,7 +77,7 @@ Handig voor een breadboard: bouw hem precies zo op als op de print.
 
 ## Spraakprogramma op de Pi
 
-Staat in de map [`pi/`](pi). Dit hoeft maar op 1 Pi, voor alle sprekers samen. Draait het al van de oude repo, dan hoef je niets te doen: er is niets aan veranderd. Vervang hieronder `raspberrypi.local` door het adres van je Pi.
+Staat in de map [`pi/`](pi). Dit hoeft maar op 1 Pi, voor alle sprekers samen. Vervang hieronder `raspberrypi.local` door het adres van je Pi.
 
 1. Op de Pi, controleer of hij 64-bit is (er moet `aarch64` staan) en installeer Piper:
 
@@ -111,7 +111,7 @@ Staat in de map [`pi/`](pi). Dit hoeft maar op 1 Pi, voor alle sprekers samen. D
    sudo systemctl enable --now p2000-spraak
    ```
 
-De [ontvanger](https://github.com/paulvanderheijden90/Rpi-P2000-home) zet elke melding op `P2000/melding`.
+De ontvanger op de Pi zet elke melding op `P2000/melding`.
 
 ## Instellingen op de ESP
 

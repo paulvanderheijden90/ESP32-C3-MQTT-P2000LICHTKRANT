@@ -1,6 +1,6 @@
 # Berichten
 
-Alles wat de Pi en de bordjes naar elkaar sturen, met voorbeelden. Dit bestand staat ook in Rpi-P2000-home.
+Alles wat de Pi en de bordjes naar elkaar sturen, met voorbeelden.
 
 ## Overzicht
 
